@@ -1,14 +1,15 @@
 # ==============================================================================
 #                 DONMATTEO ECO SYSTEM — КАТАЛОГ И НАСТРОЙКИ
 # ==============================================================================
-# Редактируйте ТОЛЬКО этот файл. GitHub Action сам пересоберёт README.md
-# и локальные SVG-ассеты (assets/hero.svg, stats.svg, langs.svg, snake.svg).
+# Доступные темы (`theme`): "cyber" | "emerald" | "crimson"
 # ==============================================================================
+
+theme: "cyber"
 
 hero:
   title: "DonMatteo Eco System"
   subtitle: "Магазин & Бот  •  VPN-инфраструктура  •  Remnawave  •  Private & Forks"
-  status: "ECOSYSTEM ONLINE"
+  status: "SYSTEM ONLINE"
 
 links:
   cabinet_url: "https://reshala-app-portal.ru/"
@@ -26,7 +27,6 @@ links:
   repos_url: "https://github.com/DonMatteoVPN?tab=repositories"
   repos_label: "Все репозитории"
 
-# Включение / выключение блоков в README.md (true / false)
 display:
   top_buttons: true
   showcase_cards: true
@@ -36,13 +36,8 @@ display:
   archive: true
   telemetry: true
 
-# Иконки стека (https://skillicons.dev)
 tech_stack: "linux,bash,python,docker,nginx,postgres,redis,html,css,js,git,github"
 
-# ------------------------------------------------------------------------------
-# СОБСТВЕННЫЕ ПРОЕКТЫ
-# Теги: "Магазин / Бот", "VPN", "Remnawave", "Инфраструктура"
-# ------------------------------------------------------------------------------
 own_projects:
   - repo: redirect-page
     tags: ["VPN", "Магазин / Бот"]
@@ -54,9 +49,6 @@ own_projects:
     tags: ["VPN", "Инфраструктура"]
     desc: "Скрипт проверки доступности узлов, блокировок и цензуры на сервере"
 
-# ------------------------------------------------------------------------------
-# ЗАКРЫТЫЕ / КОММЕРЧЕСКИЕ МОДУЛИ МАГАЗИНА И БОТА
-# ------------------------------------------------------------------------------
 shop_private:
   - name: "DonMatteo EcoSystem Shop & Bot Core"
     scope: "Магазин / Telegram-бот"
@@ -71,9 +63,6 @@ shop_private:
     access: "Commercial / Private"
     desc: "Закрытые модули синхронизации клиентов, лимитов и узлов с панелью Remnawave"
 
-# ------------------------------------------------------------------------------
-# ФОРКИ
-# ------------------------------------------------------------------------------
 forks:
   - repo: Reshala-Remnawave-Bedolaga
     tags: ["Remnawave"]
@@ -82,9 +71,6 @@ forks:
     tags: ["Магазин / Бот", "Remnawave"]
     desc: "Форк Telegram-бота продаж подписок с интеграцией Remnawave"
 
-# ------------------------------------------------------------------------------
-# АРХИВ (плюс сюда автоматически переносятся репозитории со статусом Archived)
-# ------------------------------------------------------------------------------
 archive:
   - repo: 3x-ui-telegram-bot
     scope: "VPN / Панели"
