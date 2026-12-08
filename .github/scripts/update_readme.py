@@ -1,6 +1,7 @@
 import os
 import re
 import html
+import urllib.parse
 import urllib.request
 import json
 import yaml
@@ -47,6 +48,46 @@ def fetch_repos():
             repos[r["name"].lower()] = r
         page += 1
     return repos
+
+
+def encode_badge_part(text: str) -> str:
+    return urllib.parse.quote(text.replace(" ", "_").replace("-", "--"), safe="_")
+
+
+def build_links_block(links: dict) -> str:
+    cabinet_url = links.get("cabinet_url", "https://webcabinet.donmatteo.monster")
+    cabinet_label = links.get("cabinet_label", "Личный кабинет")
+
+    bot_url = links.get("bot_url", "https://t.me/ваш_бот")
+    bot_label = links.get("bot_label", "Telegram-бот")
+
+    telegram_url = links.get("telegram_url", "https://t.me/ваш_ник_или_канал")
+    telegram_label = links.get("telegram_label", "Telegram")
+
+    group_url = links.get("group_url", "https://t.me/ваш_чат_или_группа")
+    group_label = links.get("group_label", "Группа Telegram")
+
+    repos_url = links.get("repos_url", f"https://github.com/{OWNER}?tab=repositories")
+    repos_label = links.get("repos_label", "Все репозитории")
+
+    lines = [
+        f'  <a href="{html.escape(cabinet_url)}">',
+        '    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=3200&pause=1000&color=38BDF8&center=true&vCenter=true&multiline=false&width=760&height=34&lines=SYSTEM+READY+%E2%80%A2+%D0%9C%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD+%D0%BF%D0%BE%D0%B4%D0%BF%D0%B8%D1%81%D0%BE%D0%BA+%7C+VPN+%D0%B8+%D0%BE%D0%B1%D1%85%D0%BE%D0%B4+DPI+%7C+%D0%A3%D1%82%D0%B8%D0%BB%D0%B8%D1%82%D1%8B+Remnawave;AUTO-SYNC+%E2%80%A2+%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3+%D0%B8+%D1%82%D0%B5%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F+%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D1%8F%D1%8E%D1%82%D1%81%D1%8F+%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8" alt="Live Status" />',
+        "  </a>",
+        "</div>",
+        "",
+        "<br>",
+        "",
+        "<!-- NAVBAR / CTA BUTTONS (БЕРУТСЯ ИЗ catalog.yml -> links) -->",
+        '<div align="center">',
+        "",
+        f"[![{cabinet_label}](https://img.shields.io/badge/🌐_WEB_CABINET-{encode_badge_part(cabinet_label)}-0284c7?style=for-the-badge&labelColor=0f172a)]({cabinet_url})",
+        f"[![{bot_label}](https://img.shields.io/badge/🤖_BOT-{encode_badge_part(bot_label)}-0ea5e9?style=for-the-badge&labelColor=0f172a)]({bot_url})",
+        f"[![{telegram_label}](https://img.shields.io/badge/✈️_TELEGRAM-{encode_badge_part(telegram_label)}-2563eb?style=for-the-badge&labelColor=0f172a)]({telegram_url})",
+        f"[![{group_label}](https://img.shields.io/badge/👥_GROUP-{encode_badge_part(group_label)}-4f46e5?style=for-the-badge&labelColor=0f172a)]({group_url})",
+        f"[![{repos_label}](https://img.shields.io/badge/📦_GITHUB-{encode_badge_part(repos_label)}-7c3aed?style=for-the-badge&labelColor=0f172a)]({repos_url})",
+    ]
+    return "\n".join(lines)
 
 
 def generate_stats_svg(profile, repos, out_path="assets/stats.svg"):
@@ -137,7 +178,7 @@ def generate_langs_svg(repos, out_path="assets/langs.svg"):
 
 
 def replace_block(text, tag, content):
-    pattern = rf"(<!-- AUTO-CATALOG:{tag}:START -->)(.*?)(<!-- AUTO-CATALOG:{tag}:END -->)"
+    pattern = rf"(<!-- AUTO-{tag}:START -->)(.*?)(<!-- AUTO-{tag}:END -->)"
     return re.sub(pattern, rf"\1\n{content}\n\3", text, flags=re.S)
 
 
@@ -212,7 +253,7 @@ def build_archive_table(items, repos):
 
 def main():
     with open("catalog.yml", "r", encoding="utf-8") as f:
-        cfg = yaml.safe_load(f)
+        cfg = yaml.safe_load(f) or {}
     with open("README.md", "r", encoding="utf-8") as f:
         readme = f.read()
 
@@ -222,13 +263,14 @@ def main():
     generate_langs_svg(repos, "assets/langs.svg")
 
     auto_archived = []
-    readme = replace_block(readme, "SHOP", build_table(cfg.get("shop", []), repos, [], auto_archived))
-    readme = replace_block(readme, "VPN", build_table(cfg.get("vpn", []), repos, [], auto_archived))
-    readme = replace_block(readme, "REMNAWAVE", build_table(cfg.get("remnawave", []), repos, [], auto_archived))
-    readme = replace_block(readme, "PRIVATE", build_private_table(cfg.get("private_vault", [])))
+    readme = replace_block(readme, "LINKS", build_links_block(cfg.get("links", {})))
+    readme = replace_block(readme, "CATALOG:SHOP", build_table(cfg.get("shop", []), repos, [], auto_archived))
+    readme = replace_block(readme, "CATALOG:VPN", build_table(cfg.get("vpn", []), repos, [], auto_archived))
+    readme = replace_block(readme, "CATALOG:REMNAWAVE", build_table(cfg.get("remnawave", []), repos, [], auto_archived))
+    readme = replace_block(readme, "CATALOG:PRIVATE", build_private_table(cfg.get("private_vault", [])))
 
     archive_items = list(cfg.get("archive", [])) + auto_archived
-    readme = replace_block(readme, "ARCHIVE", build_archive_table(archive_items, repos))
+    readme = replace_block(readme, "CATALOG:ARCHIVE", build_archive_table(archive_items, repos))
 
     with open("README.md", "w", encoding="utf-8") as f:
         f.write(readme)
