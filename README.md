@@ -9,6 +9,7 @@
 
 <!-- HERO SUBTITLE & TERMINAL -->
 <div align="center">
+<!-- AUTO-LINKS:START -->
   <a href="https://webcabinet.donmatteo.monster">
     <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=3200&pause=1000&color=38BDF8&center=true&vCenter=true&multiline=false&width=760&height=34&lines=SYSTEM+READY+%E2%80%A2+%D0%9C%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD+%D0%BF%D0%BE%D0%B4%D0%BF%D0%B8%D1%81%D0%BE%D0%BA+%7C+VPN+%D0%B8+%D0%BE%D0%B1%D1%85%D0%BE%D0%B4+DPI+%7C+%D0%A3%D1%82%D0%B8%D0%BB%D0%B8%D1%82%D1%8B+Remnawave;AUTO-SYNC+%E2%80%A2+%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3+%D0%B8+%D1%82%D0%B5%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F+%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D1%8F%D1%8E%D1%82%D1%81%D1%8F+%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8" alt="Live Status" />
   </a>
@@ -16,12 +17,15 @@
 
 <br>
 
-<!-- NAVBAR / CTA BUTTONS (КАК ШАПКА САЙТА) -->
+<!-- NAVBAR / CTA BUTTONS (БЕРУТСЯ ИЗ catalog.yml -> links) -->
 <div align="center">
 
-[![Открыть Web Cabinet](https://img.shields.io/badge/🌐_WEB_CABINET-Личный_кабинет-0284c7?style=for-the-badge&labelColor=0f172a)](https://webcabinet.donmatteo.monster)
-[![Telegram Поддержка](https://img.shields.io/badge/✈️_TELEGRAM-Связаться_с_автором-2563eb?style=for-the-badge&labelColor=0f172a)](https://t.me/ваш_ник)
-[![Все репозитории](https://img.shields.io/badge/📦_GITHUB-Все_проекты-7c3aed?style=for-the-badge&labelColor=0f172a)](https://github.com/DonMatteoVPN?tab=repositories)
+[![Личный кабинет](https://img.shields.io/badge/🌐_WEB_CABINET-Личный_кабинет-0284c7?style=for-the-badge&labelColor=0f172a)](https://webcabinet.donmatteo.monster)
+[![Telegram-бот](https://img.shields.io/badge/🤖_BOT-Telegram--бот-0ea5e9?style=for-the-badge&labelColor=0f172a)](https://t.me/ваш_бот)
+[![Telegram](https://img.shields.io/badge/✈️_TELEGRAM-Telegram-2563eb?style=for-the-badge&labelColor=0f172a)](https://t.me/ваш_ник_или_канал)
+[![Группа Telegram](https://img.shields.io/badge/👥_GROUP-Группа_Telegram-4f46e5?style=for-the-badge&labelColor=0f172a)](https://t.me/ваш_чат_или_группа)
+[![Все репозитории](https://img.shields.io/badge/📦_GITHUB-Все_репозитории-7c3aed?style=for-the-badge&labelColor=0f172a)](https://github.com/DonMatteoVPN?tab=repositories)
+<!-- AUTO-LINKS:END -->
 
 <br>
 
@@ -89,8 +93,8 @@
 <!-- AUTO-CATALOG:SHOP:START -->
 | Проект | Описание | Стек | Обновлено | Статус |
 | :--- | :--- | :---: | :---: | :---: |
-| **[remnawave-bedolaga-telegram-bot](https://github.com/DonMatteoVPN/remnawave-bedolaga-telegram-bot)** | Система продажи подписок в Telegram с веб-админкой (Remnawave 2.6.0+) | `Python` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/remnawave-bedolaga-telegram-bot?style=flat-square&label=&color=1e293b) | ![Active](https://img.shields.io/badge/Active-059669?style=flat-square) |
-| **Web Cabinet (reshala-app-portal.ru)** | Веб-кабинет пользователя: управление подписками, профилями и устройствами | `Web` | `Private` | ![Private](https://img.shields.io/badge/Private-7c3aed?style=flat-square) |
+| **[remnawave-bedolaga-telegram-bot](https://github.com/DonMatteoVPN/remnawave-bedolaga-telegram-bot)** | Система продажи подписок в Telegram с веб-админкой (интеграция с Remnawave 2.6.0+) | `Python` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/remnawave-bedolaga-telegram-bot?style=flat-square&label=&color=1e293b) | ![Active](https://img.shields.io/badge/Active-059669?style=flat-square) |
+| **Web Cabinet (`donmatteo.monster`)** | Веб-кабинет пользователя: управление подписками, профилями и устройствами | `Web` | `Private` | ![Private](https://img.shields.io/badge/Private-7c3aed?style=flat-square) |
 <!-- AUTO-CATALOG:SHOP:END -->
 
 ---
@@ -102,9 +106,9 @@
 <!-- AUTO-CATALOG:VPN:START -->
 | Проект | Описание | Стек | Обновлено | Статус |
 | :--- | :--- | :---: | :---: | :---: |
-| **[vpn-configs-for-russia](https://github.com/DonMatteoVPN/vpn-configs-for-russia)** | 🗽Бесплатные и проверенные VPN конфигурации, работающие в РФ ⚪ Белые списки / обход белых списков ⚪ Free and checked VPN configurations that work in Russia ⚪ Whitelists bypass | `Shell` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/vpn-configs-for-russia?style=flat-square&label=&color=1e293b) | ![Active](https://img.shields.io/badge/Active-059669?style=flat-square) |
-| **[redirect-page](https://github.com/DonMatteoVPN/redirect-page)** | Only redirect page.  | `HTML` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/redirect-page?style=flat-square&label=&color=1e293b) | ![Active](https://img.shields.io/badge/Active-059669?style=flat-square) |
-| **[censorcheck](https://github.com/DonMatteoVPN/censorcheck)** | Скрипт-чекер для проверки блокировок и цензуры на сервере | `Shell` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/censorcheck?style=flat-square&label=&color=1e293b) | ![Active](https://img.shields.io/badge/Active-059669?style=flat-square) |
+| **[vpn-configs-for-russia](https://github.com/DonMatteoVPN/vpn-configs-for-russia)** | Проверенные VPN-конфигурации для РФ, актуальные списки и обход белых списков | `Configs` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/vpn-configs-for-russia?style=flat-square&label=&color=1e293b) | ![Active](https://img.shields.io/badge/Active-059669?style=flat-square) |
+| **[redirect-page](https://github.com/DonMatteoVPN/redirect-page)** | Лёгкая страница переадресации для диплинков и быстрого импорта подписок в клиенты | `HTML` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/redirect-page?style=flat-square&label=&color=1e293b) | ![Active](https://img.shields.io/badge/Active-059669?style=flat-square) |
+| **[censorcheck](https://github.com/DonMatteoVPN/censorcheck)** | Консольный скрипт-чекер для проверки блокировок и цензуры на сервере | `Shell` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/censorcheck?style=flat-square&label=&color=1e293b) | ![Active](https://img.shields.io/badge/Active-059669?style=flat-square) |
 <!-- AUTO-CATALOG:VPN:END -->
 
 ---
@@ -116,7 +120,8 @@
 <!-- AUTO-CATALOG:REMNAWAVE:START -->
 | Проект | Описание | Стек | Обновлено | Статус |
 | :--- | :--- | :---: | :---: | :---: |
-| **[remnawave-bedolaga-telegram-bot](https://github.com/DonMatteoVPN/remnawave-bedolaga-telegram-bot)** | Система для продажи подписок в тг и вебе с вебадминкой интегрированный c Remnawave 2.6.0+ (https://docs.rw) | `Python` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/remnawave-bedolaga-telegram-bot?style=flat-square&label=&color=1e293b) | ![Active](https://img.shields.io/badge/Active-059669?style=flat-square) |
+| **[Reshala-Remnawave-Bedolaga](https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga)** | Комбайн для автоматизации, настройки и обслуживания серверов и панели Remnawave | `Shell` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/Reshala-Remnawave-Bedolaga?style=flat-square&label=&color=1e293b) | ![Active](https://img.shields.io/badge/Active-059669?style=flat-square) |
+| **[remnawave-bedolaga-telegram-bot](https://github.com/DonMatteoVPN/remnawave-bedolaga-telegram-bot)** | Связка Telegram-бота и веб-панели с API Remnawave 2.6.0+ | `Python` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/remnawave-bedolaga-telegram-bot?style=flat-square&label=&color=1e293b) | ![Active](https://img.shields.io/badge/Active-059669?style=flat-square) |
 <!-- AUTO-CATALOG:REMNAWAVE:END -->
 
 ---
@@ -146,7 +151,6 @@
 | Проект | Направление | Примечание | Статус |
 | :--- | :---: | :--- | :---: |
 | **[3x-ui-telegram-bot](https://github.com/DonMatteoVPN/3x-ui-telegram-bot)** | `VPN / Панели` | Бот для старой панели 3x-ui (перешёл на стек Remnawave) | ![Archive](https://img.shields.io/badge/Archive-475569?style=flat-square) |
-| **[Reshala-Remnawave-Bedolaga](https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga)** | `Eco System` | Инструмент для настоящих пацанов от Решалы | ![Archive](https://img.shields.io/badge/Archive-475569?style=flat-square) |
 <!-- AUTO-CATALOG:ARCHIVE:END -->
 
 </details>
@@ -159,18 +163,15 @@
 
 <div align="center">
 
-<!-- ЛОКАЛЬНЫЕ SVG-КАРТОЧКИ, КОТОРЫЕ ГЕНЕРИРУЕТ ACTION В ПАПКУ assets/ -->
 <img src="./assets/stats.svg" width="49%" alt="GitHub Stats" />
 <img src="./assets/langs.svg" width="49%" alt="Top Languages" />
 
 <br><br>
 
-<!-- ЛОКАЛЬНЫЙ ГРАФИК АКТИВНОСТИ / АНИМИРОВАННАЯ ЗМЕЙКА ПО ВАШИМ КОММИТАМ -->
 <img src="./assets/snake.svg" width="98%" alt="Contribution Snake" />
 
 <br><br>
 
-<!-- СТЕК ТЕХНОЛОГИЙ -->
 <img src="https://skillicons.dev/icons?i=linux,bash,python,docker,nginx,html,css,js,git,github&theme=dark" alt="Tech Stack" />
 
 </div>
