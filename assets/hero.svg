@@ -84,9 +84,9 @@
     <text x="600" y="138" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="56" font-weight="900" letter-spacing="-1">DonMatteo Eco System</text>
     <text x="600" y="178" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17" font-weight="500">Go &amp; Python Core  •  VPN-инфраструктура  •  Remnawave  •  Telegram-Shop</text>
 
-    <rect x="330" y="208" width="540" height="34" rx="17" fill="#081510" fill-opacity="0.92" stroke="#143326" stroke-width="1.2"/>
-    <rect x="330" y="208" width="540" height="2" rx="1" fill="url(#neonBar)" fill-opacity="0.65"/>
-    <text x="600" y="230" text-anchor="middle" fill="#34d399" font-family="Consolas, JetBrains Mono, monospace" font-size="13" font-weight="700" letter-spacing="1">PRIVATE CORE: 7  //  EDITED FORKS: 7  //  STARS: 258 ★</text>
+    <rect x="300" y="208" width="600" height="34" rx="17" fill="#081510" fill-opacity="0.92" stroke="#143326" stroke-width="1.2"/>
+    <rect x="300" y="208" width="600" height="2" rx="1" fill="url(#neonBar)" fill-opacity="0.65"/>
+    <text x="600" y="230" text-anchor="middle" fill="#34d399" font-family="Consolas, JetBrains Mono, monospace" font-size="13" font-weight="700" letter-spacing="1">OWN: 2  //  PRIVATE CORE: 7  //  FORKS: 7  //  STARS: 258 ★</text>
   </g>
 
   <rect x="0.75" y="0.75" width="1198.5" height="283.5" rx="19.25" stroke="#143326" stroke-width="1.5"/>
