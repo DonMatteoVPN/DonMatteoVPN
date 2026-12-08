@@ -90,7 +90,7 @@
 | Проект | Описание | Стек | Обновлено | Статус |
 | :--- | :--- | :---: | :---: | :---: |
 | **[remnawave-bedolaga-telegram-bot](https://github.com/DonMatteoVPN/remnawave-bedolaga-telegram-bot)** | Система продажи подписок в Telegram с веб-админкой (Remnawave 2.6.0+) | `Python` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/remnawave-bedolaga-telegram-bot?style=flat-square&label=&color=1e293b) | ![Active](https://img.shields.io/badge/Active-059669?style=flat-square) |
-| **Web Cabinet (donmatteo.monster)** | Веб-кабинет пользователя: управление подписками, профилями и устройствами | `Web` | `Private` | ![Private](https://img.shields.io/badge/Private-7c3aed?style=flat-square) |
+| **Web Cabinet (reshala-app-portal.ru)** | Веб-кабинет пользователя: управление подписками, профилями и устройствами | `Web` | `Private` | ![Private](https://img.shields.io/badge/Private-7c3aed?style=flat-square) |
 <!-- AUTO-CATALOG:SHOP:END -->
 
 ---
