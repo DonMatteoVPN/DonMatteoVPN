@@ -1,18 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="450" height="200" viewBox="0 0 450 200" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="205" viewBox="0 0 450 205" fill="none">
+  <style>
+    @keyframes growBar {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+    .barAnim {
+      transform-origin: 24px 64px;
+      animation: growBar 1.2s ease-out forwards;
+    }
+  </style>
   <defs>
     <linearGradient id="topLineL" x1="0" y1="0" x2="450" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#6366f1"/>
-      <stop offset="100%" stop-color="#8b5cf6"/>
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#c084fc"/>
     </linearGradient>
     <clipPath id="barClip">
-      <rect x="24" y="62" width="402" height="10" rx="5"/>
+      <rect x="24" y="64" width="402" height="11" rx="5.5"/>
     </clipPath>
   </defs>
-  <rect width="450" height="200" rx="14" fill="#0d1117"/>
-  <rect x="0.75" y="0.75" width="448.5" height="198.5" rx="13.25" stroke="#1e293b" stroke-width="1.5"/>
-  <rect x="24" y="0" width="120" height="2.5" rx="1.25" fill="url(#topLineL)"/>
-  <text x="24" y="36" fill="#38bdf8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="700">Наиболее используемые языки</text>
-  <rect x="24" y="62" width="402" height="10" rx="5" fill="#1e293b"/>
-  <g clip-path="url(#barClip)"><rect x="24" y="62" width="201" height="10" fill="#89e051"/><rect x="225" y="62" width="100" height="10" fill="#e34c26"/><rect x="325" y="62" width="101" height="10" fill="#3572A5"/></g>
-  <circle cx="29" cy="97.5" r="4.5" fill="#89e051"/><text x="42" y="102" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">Shell <tspan fill="#94a3b8" font-family="Consolas, monospace">50.0%</tspan></text><circle cx="234" cy="97.5" r="4.5" fill="#e34c26"/><text x="247" y="102" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">HTML <tspan fill="#94a3b8" font-family="Consolas, monospace">25.0%</tspan></text><circle cx="29" cy="125.5" r="4.5" fill="#3572A5"/><text x="42" y="130" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">Python <tspan fill="#94a3b8" font-family="Consolas, monospace">25.0%</tspan></text>
+  <rect width="450" height="205" rx="16" fill="#0b1120"/>
+  <rect x="0.75" y="0.75" width="448.5" height="203.5" rx="15.25" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="24" y="0" width="130" height="3" rx="1.5" fill="url(#topLineL)"/>
+  <text x="24" y="38" fill="#818cf8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15.5" font-weight="800">CORE // LANGUAGES</text>
+  <rect x="24" y="64" width="402" height="11" rx="5.5" fill="#1e293b"/>
+  <g clip-path="url(#barClip)"><g class="barAnim"><rect x="24" y="64" width="201" height="11" fill="#89e051"/><rect x="225" y="64" width="100" height="11" fill="#e34c26"/><rect x="325" y="64" width="101" height="11" fill="#3572A5"/></g></g>
+  <rect x="24" y="96" width="8" height="8" rx="2" fill="#89e051"/><text x="40" y="106" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">Shell <tspan fill="#94a3b8" font-family="Consolas, monospace">50.0%</tspan></text><rect x="229" y="96" width="8" height="8" rx="2" fill="#e34c26"/><text x="245" y="106" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">HTML <tspan fill="#94a3b8" font-family="Consolas, monospace">25.0%</tspan></text><rect x="24" y="124" width="8" height="8" rx="2" fill="#3572A5"/><text x="40" y="134" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">Python <tspan fill="#94a3b8" font-family="Consolas, monospace">25.0%</tspan></text>
 </svg>

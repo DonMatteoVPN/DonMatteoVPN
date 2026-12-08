@@ -1,47 +1,93 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="285" viewBox="0 0 1200 285" fill="none">
+  <style>
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    @keyframes scanMove {
+      0% { transform: translateX(-300px); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { transform: translateX(1200px); opacity: 0; }
+    }
+    .float1 { animation: floatY 4.2s ease-in-out infinite; }
+    .float2 { animation: floatY 5.4s ease-in-out infinite 0.7s; }
+    .float3 { animation: floatY 3.8s ease-in-out infinite 1.2s; }
+    .pulse { animation: pulseDot 1.8s ease-in-out infinite; }
+    .scanner { animation: scanMove 4.5s linear infinite; }
+  </style>
+
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="260" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#070b14"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="285" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060913"/>
       <stop offset="50%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#060913"/>
     </linearGradient>
-    <radialGradient id="glowLeft" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 40) rotate(35) scale(480 240)">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+    <radialGradient id="glowL" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(200 60) rotate(25) scale(460 220)">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.26"/>
       <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glowRight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 220) rotate(-25) scale(460 220)">
-      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.24"/>
-      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    <radialGradient id="glowR" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1000 225) rotate(-25) scale(460 220)">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="accentBar" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+    <linearGradient id="neonBar" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="50%" stop-color="#6366f1"/>
-      <stop offset="100%" stop-color="#8b5cf6"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#c084fc"/>
     </linearGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.7" stroke-opacity="0.5"/>
+    <linearGradient id="scanGrad" x1="0" y1="0" x2="260" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1e293b" stroke-width="0.8" stroke-opacity="0.65"/>
     </pattern>
+    <clipPath id="heroClip">
+      <rect width="1200" height="285" rx="20"/>
+    </clipPath>
   </defs>
 
-  <rect width="1200" height="260" rx="18" fill="url(#bg)"/>
-  <rect width="1200" height="260" rx="18" fill="url(#grid)"/>
-  <rect width="1200" height="260" rx="18" fill="url(#glowLeft)"/>
-  <rect width="1200" height="260" rx="18" fill="url(#glowRight)"/>
-  <rect x="0.75" y="0.75" width="1198.5" height="258.5" rx="17.25" stroke="#1e293b" stroke-width="1.5"/>
-  <rect x="300" y="0" width="600" height="3" rx="1.5" fill="url(#accentBar)"/>
+  <g clip-path="url(#heroClip)">
+    <rect width="1200" height="285" fill="url(#bg)"/>
+    <rect width="1200" height="285" fill="url(#grid)"/>
+    <rect width="1200" height="285" fill="url(#glowL)"/>
+    <rect width="1200" height="285" fill="url(#glowR)"/>
 
-  <!-- Status Pill -->
-  <rect x="495" y="34" width="210" height="28" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
-  <circle cx="515" cy="48" r="4.5" fill="#10b981"/>
-  <text x="608" y="52.5" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.4">SYSTEM ONLINE</text>
+    <!-- Animated Neon Scanner Beam -->
+    <rect class="scanner" x="0" y="0" width="260" height="3" fill="url(#scanGrad)"/>
+    <rect class="scanner" x="0" y="282" width="260" height="3" fill="url(#scanGrad)"/>
 
-  <!-- Main Title -->
-  <text x="600" y="132" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="-0.8">DonMatteo Eco System</text>
+    <!-- Floating Voxel Cubes -->
+    <g class="float1"><polygon points="115,84 137,97 115,110 93,97" fill="#38bdf8" fill-opacity="0.9"/><polygon points="93,97 115,110 115,136 93,123" fill="#0284c7" fill-opacity="0.85"/><polygon points="137,97 115,110 115,136 137,123" fill="#1e3a8a" fill-opacity="0.95"/><polyline points="93,97 115,110 137,97" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/></g><g class="float2"><polygon points="175,169 188,177 175,185 162,177" fill="#38bdf8" fill-opacity="0.9"/><polygon points="162,177 175,185 175,201 162,193" fill="#0284c7" fill-opacity="0.85"/><polygon points="188,177 175,185 175,201 188,193" fill="#1e3a8a" fill-opacity="0.95"/><polyline points="162,177 175,185 188,177" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/></g><g class="float3"><polygon points="75,186 87,193 75,200 63,193" fill="#38bdf8" fill-opacity="0.9"/><polygon points="63,193 75,200 75,214 63,207" fill="#0284c7" fill-opacity="0.85"/><polygon points="87,193 75,200 75,214 87,207" fill="#1e3a8a" fill-opacity="0.95"/><polyline points="63,193 75,200 87,193" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/></g><g class="float2"><polygon points="1085,89 1107,102 1085,115 1063,102" fill="#38bdf8" fill-opacity="0.9"/><polygon points="1063,102 1085,115 1085,141 1063,128" fill="#0284c7" fill-opacity="0.85"/><polygon points="1107,102 1085,115 1085,141 1107,128" fill="#1e3a8a" fill-opacity="0.95"/><polyline points="1063,102 1085,115 1107,102" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/></g><g class="float1"><polygon points="1025,174 1038,182 1025,190 1012,182" fill="#38bdf8" fill-opacity="0.9"/><polygon points="1012,182 1025,190 1025,206 1012,198" fill="#0284c7" fill-opacity="0.85"/><polygon points="1038,182 1025,190 1025,206 1038,198" fill="#1e3a8a" fill-opacity="0.95"/><polyline points="1012,182 1025,190 1038,182" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/></g><g class="float3"><polygon points="1125,191 1137,198 1125,205 1113,198" fill="#38bdf8" fill-opacity="0.9"/><polygon points="1113,198 1125,205 1125,219 1113,212" fill="#0284c7" fill-opacity="0.85"/><polygon points="1137,198 1125,205 1125,219 1137,212" fill="#1e3a8a" fill-opacity="0.95"/><polyline points="1113,198 1125,205 1137,198" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/></g>
 
-  <!-- Subtitle -->
-  <text x="600" y="172" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17" font-weight="500">Магазин &amp; Бот  •  VPN-инфраструктура  •  Remnawave  •  Private &amp; Forks</text>
+    <!-- HUD Corner Brackets -->
+    <path d="M 22 46 L 22 22 L 46 22" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 1154 22 L 1178 22 L 1178 46" stroke="#818cf8" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 22 239 L 22 263 L 46 263" stroke="#818cf8" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 1154 263 L 1178 263 L 1178 239" stroke="#c084fc" stroke-width="2" stroke-linecap="round"/>
 
-  <!-- Live Counters Pill -->
-  <rect x="380" y="198" width="440" height="30" rx="15" fill="#0b1120" fill-opacity="0.8" stroke="#1e293b" stroke-width="1"/>
-  <text x="600" y="217.5" text-anchor="middle" fill="#38bdf8" font-family="Consolas, JetBrains Mono, monospace" font-size="12.5" font-weight="600">3 авторских  •  3 закрытых модулей  •  2 форка  •  266 ★</text>
+    <!-- Status Pill -->
+    <rect x="495" y="34" width="210" height="30" rx="15" fill="#0b1120" fill-opacity="0.9" stroke="#1e293b" stroke-width="1.2"/>
+    <circle class="pulse" cx="517" cy="49" r="4.5" fill="#10b981"/>
+    <text x="608" y="53.5" text-anchor="middle" fill="#e2e8f0" font-family="Consolas, JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing="1.8">SYSTEM ONLINE</text>
+
+    <!-- Title -->
+    <text x="600" y="138" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="56" font-weight="900" letter-spacing="-1">DonMatteo Eco System</text>
+
+    <!-- Subtitle -->
+    <text x="600" y="178" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17" font-weight="500">Магазин &amp; Бот  •  VPN-инфраструктура  •  Remnawave  •  Private &amp; Forks</text>
+
+    <!-- Live HUD Counters -->
+    <rect x="330" y="208" width="540" height="34" rx="17" fill="#0b1120" fill-opacity="0.92" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="330" y="208" width="540" height="2" rx="1" fill="url(#neonBar)" fill-opacity="0.6"/>
+    <text x="600" y="230" text-anchor="middle" fill="#38bdf8" font-family="Consolas, JetBrains Mono, monospace" font-size="13" font-weight="700" letter-spacing="1">OWN: 3  //  PRIVATE: 3  //  FORKS: 2  //  STARS: 266 ★</text>
+  </g>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="283.5" rx="19.25" stroke="#1e293b" stroke-width="1.5"/>
 </svg>
