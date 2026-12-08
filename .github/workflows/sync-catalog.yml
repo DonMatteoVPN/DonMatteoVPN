@@ -39,11 +39,11 @@ jobs:
 
       - name: Commit updated portal
         run: |
-           git config user.name "github-actions[bot]"
-           git config user.email "github-actions[bot]@users.noreply.github.com"
-           git add README.md assets/
-           if ! git diff --cached --quiet; then
-             git commit -m "chore: update DonMatteo Eco System portal & stats"
-             git pull --rebase origin main
-             git push
-           fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update DonMatteo Eco System portal & stats"
+            git pull --rebase --autostash origin main
+            git push
+          fi
