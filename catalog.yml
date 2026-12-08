@@ -27,7 +27,7 @@
 #    Если хотите временно скрыть — поставьте символ `#` в начале каждой его строки.
 # ==============================================================================
 
-theme: "cyber"
+theme: "emerald"
 
 hero:
   title: "DonMatteo Eco System"
@@ -39,13 +39,13 @@ hero:
 # ------------------------------------------------------------------------------
 links:
   cabinet_url: "https://reshala-app-portal.ru/"
-  cabinet_label: "Личный кабинет"
+  cabinet_label: "DonMatteo Shop"
 
   bot_url: "https://t.me/DonMatteoEcoSystem_bot"
   bot_label: "Telegram-Shop"
 
-  web_url: "https://webcabinet.donmatteo.monster"
-  web_label: "Веб-кабинет VPN"
+  # web_url: "https://webcabinet.donmatteo.monster"
+  # web_label: "Веб-кабинет VPN"
 
   group_url: "https://t.me/reshala_prod"
   group_label: "Группа Telegram"
@@ -59,9 +59,9 @@ links:
 display:
   top_buttons: true       # Верхние кнопки (Кабинет, Бот, Веб-VPN, Группа, Репы)
   showcase_cards: true    # 4 большие кликабельные карточки направлений
-  own_projects: false     # Открытые авторские репы (включите true, когда добавите)
+  own_projects: true     # Открытые авторские репы (включите true, когда добавите)
   shop_private: true      # Приватное ядро (рендерится красивыми SVG-карточками)
-  forks: false             # Только доработанные вами публичные форки
+  forks: true             # Только доработанные вами публичные форки
   archive: true           # Архив (свёрнутый блок внизу)
   telemetry: true         # Статистика, языки, змейка и иконки стека
 
