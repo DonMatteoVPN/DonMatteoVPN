@@ -9,6 +9,51 @@ import yaml
 OWNER = os.getenv("GITHUB_REPOSITORY_OWNER", "DonMatteoVPN")
 TOKEN = os.getenv("GITHUB_TOKEN", "")
 
+THEMES = {
+    "cyber": {
+        "primary": "#38bdf8",
+        "secondary": "#818cf8",
+        "accent": "#c084fc",
+        "bg1": "#060913",
+        "bg2": "#0f172a",
+        "card_bg": "#0b1120",
+        "border": "#1e293b",
+        "badge_hex": "0284c7",
+        "badge_alt": "4f46e5",
+        "cube_top": "#38bdf8",
+        "cube_left": "#0284c7",
+        "cube_right": "#1e3a8a",
+    },
+    "emerald": {
+        "primary": "#34d399",
+        "secondary": "#10b981",
+        "accent": "#a3e635",
+        "bg1": "#050d0a",
+        "bg2": "#0b1f17",
+        "card_bg": "#081510",
+        "border": "#143326",
+        "badge_hex": "059669",
+        "badge_alt": "15803d",
+        "cube_top": "#4ade80",
+        "cube_left": "#16a34a",
+        "cube_right": "#14532d",
+    },
+    "crimson": {
+        "primary": "#fb7185",
+        "secondary": "#f97316",
+        "accent": "#facc15",
+        "bg1": "#11070a",
+        "bg2": "#240d14",
+        "card_bg": "#160a0e",
+        "border": "#3b1722",
+        "badge_hex": "e11d48",
+        "badge_alt": "ea580c",
+        "cube_top": "#fb7185",
+        "cube_left": "#e11d48",
+        "cube_right": "#881337",
+    },
+}
+
 LANG_COLORS = {
     "Python": "#3572A5",
     "Shell": "#89e051",
@@ -23,7 +68,7 @@ LANG_COLORS = {
 
 
 def api_get(url: str):
-    headers = {"Accept": "application/vnd.github+json", "User-Agent": "DonMatteo-Portal-Sync"}
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "DonMatteo-HUD-Portal"}
     if TOKEN:
         headers["Authorization"] = f"Bearer {TOKEN}"
     req = urllib.request.Request(url, headers=headers)
@@ -52,76 +97,202 @@ def encode_badge_part(text: str) -> str:
     return urllib.parse.quote(text.replace(" ", "_").replace("-", "--"), safe="_")
 
 
-def generate_hero_svg(hero_cfg: dict, counts: dict, out_path="assets/hero.svg"):
+def voxel_cube(x: int, y: int, s: int, t: dict, anim_class: str) -> str:
+    """Draws an isometric 3D voxel cube (Minecraft / network node aesthetic)."""
+    dx = int(s * 0.866)
+    dy = int(s * 0.5)
+    top = f"{x},{y - s} {x + dx},{y - dy} {x},{y} {x - dx},{y - dy}"
+    left = f"{x - dx},{y - dy} {x},{y} {x},{y + s} {x - dx},{y + dy}"
+    right = f"{x + dx},{y - dy} {x},{y} {x},{y + s} {x + dx},{y + dy}"
+    return (
+        f'<g class="{anim_class}">'
+        f'<polygon points="{top}" fill="{t["cube_top"]}" fill-opacity="0.9"/>'
+        f'<polygon points="{left}" fill="{t["cube_left"]}" fill-opacity="0.85"/>'
+        f'<polygon points="{right}" fill="{t["cube_right"]}" fill-opacity="0.95"/>'
+        f'<polyline points="{x - dx},{y - dy} {x},{y} {x + dx},{y - dy}" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>'
+        f"</g>"
+    )
+
+
+def generate_hero_svg(hero_cfg: dict, counts: dict, t: dict, out_path="assets/hero.svg"):
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     title = html.escape(hero_cfg.get("title", "DonMatteo Eco System"))
-    subtitle = html.escape(
-        hero_cfg.get("subtitle", "Магазин & Бот  •  VPN-инфраструктура  •  Remnawave  •  Private & Forks")
-    )
-    status = html.escape(hero_cfg.get("status", "ECOSYSTEM ONLINE"))
+    subtitle = html.escape(hero_cfg.get("subtitle", "Магазин & Бот  •  VPN-инфраструктура  •  Remnawave"))
+    status = html.escape(hero_cfg.get("status", "SYSTEM ONLINE"))
     counters_line = (
-        f"{counts['own']} авторских  •  {counts['private']} закрытых модулей  •  "
-        f"{counts['forks']} форка  •  {counts['stars']} ★"
+        f"OWN: {counts['own']}  //  PRIVATE: {counts['private']}  //  "
+        f"FORKS: {counts['forks']}  //  STARS: {counts['stars']} ★"
     )
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" fill="none">
+    cubes = (
+        voxel_cube(115, 110, 26, t, "float1")
+        + voxel_cube(175, 185, 16, t, "float2")
+        + voxel_cube(75, 200, 14, t, "float3")
+        + voxel_cube(1085, 115, 26, t, "float2")
+        + voxel_cube(1025, 190, 16, t, "float1")
+        + voxel_cube(1125, 205, 14, t, "float3")
+    )
+
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="285" viewBox="0 0 1200 285" fill="none">
+  <style>
+    @keyframes floatY {{
+      0%, 100% {{ transform: translateY(0px); }}
+      50% {{ transform: translateY(-10px); }}
+    }}
+    @keyframes pulseDot {{
+      0%, 100% {{ opacity: 1; }}
+      50% {{ opacity: 0.35; }}
+    }}
+    @keyframes scanMove {{
+      0% {{ transform: translateX(-300px); opacity: 0; }}
+      15% {{ opacity: 0.9; }}
+      85% {{ opacity: 0.9; }}
+      100% {{ transform: translateX(1200px); opacity: 0; }}
+    }}
+    .float1 {{ animation: floatY 4.2s ease-in-out infinite; }}
+    .float2 {{ animation: floatY 5.4s ease-in-out infinite 0.7s; }}
+    .float3 {{ animation: floatY 3.8s ease-in-out infinite 1.2s; }}
+    .pulse {{ animation: pulseDot 1.8s ease-in-out infinite; }}
+    .scanner {{ animation: scanMove 4.5s linear infinite; }}
+  </style>
+
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="260" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#070b14"/>
-      <stop offset="50%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#0b1120"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="285" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{t['bg1']}"/>
+      <stop offset="50%" stop-color="{t['bg2']}"/>
+      <stop offset="100%" stop-color="{t['bg1']}"/>
     </linearGradient>
-    <radialGradient id="glowLeft" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 40) rotate(35) scale(480 240)">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    <radialGradient id="glowL" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(200 60) rotate(25) scale(460 220)">
+      <stop offset="0%" stop-color="{t['primary']}" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="{t['primary']}" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glowRight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 220) rotate(-25) scale(460 220)">
-      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.24"/>
-      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    <radialGradient id="glowR" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1000 225) rotate(-25) scale(460 220)">
+      <stop offset="0%" stop-color="{t['secondary']}" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="{t['secondary']}" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="accentBar" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="50%" stop-color="#6366f1"/>
-      <stop offset="100%" stop-color="#8b5cf6"/>
+    <linearGradient id="neonBar" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{t['primary']}"/>
+      <stop offset="50%" stop-color="{t['secondary']}"/>
+      <stop offset="100%" stop-color="{t['accent']}"/>
     </linearGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.7" stroke-opacity="0.5"/>
+    <linearGradient id="scanGrad" x1="0" y1="0" x2="260" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{t['primary']}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{t['primary']}" stop-opacity="1"/>
+      <stop offset="100%" stop-color="{t['accent']}" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="{t['border']}" stroke-width="0.8" stroke-opacity="0.65"/>
     </pattern>
+    <clipPath id="heroClip">
+      <rect width="1200" height="285" rx="20"/>
+    </clipPath>
   </defs>
 
-  <rect width="1200" height="260" rx="18" fill="url(#bg)"/>
-  <rect width="1200" height="260" rx="18" fill="url(#grid)"/>
-  <rect width="1200" height="260" rx="18" fill="url(#glowLeft)"/>
-  <rect width="1200" height="260" rx="18" fill="url(#glowRight)"/>
-  <rect x="0.75" y="0.75" width="1198.5" height="258.5" rx="17.25" stroke="#1e293b" stroke-width="1.5"/>
-  <rect x="300" y="0" width="600" height="3" rx="1.5" fill="url(#accentBar)"/>
+  <g clip-path="url(#heroClip)">
+    <rect width="1200" height="285" fill="url(#bg)"/>
+    <rect width="1200" height="285" fill="url(#grid)"/>
+    <rect width="1200" height="285" fill="url(#glowL)"/>
+    <rect width="1200" height="285" fill="url(#glowR)"/>
 
-  <!-- Status Pill -->
-  <rect x="495" y="34" width="210" height="28" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
-  <circle cx="515" cy="48" r="4.5" fill="#10b981"/>
-  <text x="608" y="52.5" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.4">{status}</text>
+    <!-- Animated Neon Scanner Beam -->
+    <rect class="scanner" x="0" y="0" width="260" height="3" fill="url(#scanGrad)"/>
+    <rect class="scanner" x="0" y="282" width="260" height="3" fill="url(#scanGrad)"/>
 
-  <!-- Main Title -->
-  <text x="600" y="132" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="-0.8">{title}</text>
+    <!-- Floating Voxel Cubes -->
+    {cubes}
 
-  <!-- Subtitle -->
-  <text x="600" y="172" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17" font-weight="500">{subtitle}</text>
+    <!-- HUD Corner Brackets -->
+    <path d="M 22 46 L 22 22 L 46 22" stroke="{t['primary']}" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 1154 22 L 1178 22 L 1178 46" stroke="{t['secondary']}" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 22 239 L 22 263 L 46 263" stroke="{t['secondary']}" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 1154 263 L 1178 263 L 1178 239" stroke="{t['accent']}" stroke-width="2" stroke-linecap="round"/>
 
-  <!-- Live Counters Pill -->
-  <rect x="380" y="198" width="440" height="30" rx="15" fill="#0b1120" fill-opacity="0.8" stroke="#1e293b" stroke-width="1"/>
-  <text x="600" y="217.5" text-anchor="middle" fill="#38bdf8" font-family="Consolas, JetBrains Mono, monospace" font-size="12.5" font-weight="600">{html.escape(counters_line)}</text>
+    <!-- Status Pill -->
+    <rect x="495" y="34" width="210" height="30" rx="15" fill="{t['card_bg']}" fill-opacity="0.9" stroke="{t['border']}" stroke-width="1.2"/>
+    <circle class="pulse" cx="517" cy="49" r="4.5" fill="#10b981"/>
+    <text x="608" y="53.5" text-anchor="middle" fill="#e2e8f0" font-family="Consolas, JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing="1.8">{status}</text>
+
+    <!-- Title -->
+    <text x="600" y="138" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="56" font-weight="900" letter-spacing="-1">{title}</text>
+
+    <!-- Subtitle -->
+    <text x="600" y="178" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17" font-weight="500">{subtitle}</text>
+
+    <!-- Live HUD Counters -->
+    <rect x="330" y="208" width="540" height="34" rx="17" fill="{t['card_bg']}" fill-opacity="0.92" stroke="{t['border']}" stroke-width="1.2"/>
+    <rect x="330" y="208" width="540" height="2" rx="1" fill="url(#neonBar)" fill-opacity="0.6"/>
+    <text x="600" y="230" text-anchor="middle" fill="{t['primary']}" font-family="Consolas, JetBrains Mono, monospace" font-size="13" font-weight="700" letter-spacing="1">{html.escape(counters_line)}</text>
+  </g>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="283.5" rx="19.25" stroke="{t['border']}" stroke-width="1.5"/>
 </svg>'''
 
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(svg)
 
 
-def build_top_buttons(links: dict) -> str:
+def generate_bento_card(filename, tag, title, line1, line2, cta, accent_color, t):
+    out_path = os.path.join("assets", filename)
+    os.makedirs("assets", exist_ok=True)
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="560" height="168" viewBox="0 0 560 168" fill="none">
+  <defs>
+    <radialGradient id="cg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(510 20) rotate(135) scale(240 160)">
+      <stop offset="0%" stop-color="{accent_color}" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="{accent_color}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="560" height="168" rx="16" fill="{t['card_bg']}"/>
+  <rect width="560" height="168" rx="16" fill="url(#cg)"/>
+  <rect x="0.75" y="0.75" width="558.5" height="166.5" rx="15.25" stroke="{t['border']}" stroke-width="1.5"/>
+  <rect x="24" y="0" width="90" height="3" rx="1.5" fill="{accent_color}"/>
+
+  <!-- Tag Pill -->
+  <rect x="24" y="20" width="160" height="22" rx="11" fill="{accent_color}" fill-opacity="0.14" stroke="{accent_color}" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="104" y="34.5" text-anchor="middle" fill="{accent_color}" font-family="Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1">{html.escape(tag)}</text>
+
+  <!-- Title -->
+  <text x="24" y="72" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="20" font-weight="800">{html.escape(title)}</text>
+
+  <!-- Description -->
+  <text x="24" y="100" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5">{html.escape(line1)}</text>
+  <text x="24" y="120" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5">{html.escape(line2)}</text>
+
+  <!-- CTA -->
+  <text x="24" y="148" fill="{accent_color}" font-family="Consolas, monospace" font-size="12.5" font-weight="700">{html.escape(cta)}</text>
+  <path d="M 526 144 L 536 144 L 536 134" stroke="{accent_color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+</svg>'''
+
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(svg)
+
+
+def generate_footer_svg(t: dict, out_path="assets/footer.svg"):
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="72" viewBox="0 0 1200 72" fill="none">
+  <defs>
+    <linearGradient id="fGrad" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{t['primary']}"/>
+      <stop offset="50%" stop-color="{t['secondary']}"/>
+      <stop offset="100%" stop-color="{t['accent']}"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="72" rx="14" fill="{t['card_bg']}"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="70.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
+  <rect x="350" y="0" width="500" height="2.5" rx="1.25" fill="url(#fGrad)"/>
+  <text x="600" y="34" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700">DonMatteo Eco System  •  Centralized GitHub Hub</text>
+  <text x="600" y="54" text-anchor="middle" fill="#64748b" font-family="Consolas, monospace" font-size="11.5">AUTO-SYNCED FROM catalog.yml  //  POWERED BY GITHUB ACTIONS</text>
+</svg>'''
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(svg)
+
+
+def build_top_buttons(links: dict, t: dict) -> str:
     items = [
-        ("🌐_CABINET", links.get("cabinet_label", "Личный кабинет"), links.get("cabinet_url", "#"), "0284c7"),
+        ("🌐_CABINET", links.get("cabinet_label", "Личный кабинет"), links.get("cabinet_url", "#"), t["badge_hex"]),
         ("🤖_SHOP_BOT", links.get("bot_label", "Telegram-Shop"), links.get("bot_url", "#"), "0ea5e9"),
         ("🛡️_VPN_WEB", links.get("web_label", "Веб-кабинет VPN"), links.get("web_url", "#"), "2563eb"),
-        ("👥_GROUP", links.get("group_label", "Группа Telegram"), links.get("group_url", "#"), "4f46e5"),
+        ("👥_GROUP", links.get("group_label", "Группа Telegram"), links.get("group_url", "#"), t["badge_alt"]),
         ("📦_REPOS", links.get("repos_label", "Все репозитории"), links.get("repos_url", "#"), "7c3aed"),
     ]
     badges = [
@@ -151,60 +322,68 @@ def build_nav(display: dict) -> str:
     return '<br>\n\n<div align="center">\n\n' + " &nbsp;｜&nbsp;\n".join(nav_items) + "\n\n</div>"
 
 
-def build_showcase_cards(links: dict) -> str:
+def build_showcase_cards(links: dict, counts: dict, t: dict) -> str:
+    generate_bento_card(
+        "card_shop.svg",
+        "SHOP & CABINET",
+        "Магазин, Telegram-бот и Веб-VPN",
+        "Автовыдача подписок, управление устройствами и тарифами",
+        "в единой экосистеме DonMatteo (Telegram-Shop + Web Portal).",
+        "ОТКРЫТЬ ЛИЧНЫЙ КАБИНЕТ ↗",
+        t["primary"],
+        t,
+    )
+    generate_bento_card(
+        "card_own.svg",
+        f"OWN CODE • {counts['own']} REPOS",
+        "Свои проекты и VPN-инфраструктура",
+        "Авторские утилиты, конфиги маршрутизации для РФ, чекеры",
+        "цензуры и диплинк-редиректы — без примеси форков.",
+        "ПЕРЕЙТИ К ПРОЕКТАМ ↓",
+        "#10b981",
+        t,
+    )
+    generate_bento_card(
+        "card_forks.svg",
+        f"FORKS • {counts['forks']} REPOS",
+        "Форки (Remnawave и автоматизация)",
+        "Адаптированные боты и скрипты обслуживания серверов",
+        "вынесены в отдельный блок для полной прозрачности.",
+        "СМОТРЕТЬ ФОРКИ ↓",
+        t["secondary"],
+        t,
+    )
+    generate_bento_card(
+        "card_archive.svg",
+        "COMMUNITY & ARCHIVE",
+        "Сообщество Telegram и Архив",
+        "Устаревшие проекты аккуратно скрыты внизу страницы,",
+        "а все свежие релизы и обсуждения — в группе Telegram.",
+        "ОТКРЫТЬ ГРУППУ TELEGRAM ↗",
+        t["accent"],
+        t,
+    )
+
     cabinet_url = html.escape(links.get("cabinet_url", "#"))
-    bot_url = html.escape(links.get("bot_url", "#"))
-    web_url = html.escape(links.get("web_url", "#"))
     group_url = html.escape(links.get("group_url", "#"))
 
     return f"""---
 
 ### 🧩 Направления экосистемы
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h4>🛒 Магазин, бот и личный кабинет</h4>
-      <p>Продажа подписок, автоматизация через <b>Telegram-Shop</b>, личный кабинет и веб-интерфейс <b>VPN</b> для клиентов.</p>
-      <p>
-        <a href="{cabinet_url}"><img src="https://img.shields.io/badge/Личный_кабинет_↗-0284c7?style=flat-square" alt="Cabinet" /></a>
-        <a href="{bot_url}"><img src="https://img.shields.io/badge/Telegram--Shop_↗-0ea5e9?style=flat-square" alt="Bot" /></a>
-        <a href="{web_url}"><img src="https://img.shields.io/badge/Веб_VPN_↗-2563eb?style=flat-square" alt="VPN Web" /></a>
-      </p>
-    </td>
-    <td width="50%" valign="top">
-      <h4>🚀 Свои проекты и VPN-инфраструктура</h4>
-      <p>Авторские утилиты, конфигурации маршрутизации, скрипты проверки сети и диплинк-редиректы — без примеси сторонних форков.</p>
-      <p>
-        <a href="#-свои-проекты"><img src="https://img.shields.io/badge/Свои_проекты_↓-059669?style=flat-square" alt="Own" /></a>
-        <a href="#-закрытые-проекты-магазина-и-бота"><img src="https://img.shields.io/badge/Закрытые_модули_↓-7c3aed?style=flat-square" alt="Private" /></a>
-      </p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h4>🍴 Форки (Remnawave и инструменты)</h4>
-      <p>Адаптированные форки ботов и скриптов автоматизации вынесены в отдельный блок для прозрачности.</p>
-      <p>
-        <a href="#-форки"><img src="https://img.shields.io/badge/Открыть_форки_↓-4f46e5?style=flat-square" alt="Forks" /></a>
-      </p>
-    </td>
-    <td width="50%" valign="top">
-      <h4>📦 Архив и сообщество</h4>
-      <p>Устаревшие проекты аккуратно скрыты в архиве, а все новости и обсуждения — в группе Telegram.</p>
-      <p>
-        <a href="#-архив-и-неподдерживаемые-проекты"><img src="https://img.shields.io/badge/Архив_↓-475569?style=flat-square" alt="Archive" /></a>
-        <a href="{group_url}"><img src="https://img.shields.io/badge/Группа_Telegram_↗-3730a3?style=flat-square" alt="Group" /></a>
-      </p>
-    </td>
-  </tr>
-</table>"""
+<div align="center">
+  <a href="{cabinet_url}"><img src="./assets/card_shop.svg" width="49%" alt="Магазин и кабинет" /></a>
+  <a href="#-свои-проекты"><img src="./assets/card_own.svg" width="49%" alt="Свои проекты" /></a>
+  <br>
+  <a href="#-форки"><img src="./assets/card_forks.svg" width="49%" alt="Форки" /></a>
+  <a href="{group_url}"><img src="./assets/card_archive.svg" width="49%" alt="Сообщество и архив" /></a>
+</div>"""
 
 
 def format_tags(tags):
     if not tags:
         return "`Eco System`"
-    return " ".join(f"`{t}`" for t in tags)
+    return " ".join(f"`{tg}`" for tg in tags)
 
 
 def build_repo_section(title, emoji, subtitle, items, repos, auto_archive_bucket, is_fork=False):
@@ -263,7 +442,7 @@ def build_shop_private_section(items):
 
 ### 🛒 Закрытые проекты магазина и бота
 
-> Приватные и коммерческие модули, работающие внутри магазина, бота и веб-кабинета (без битых ссылок `404`):
+> Приватные и коммерческие модули внутри магазина, бота и веб-кабинета (без битых ссылок `404`):
 
 {chr(10).join(rows)}"""
 
@@ -320,7 +499,7 @@ def build_telemetry_section(tech_stack: str):
 </div>"""
 
 
-def generate_stats_svg(profile, repos, out_path="assets/stats.svg"):
+def generate_stats_svg(profile, repos, t: dict, out_path="assets/stats.svg"):
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     total_stars = sum(r.get("stargazers_count", 0) for r in repos.values())
     total_forks = sum(r.get("forks_count", 0) for r in repos.values())
@@ -329,32 +508,32 @@ def generate_stats_svg(profile, repos, out_path="assets/stats.svg"):
 
     metrics = [
         ("Всего звёзд (Stars)", str(total_stars), "#facc15"),
-        ("Всего форков (Forks)", str(total_forks), "#38bdf8"),
+        ("Всего форков (Forks)", str(total_forks), t["primary"]),
         ("Публичных репозиториев", str(public_repos), "#10b981"),
-        ("Подписчиков", str(followers), "#a78bfa"),
+        ("Подписчиков", str(followers), t["accent"]),
     ]
 
     rows = []
     for i, (label, val, col) in enumerate(metrics):
-        y = 78 + i * 30
+        y = 82 + i * 30
         rows.append(
-            f'<circle cx="30" cy="{y - 4.5}" r="4.5" fill="{col}"/>'
-            f'<text x="46" y="{y}" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5">{html.escape(label)}</text>'
-            f'<text x="424" y="{y}" text-anchor="end" fill="#f8fafc" font-family="Consolas, monospace" font-size="14" font-weight="700">{html.escape(val)}</text>'
+            f'<rect x="24" y="{y - 11}" width="8" height="8" rx="2" fill="{col}"/>'
+            f'<text x="42" y="{y}" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5">{html.escape(label)}</text>'
+            f'<text x="426" y="{y}" text-anchor="end" fill="#f8fafc" font-family="Consolas, monospace" font-size="14.5" font-weight="700">{html.escape(val)}</text>'
         )
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="450" height="200" viewBox="0 0 450 200" fill="none">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="450" height="205" viewBox="0 0 450 205" fill="none">
   <defs>
-    <linearGradient id="topLine" x1="0" y1="0" x2="450" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#6366f1"/>
+    <linearGradient id="topLineS" x1="0" y1="0" x2="450" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{t['primary']}"/>
+      <stop offset="100%" stop-color="{t['secondary']}"/>
     </linearGradient>
   </defs>
-  <rect width="450" height="200" rx="14" fill="#0d1117"/>
-  <rect x="0.75" y="0.75" width="448.5" height="198.5" rx="13.25" stroke="#1e293b" stroke-width="1.5"/>
-  <rect x="24" y="0" width="120" height="2.5" rx="1.25" fill="url(#topLine)"/>
-  <text x="24" y="36" fill="#38bdf8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="700">Статистика DonMatteo Eco System</text>
-  <line x1="24" y1="50" x2="426" y2="50" stroke="#1e293b" stroke-width="1"/>
+  <rect width="450" height="205" rx="16" fill="{t['card_bg']}"/>
+  <rect x="0.75" y="0.75" width="448.5" height="203.5" rx="15.25" stroke="{t['border']}" stroke-width="1.5"/>
+  <rect x="24" y="0" width="130" height="3" rx="1.5" fill="url(#topLineS)"/>
+  <text x="24" y="38" fill="{t['primary']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15.5" font-weight="800">TELEMETRY // STATS</text>
+  <line x1="24" y1="52" x2="426" y2="52" stroke="{t['border']}" stroke-width="1"/>
   {"".join(rows)}
 </svg>'''
 
@@ -362,7 +541,7 @@ def generate_stats_svg(profile, repos, out_path="assets/stats.svg"):
         f.write(svg)
 
 
-def generate_langs_svg(repos, out_path="assets/langs.svg"):
+def generate_langs_svg(repos, t: dict, out_path="assets/langs.svg"):
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     counts = {}
     for r in repos.values():
@@ -384,42 +563,52 @@ def generate_langs_svg(repos, out_path="assets/langs.svg"):
     cur_x = bar_x
     for idx, (lang, cnt) in enumerate(top):
         seg_w = (bar_w - (cur_x - bar_x)) if idx == len(top) - 1 else round(bar_w * (cnt / total))
-        color = LANG_COLORS.get(lang, "#38bdf8")
+        color = LANG_COLORS.get(lang, t["primary"])
         bar_segments.append(
-            f'<rect x="{cur_x}" y="62" width="{max(seg_w, 2)}" height="10" fill="{color}"/>'
+            f'<rect x="{cur_x}" y="64" width="{max(seg_w, 2)}" height="11" fill="{color}"/>'
         )
         cur_x += seg_w
 
     rows_svg = []
     for i, (lang, cnt) in enumerate(top):
         pct = round((cnt / total) * 100, 1)
-        color = LANG_COLORS.get(lang, "#38bdf8")
+        color = LANG_COLORS.get(lang, t["primary"])
         col = i % 2
         row = i // 2
         lx = 24 + col * 205
-        ly = 102 + row * 28
+        ly = 106 + row * 28
         safe_lang = html.escape(lang)
         rows_svg.append(
-            f'<circle cx="{lx + 5}" cy="{ly - 4.5}" r="4.5" fill="{color}"/>'
-            f'<text x="{lx + 18}" y="{ly}" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">{safe_lang} <tspan fill="#94a3b8" font-family="Consolas, monospace">{pct}%</tspan></text>'
+            f'<rect x="{lx}" y="{ly - 10}" width="8" height="8" rx="2" fill="{color}"/>'
+            f'<text x="{lx + 16}" y="{ly}" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">{safe_lang} <tspan fill="#94a3b8" font-family="Consolas, monospace">{pct}%</tspan></text>'
         )
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="450" height="200" viewBox="0 0 450 200" fill="none">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="450" height="205" viewBox="0 0 450 205" fill="none">
+  <style>
+    @keyframes growBar {{
+      0% {{ transform: scaleX(0); }}
+      100% {{ transform: scaleX(1); }}
+    }}
+    .barAnim {{
+      transform-origin: 24px 64px;
+      animation: growBar 1.2s ease-out forwards;
+    }}
+  </style>
   <defs>
     <linearGradient id="topLineL" x1="0" y1="0" x2="450" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#6366f1"/>
-      <stop offset="100%" stop-color="#8b5cf6"/>
+      <stop offset="0%" stop-color="{t['secondary']}"/>
+      <stop offset="100%" stop-color="{t['accent']}"/>
     </linearGradient>
     <clipPath id="barClip">
-      <rect x="{bar_x}" y="62" width="{bar_w}" height="10" rx="5"/>
+      <rect x="{bar_x}" y="64" width="{bar_w}" height="11" rx="5.5"/>
     </clipPath>
   </defs>
-  <rect width="450" height="200" rx="14" fill="#0d1117"/>
-  <rect x="0.75" y="0.75" width="448.5" height="198.5" rx="13.25" stroke="#1e293b" stroke-width="1.5"/>
-  <rect x="24" y="0" width="120" height="2.5" rx="1.25" fill="url(#topLineL)"/>
-  <text x="24" y="36" fill="#38bdf8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="700">Наиболее используемые языки</text>
-  <rect x="{bar_x}" y="62" width="{bar_w}" height="10" rx="5" fill="#1e293b"/>
-  <g clip-path="url(#barClip)">{"".join(bar_segments)}</g>
+  <rect width="450" height="205" rx="16" fill="{t['card_bg']}"/>
+  <rect x="0.75" y="0.75" width="448.5" height="203.5" rx="15.25" stroke="{t['border']}" stroke-width="1.5"/>
+  <rect x="24" y="0" width="130" height="3" rx="1.5" fill="url(#topLineL)"/>
+  <text x="24" y="38" fill="{t['secondary']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15.5" font-weight="800">CORE // LANGUAGES</text>
+  <rect x="{bar_x}" y="64" width="{bar_w}" height="11" rx="5.5" fill="{t['border']}"/>
+  <g clip-path="url(#barClip)"><g class="barAnim">{"".join(bar_segments)}</g></g>
   {"".join(rows_svg)}
 </svg>'''
 
@@ -439,6 +628,8 @@ def main():
     with open("README.md", "r", encoding="utf-8") as f:
         readme = f.read()
 
+    theme_name = cfg.get("theme", "cyber")
+    t = THEMES.get(theme_name, THEMES["cyber"])
     display = cfg.get("display", {})
     links = cfg.get("links", {})
     hero_cfg = cfg.get("hero", {})
@@ -455,20 +646,21 @@ def main():
         "stars": total_stars,
     }
 
-    generate_hero_svg(hero_cfg, counts, "assets/hero.svg")
-    generate_stats_svg(profile, repos, "assets/stats.svg")
-    generate_langs_svg(repos, "assets/langs.svg")
+    generate_hero_svg(hero_cfg, counts, t, "assets/hero.svg")
+    generate_stats_svg(profile, repos, t, "assets/stats.svg")
+    generate_langs_svg(repos, t, "assets/langs.svg")
+    generate_footer_svg(t, "assets/footer.svg")
 
     auto_archived = []
 
-    top_btn_html = build_top_buttons(links) if display.get("top_buttons", True) else ""
+    top_btn_html = build_top_buttons(links, t) if display.get("top_buttons", True) else ""
     nav_html = build_nav(display)
-    showcase_html = build_showcase_cards(links) if display.get("showcase_cards", True) else ""
+    showcase_html = build_showcase_cards(links, counts, t) if display.get("showcase_cards", True) else ""
     own_html = (
         build_repo_section(
             "Свои проекты",
             "🚀",
-            "Собственные репозитории и разработки с указанием направления (**Магазин / Бот**, **VPN**, **Remnawave**, **Инфраструктура**):",
+            "Собственные репозитории и разработки (**Магазин / Бот**, **VPN**, **Remnawave**, **Инфраструктура**):",
             cfg.get("own_projects", []),
             repos,
             auto_archived,
