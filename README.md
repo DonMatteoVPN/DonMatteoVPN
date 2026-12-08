@@ -21,8 +21,8 @@
 <div align="center">
 
 [![Личный кабинет](https://img.shields.io/badge/🌐_WEB_CABINET-%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82-0284c7?style=for-the-badge&labelColor=0f172a)](https://reshala-app-portal.ru/)
-[![Telegram-бот](https://img.shields.io/badge/🤖_BOT-Telegram--%D0%B1%D0%BE%D1%82-0ea5e9?style=for-the-badge&labelColor=0f172a)](https://t.me/ваш_бот)
-[![Telegram](https://img.shields.io/badge/✈️_TELEGRAM-Telegram-2563eb?style=for-the-badge&labelColor=0f172a)](https://t.me/DonMatteoEcoSystem_bot)
+[![Telegram-Shop](https://img.shields.io/badge/🤖_BOT-Telegram--Shop-0ea5e9?style=for-the-badge&labelColor=0f172a)](https://t.me/DonMatteoEcoSystem_bot)
+[![Telegram-Бот](https://img.shields.io/badge/✈️_TELEGRAM-Telegram--%D0%91%D0%BE%D1%82-2563eb?style=for-the-badge&labelColor=0f172a)](https://t.me/DonMatteoEcoSystem_bot)
 [![Группа Telegram](https://img.shields.io/badge/👥_GROUP-%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0_Telegram-4f46e5?style=for-the-badge&labelColor=0f172a)](https://t.me/reshala_prod)
 [![Все репозитории](https://img.shields.io/badge/📦_GITHUB-%D0%92%D1%81%D0%B5_%D1%80%D0%B5%D0%BF%D0%BE%D0%B7%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D0%B8-7c3aed?style=for-the-badge&labelColor=0f172a)](https://github.com/DonMatteoVPN?tab=repositories)
 <!-- AUTO-LINKS:END -->
