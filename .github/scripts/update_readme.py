@@ -525,24 +525,26 @@ def build_repo_section(title, emoji, subtitle, items, repos, auto_archive_bucket
 
 {chr(10).join(rows)}"""
 
-
-def build_shop_private_section(items, t: dict):
+def build_shop_private_section(items, links: dict, t: dict):
+    default_url = links.get("cabinet_url", "https://reshala-app-portal.ru/")
     cards_html = []
     for idx, item in enumerate(items):
         fname = generate_private_card(idx, item, t)
-        cards_html.append(f'  <img src="./assets/{fname}" width="49%" alt="{html.escape(item["name"])}" />')
+        target_url = html.escape(item.get("url") or default_url)
+        cards_html.append(
+            f'  <a href="{target_url}"><img src="./assets/{fname}" width="49%" alt="{html.escape(item["name"])}" /></a>'
+        )
         if idx % 2 == 1 and idx != len(items) - 1:
             cards_html.append("  <br>")
 
     return f"""{divider_block()}
 ### ⚡ Приватное ядро экосистемы
 
-> Закрытые и коммерческие модули, работающие внутри магазина, бота, панели и серверов (без битых ссылок `404`):
+> Закрытые и коммерческие модули, работающие внутри магазина, бота, панели и серверов:
 
 <div align="center">
 {chr(10).join(cards_html)}
 </div>"""
-
 
 def build_archive_section(items, repos):
     rows = [
@@ -766,7 +768,7 @@ def main():
         else ""
     )
     private_html = (
-        build_shop_private_section(cfg.get("shop_private", []), t)
+        build_shop_private_section(cfg.get("shop_private", []), links, t)
         if display.get("shop_private", True)
         else ""
     )
