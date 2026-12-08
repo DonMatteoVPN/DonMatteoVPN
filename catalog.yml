@@ -8,8 +8,8 @@ theme: "cyber"
 
 hero:
   title: "DonMatteo Eco System"
-  subtitle: "Магазин & Бот  •  VPN-инфраструктура  •  Remnawave  •  Private & Forks"
-  status: "SYSTEM ONLINE"
+  subtitle: "Go & Python Core  •  VPN-инфраструктура  •  Remnawave  •  Telegram-Shop"
+  status: "ECOSYSTEM ONLINE"
 
 links:
   cabinet_url: "https://reshala-app-portal.ru/"
@@ -30,48 +30,85 @@ links:
 display:
   top_buttons: true
   showcase_cards: true
-  own_projects: true
-  shop_private: true
-  forks: true
-  archive: true
+  own_projects: false     # Включайте true, когда появятся новые публичные авторские репы
+  shop_private: true      # Главный блок: ваши реальные закрытые продукты (Go / Shell / Python)
+  forks: true             # Полезные публичные форки по VPN и Remnawave
+  archive: true           # Архив (включая легендарный Reshala-Remnawave-Bedolaga на 256 ★)
   telemetry: true
 
-tech_stack: "linux,bash,python,docker,nginx,postgres,redis,html,css,js,git,github"
+tech_stack: "go,python,ts,js,bash,linux,docker,nginx,postgres,redis,html,css,git,github"
 
-own_projects:
-  - repo: redirect-page
-    tags: ["VPN", "Магазин / Бот"]
-    desc: "Страница переадресации для диплинков, подписок и быстрого импорта в VPN-клиенты"
+# ------------------------------------------------------------------------------
+# СОБСТВЕННЫЕ ПУБЛИЧНЫЕ ПРОЕКТЫ (добавляйте сюда новые открытые разработки)
+# ------------------------------------------------------------------------------
+own_projects: []
+
+# ------------------------------------------------------------------------------
+# ПРИВАТНОЕ ЯДРО ЭКОСИСТЕМЫ (ваши реальные закрытые разработки и модули)
+# ------------------------------------------------------------------------------
+shop_private:
+  - name: "DonMatteo Bot Core (Go)"
+    scope: "Магазин / Telegram-бот"
+    access: "Private Core"
+    desc: "Высоконагруженное ядро Telegram-бота и магазина на Go: тарифы, автовыдача, оплаты"
+  - name: "DonMatteo Panel (Go)"
+    scope: "VPN / Панель"
+    access: "Private Core"
+    desc: "Собственная панель управления подписками, пользователями и узлами экосистемы"
+  - name: "DonMatteo Node Engine (Shell)"
+    scope: "Инфраструктура / VPN"
+    access: "Private Core"
+    desc: "Автоматическое развёртывание, настройка и обслуживание VPN-нод"
+  - name: "LiveVPN Bot & Web Cabinet"
+    scope: "Магазин / Web"
+    access: "Private / Commercial"
+    desc: "Веб-кабинет пользователя (TypeScript) и клиентский бот (Python) для управления доступом"
+  - name: "License Manager"
+    scope: "Магазин / Защита"
+    access: "Private Core"
+    desc: "Система управления лицензиями, ключами и правами доступа коммерческих продуктов"
+  - name: "VPN Gateway & VK Cloud IP Tools"
+    scope: "Инфраструктура / Python"
+    access: "Private Infra"
+    desc: "Защищённый шлюз-зеркало лендинга (vpn-gateway-project) и автоподбор Floating IP (vkcloud-BS)"
+  - name: "MyRemnawave & Skaner"
+    scope: "Remnawave / Инфраструктура"
+    access: "Private Infra"
+    desc: "Приватные скрипты автоматизации под Remnawave и сетевой сканер серверов"
+
+# ------------------------------------------------------------------------------
+# ПОЛЕЗНЫЕ ПУБЛИЧНЫЕ ФОРКИ (VPN, Remnawave, обход блокировок)
+# ------------------------------------------------------------------------------
+forks:
   - repo: vpn-configs-for-russia
     tags: ["VPN"]
-    desc: "Конфигурации, правила маршрутизации и решения для работы VPN в РФ"
-  - repo: censorcheck
-    tags: ["VPN", "Инфраструктура"]
-    desc: "Скрипт проверки доступности узлов, блокировок и цензуры на сервере"
-
-shop_private:
-  - name: "DonMatteo EcoSystem Shop & Bot Core"
-    scope: "Магазин / Telegram-бот"
-    access: "Commercial / Private"
-    desc: "Ядро магазина и Telegram-бота: тарифы, автовыдача доступов, оплаты и уведомления"
-  - name: "Web Cabinet & Subscription Portal"
-    scope: "Магазин / VPN"
-    access: "Commercial / Private"
-    desc: "Веб-кабинет пользователя, управление подписками, устройствами и клиентскими профилями"
-  - name: "Remnawave Billing & Node Bridge"
-    scope: "Remnawave / Магазин"
-    access: "Commercial / Private"
-    desc: "Закрытые модули синхронизации клиентов, лимитов и узлов с панелью Remnawave"
-
-forks:
-  - repo: Reshala-Remnawave-Bedolaga
-    tags: ["Remnawave"]
-    desc: "Форк скриптов автоматизации и обслуживания серверов и панели Remnawave"
+    desc: "Проверенные VPN-конфигурации для работы в РФ и обхода белых списков"
   - repo: remnawave-bedolaga-telegram-bot
     tags: ["Магазин / Бот", "Remnawave"]
-    desc: "Форк Telegram-бота продаж подписок с интеграцией Remnawave"
+    desc: "Система продажи подписок в Telegram и вебе с интеграцией Remnawave"
+  - repo: bedolaga-cabinet
+    tags: ["Магазин / Бот", "Remnawave"]
+    desc: "Веб-кабинет (TypeScript) для связки с Remnawave Bedolaga"
+  - repo: remnawave-STEALTHNET-Bot
+    tags: ["Remnawave", "VPN"]
+    desc: "Связка панели и Telegram-бота STEALTHNET для Remnawave"
+  - repo: censorcheck
+    tags: ["VPN", "Инфраструктура"]
+    desc: "Скрипт-чекер для проверки блокировок и цензуры на сервере"
+  - repo: redirect-page
+    tags: ["VPN", "Магазин / Бот"]
+    desc: "Страница переадресации для диплинков и быстрого импорта подписок"
+  - repo: olcrtc
+    tags: ["VPN"]
+    desc: "Реализация обхода белых списков через легальные meet-сервисы (Go)"
 
+# ------------------------------------------------------------------------------
+# АРХИВ И ЗАВЕРШЁННЫЕ ПРОЕКТЫ
+# ------------------------------------------------------------------------------
 archive:
+  - repo: Reshala-Remnawave-Bedolaga
+    scope: "Own • 256 ★ • Remnawave"
+    note: "Авторский инструмент автоматизации от Решалы (перенесён в архив, развитие идёт в приватном ядре)"
   - repo: 3x-ui-telegram-bot
-    scope: "VPN / Панели"
-    note: "Бот для панели 3x-ui — больше не обновляется и не поддерживается"
+    scope: "Fork • VPN / Панели"
+    note: "Telegram-бот для панели 3x-ui — больше не обновляется и не поддерживается"
