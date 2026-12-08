@@ -544,15 +544,16 @@ def build_repo_section(sec_key, emoji, items, repos, auto_archive_bucket, lang, 
         tags_str = " ".join(f"`{tg}`" for tg in item.get("tags", [])) or "`Eco System`"
         is_archived = bool(meta.get("archived"))
 
-        if is_archived and not keep_archived:
+        if is_archived:
             auto_archive_bucket.append({
                 "repo": slug,
-                "scope_ru": " • ".join(item.get("tags", [])) or "Экосистема",
-                "scope_en": " • ".join(item.get("tags", [])) or "Eco System",
-                "note_ru": item.get("desc_ru") or meta.get("description") or "Архивирован на GitHub",
-                "note_en": item.get("desc_en") or meta.get("description") or "Archived on GitHub",
+                "scope_ru": " • ".join(item.get("tags", [])) or "Свой проект",
+                "scope_en": " • ".join(item.get("tags", [])) or "Own Project",
+                "note_ru": item.get("desc_ru") or item.get("desc") or meta.get("description") or "Архивирован на GitHub",
+                "note_en": item.get("desc_en") or item.get("desc") or meta.get("description") or "Archived on GitHub",
             })
-            continue
+            if not keep_archived:
+                continue
 
         desc = item.get(f"desc_{lang}") or item.get("desc") or meta.get("description") or "—"
         stack = item.get("stack") or meta.get("language") or "Shell"
