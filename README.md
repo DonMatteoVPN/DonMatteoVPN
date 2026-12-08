@@ -81,10 +81,10 @@
 <summary><b>🗂️ Развернуть список архивных и неподдерживаемых репозиториев</b></summary>
 <br>
 
-| Проект | Направление | Примечание | Статус |
-| :--- | :---: | :--- | :---: |
-| **[Reshala-Remnawave-Bedolaga](https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga)** | `Own • Remnawave` | Авторский инструмент автоматизации от Решалы (развитие перенесено и интегрировано в автоустановочники) | ![Archive](https://img.shields.io/badge/Archive-475569?style=flat-square) |
-| **[3x-ui-telegram-bot](https://github.com/DonMatteoVPN/3x-ui-telegram-bot)** | `Fork • VPN / Панели` | Telegram-бот для панели 3x-ui — больше не обновляется и не поддерживается | ![Archive](https://img.shields.io/badge/Archive-475569?style=flat-square) |
+| Проект | Направление | Примечание | ★ / 🍴 | Статус |
+| :--- | :---: | :--- | :---: | :---: |
+| **[Reshala-Remnawave-Bedolaga](https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga)** | `Own • Remnawave` | Авторский инструмент автоматизации от Решалы (развитие перенесено и интегрировано в автоустановочники) | `★ 256` `🍴 21` | ![Archive](https://img.shields.io/badge/Archive-475569?style=flat-square) |
+| **[3x-ui-telegram-bot](https://github.com/DonMatteoVPN/3x-ui-telegram-bot)** | `Fork • VPN / Панели` | Telegram-бот для панели 3x-ui — больше не обновляется и не поддерживается | `★ 0` `🍴 0` | ![Archive](https://img.shields.io/badge/Archive-475569?style=flat-square) |
 
 </details>
 <!-- AUTO:ARCHIVE:END -->
