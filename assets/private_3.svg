@@ -13,9 +13,9 @@
     </radialGradient>
   </defs>
 
-  <rect width="560" height="142" rx="14" fill="#0b1120"/>
+  <rect width="560" height="142" rx="14" fill="#081510"/>
   <rect width="560" height="142" rx="14" fill="url(#pg3)"/>
-  <rect x="0.75" y="0.75" width="558.5" height="140.5" rx="13.25" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="558.5" height="140.5" rx="13.25" stroke="#143326" stroke-width="1.5"/>
   <rect x="0" y="22" width="3.5" height="98" rx="1.75" fill="#10b981"/>
 
   <!-- Access Badge -->
