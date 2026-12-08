@@ -1,7 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="450" height="195" viewBox="0 0 450 195">
-  <rect width="450" height="195" rx="12" fill="#0d1117"/>
-  <text x="24" y="34" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">Наиболее используемые языки</text>
-  <rect x="24" y="58" width="402" height="10" rx="5" fill="#1e293b"/>
-  <rect x="24" y="58" width="201" height="10" rx="5" fill="#89e051"/><rect x="225" y="58" width="100" height="10" rx="5" fill="#e34c26"/><rect x="325" y="58" width="101" height="10" rx="5" fill="#3572A5"/>
-  <circle cx="30" cy="92" r="5" fill="#89e051"/><text x="42" y="96" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13">Shell <tspan fill="#94a3b8">50.0%</tspan></text><circle cx="235" cy="92" r="5" fill="#e34c26"/><text x="247" y="96" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13">HTML <tspan fill="#94a3b8">25.0%</tspan></text><circle cx="30" cy="120" r="5" fill="#3572A5"/><text x="42" y="124" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13">Python <tspan fill="#94a3b8">25.0%</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="200" viewBox="0 0 450 200" fill="none">
+  <defs>
+    <linearGradient id="topLineL" x1="0" y1="0" x2="450" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <clipPath id="barClip">
+      <rect x="24" y="62" width="402" height="10" rx="5"/>
+    </clipPath>
+  </defs>
+  <rect width="450" height="200" rx="14" fill="#0d1117"/>
+  <rect x="0.75" y="0.75" width="448.5" height="198.5" rx="13.25" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="24" y="0" width="120" height="2.5" rx="1.25" fill="url(#topLineL)"/>
+  <text x="24" y="36" fill="#38bdf8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="700">Наиболее используемые языки</text>
+  <rect x="24" y="62" width="402" height="10" rx="5" fill="#1e293b"/>
+  <g clip-path="url(#barClip)"><rect x="24" y="62" width="201" height="10" fill="#89e051"/><rect x="225" y="62" width="100" height="10" fill="#e34c26"/><rect x="325" y="62" width="101" height="10" fill="#3572A5"/></g>
+  <circle cx="29" cy="97.5" r="4.5" fill="#89e051"/><text x="42" y="102" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">Shell <tspan fill="#94a3b8" font-family="Consolas, monospace">50.0%</tspan></text><circle cx="234" cy="97.5" r="4.5" fill="#e34c26"/><text x="247" y="102" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">HTML <tspan fill="#94a3b8" font-family="Consolas, monospace">25.0%</tspan></text><circle cx="29" cy="125.5" r="4.5" fill="#3572A5"/><text x="42" y="130" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">Python <tspan fill="#94a3b8" font-family="Consolas, monospace">25.0%</tspan></text>
 </svg>
