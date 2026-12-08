@@ -53,7 +53,8 @@
 
 | Project | Category | Description | Stack | ★ / 🍴 | Updated | Status |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
-| **[Reshala-Remnawave-Bedolaga](https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga)** | `Remnawave` `Инфраструктура` | Custom automation toolkit by Reshala (Development has been shifted to include auto-installers for the Remnawave panel, a Remnawave node, and the Bedolaga bot + web dashboard.) | `Shell` | `★ 256` `🍴 21` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/Reshala-Remnawave-Bedolaga?style=flat-square&label=&color=1e293b) | ![Archived](https://img.shields.io/badge/Archived-475569?style=flat-square) |
+| **[DonMatteoVPN](https://github.com/DonMatteoVPN/DonMatteoVPN)** | `Экосистема` `Портал` | Centralized DonMatteo Eco System GitHub portal with automated SVG generation, catalog sync, and telemetry | `Python / YAML` | `★ 0` `🍴 0` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/DonMatteoVPN?style=flat-square&label=&color=1e293b) | ![Active](https://img.shields.io/badge/Active-059669?style=flat-square) |
+| **[Reshala-Remnawave-Bedolaga](https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga)** | `Remnawave` `Инфраструктура` | Custom automation toolkit by Reshala (development shifted to auto-installers for Remnawave panel, nodes, and Bedolaga bot + web cabinet) | `Shell` | `★ 256` `🍴 21` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/Reshala-Remnawave-Bedolaga?style=flat-square&label=&color=1e293b) | ![Archived](https://img.shields.io/badge/Archived-475569?style=flat-square) |
 
 <br>
 <div align="center"><img src="./assets/divider.svg" width="100%" alt="" /></div>
@@ -95,7 +96,7 @@
 | Project | Category | Note | ★ / 🍴 | Status |
 | :--- | :---: | :--- | :---: | :---: |
 | **[3x-ui-telegram-bot](https://github.com/DonMatteoVPN/3x-ui-telegram-bot)** | `Fork • VPN / Panels` | Telegram bot for 3x-ui panel — no longer updated or maintained | `★ 0` `🍴 0` | ![Archive](https://img.shields.io/badge/Archived-475569?style=flat-square) |
-| **[Reshala-Remnawave-Bedolaga](https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga)** | `Remnawave • Инфраструктура` | Custom automation toolkit by Reshala (Development has been shifted to include auto-installers for the Remnawave panel, a Remnawave node, and the Bedolaga bot + web dashboard.) | `★ 256` `🍴 21` | ![Archive](https://img.shields.io/badge/Archived-475569?style=flat-square) |
+| **[Reshala-Remnawave-Bedolaga](https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga)** | `Remnawave • Инфраструктура` | Custom automation toolkit by Reshala (development shifted to auto-installers for Remnawave panel, nodes, and Bedolaga bot + web cabinet) | `★ 256` `🍴 21` | ![Archive](https://img.shields.io/badge/Archived-475569?style=flat-square) |
 
 </details>
 
