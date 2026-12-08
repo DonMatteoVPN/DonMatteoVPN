@@ -499,14 +499,14 @@ def build_showcase_cards(links: dict, counts: dict, t: dict, lang: str) -> str:
     if lang == "ru":
         cards = [
             (f"card_shop_{lang}.svg", "МАГАЗИН И КАБИНЕТ", "Магазин, Telegram-бот и портал", "Автовыдача подписок, управление устройствами и тарифами", "в единой экосистеме DonMatteo.", "ОТКРЫТЬ ЛИЧНЫЙ КАБИНЕТ ↗", t["primary"]),
-            (f"card_own_{lang}.svg", f"ПРИВАТНОЕ ЯДРО • {counts['private']}", "Закрытое ядро (Go / Python / Shell)", "Собственный бот, панель управления, движок VPN-нод,", "система лицензий и шлюзы — без битых ссылок.", "СМОТРЕТЬ МОДУЛИ ↓", "#10b981"),
+            (f"card_own_{lang}.svg", f"ПРИВАТНОЕ ЯДРО • {counts['private']}", "Закрытое ядро (Go / Python / Shell)", "Глубоко переработанный форк бота и кабинета Bedolaga,", "автоустановщики Remnawave-панели, нод и сканеры.", "СМОТРЕТЬ МОДУЛИ ↓", "#10b981"),
             (f"card_forks_{lang}.svg", f"ДОРАБОТАННЫЕ ФОРКИ • {counts['forks']}", "Форки (Remnawave и VPN)", "Только те форки, в которые вносились реальные правки —", "все нетронутые копии убраны с витрины.", "ОТКРЫТЬ ФОРКИ ↓", t["secondary"]),
             (f"card_archive_{lang}.svg", "СООБЩЕСТВО И АРХИВ", "Сообщество Telegram и Архив", "Архивные проекты аккуратно сгруппированы внизу страницы,", "а все свежие релизы и новости — в группе Telegram.", "ОТКРЫТЬ ГРУППУ TELEGRAM ↗", t["accent"]),
         ]
     else:
         cards = [
             (f"card_shop_{lang}.svg", "SHOP & PORTAL", "Shop, Telegram Bot & Portal", "Automated subscriptions, device management, and plans", "inside the unified DonMatteo ecosystem.", "OPEN CLIENT PORTAL ↗", t["primary"]),
-            (f"card_own_{lang}.svg", f"PRIVATE CORE • {counts['private']}", "Private Core (Go / Python / Shell)", "Custom bot, control panel, VPN node engine, license", "manager, and gateways — zero broken 404 links.", "VIEW MODULES ↓", "#10b981"),
+            (f"card_own_{lang}.svg", f"PRIVATE CORE • {counts['private']}", "Private Core (Go / Python / Shell)", "Heavily reworked fork of Bedolaga bot & web cabinet,", "plus custom Remnawave panel, node & scanner tools.", "VIEW MODULES ↓", "#10b981"),
             (f"card_forks_{lang}.svg", f"EDITED FORKS • {counts['forks']}", "Customized Forks (Remnawave / VPN)", "Only forks with real modifications are shown —", "untouched copies are hidden from the showcase.", "VIEW FORKS ↓", t["secondary"]),
             (f"card_archive_{lang}.svg", "COMMUNITY & ARCHIVE", "Telegram Community & Archive", "Deprecated projects are neatly collapsed at the bottom,", "while all updates and releases live in Telegram.", "OPEN TELEGRAM GROUP ↗", t["accent"]),
         ]
