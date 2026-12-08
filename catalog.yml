@@ -61,7 +61,7 @@ display:
   showcase_cards: true    # 4 большие кликабельные карточки направлений
   own_projects: false     # Открытые авторские репы (включите true, когда добавите)
   shop_private: true      # Приватное ядро (рендерится красивыми SVG-карточками)
-  forks: true             # Только доработанные вами публичные форки
+  forks: false             # Только доработанные вами публичные форки
   archive: true           # Архив (свёрнутый блок внизу)
   telemetry: true         # Статистика, языки, змейка и иконки стека
 
@@ -86,34 +86,18 @@ own_projects: []
 #     access: "PRIVATE CORE"
 #     desc: "Краткое описание (до ~95 символов, чтобы красиво влезало в карточку)"
 shop_private:
-  - name: "DonMatteo Bot Core"
-    scope: "Магазин / Бот • Go"
-    access: "PRIVATE CORE"
-    desc: "Высоконагруженное ядро Telegram-бота и магазина: тарифы, автовыдача, оплаты"
   - name: "DonMatteo Panel"
     scope: "VPN / Панель • Go"
     access: "PRIVATE CORE"
-    desc: "Собственная панель управления подписками, пользователями и узлами экосистемы"
+    desc: "Собственная панель управления подписками, пользователями и узлами экосистемы Remnawave"
   - name: "DonMatteo Node Engine"
     scope: "Инфраструктура • Shell"
     access: "PRIVATE CORE"
-    desc: "Автоматическое развёртывание, настройка и обслуживание VPN-нод на серверах"
-  - name: "LiveVPN Bot & Cabinet"
+    desc: "Автоматическое развёртывание, настройка и обслуживание VPN-нод на серверах для Remnawave"
+  - name: "Bot & Cabinet"
     scope: "Web / Бот • TS + Python"
     access: "COMMERCIAL"
-    desc: "Веб-кабинет пользователя и клиентский бот для управления подписками и устройствами"
-  - name: "License Manager"
-    scope: "Защита • JavaScript"
-    access: "PRIVATE CORE"
-    desc: "Система управления лицензиями, ключами и правами доступа коммерческих модулей"
-  - name: "VPN Gateway & VK Cloud"
-    scope: "Инфраструктура • Python"
-    access: "PRIVATE INFRA"
-    desc: "Защищённый шлюз-зеркало лендинга и автоподбор Floating IP в VK Cloud"
-  - name: "MyRemnawave & Skaner"
-    scope: "Remnawave • Shell + Python"
-    access: "PRIVATE INFRA"
-    desc: "Приватные скрипты автоматизации под Remnawave и сетевой сканер серверов"
+    desc: "Веб-кабинет пользователя и клиентский бот для управления подписками и устройствами от Bedolaga"
 
 # ------------------------------------------------------------------------------
 # 3. ДОРАБОТАННЫЕ ФОРКИ (только те, в которые вы вносили изменения)
@@ -154,8 +138,8 @@ forks:
 #     note: "Почему в архиве"
 archive:
   - repo: Reshala-Remnawave-Bedolaga
-    scope: "Own • 256 ★ • Remnawave"
-    note: "Авторский инструмент автоматизации от Решалы (развитие перенесено в приватное ядро)"
+    scope: "Own • Remnawave"
+    note: "Авторский инструмент автоматизации от Решалы (развитие перенесено и интегрировано в автоустановочники)"
   - repo: 3x-ui-telegram-bot
     scope: "Fork • VPN / Панели"
     note: "Telegram-бот для панели 3x-ui — больше не обновляется и не поддерживается"
