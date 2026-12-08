@@ -25,22 +25,13 @@ jobs:
 
       - run: pip install pyyaml
 
-      # 1. Обновляем таблицы каталога и генерируем локальную SVG-карточку языков (assets/langs.svg)
-      - name: Update README catalog & generate langs SVG
+      # 1. Обновляем таблицы и рисуем локальные SVG (assets/stats.svg и assets/langs.svg)
+      - name: Update README catalog & generate SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python .github/scripts/update_readme.py
 
-      # 2. Генерируем локальную карточку статистики (не зависит от Vercel)
-      - name: Generate Stats SVG
-        uses: stats-organization/github-readme-stats-action@v1
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          card: stats
-          options: "username=DonMatteoVPN&show_icons=true&count_private=true&theme=tokyonight&hide_border=true&bg_color=0d1117&title_color=38bdf8&icon_color=818cf8&text_color=e2e8f0&locale=ru"
-          path: assets/stats.svg
-
-      # 3. Генерируем анимированный график коммитов
+      # 2. Генерируем анимированный график коммитов
       - name: Generate Contribution Snake
         uses: Platane/snk/svg-only@v3
         with:
@@ -48,7 +39,7 @@ jobs:
           outputs: |
             assets/snake.svg?palette=github-dark&color_snake=#38bdf8&color_dots=#161b22,#1e3a8a,#2563eb,#38bdf8,#818cf8
 
-      # 4. Сохраняем всё в репозиторий
+      # 3. Сохраняем изменения
       - name: Commit updated portal
         run: |
           git config user.name "github-actions[bot]"
