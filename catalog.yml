@@ -82,7 +82,7 @@ own_projects:
 # 2. ПРИВАТНОЕ ЯДРО ЭКОСИСТЕМЫ (кликабельные SVG-карточки)
 # ------------------------------------------------------------------------------
 shop_private:
-  - name: "DonMatteo Bot+Cabinet (forks Bedolaga)"
+  - name: "Bot+Cabinet (forks Bedolaga)"
     scope_ru: "Веб / Бот • TS + Python"
     scope_en: "Web / Bot • TS + Python"
     access_ru: "КОММЕРЧЕСКИЙ"
