@@ -1,11 +1,23 @@
 import os
 import re
+import html
 import urllib.request
 import json
 import yaml
 
 OWNER = os.getenv("GITHUB_REPOSITORY_OWNER", "DonMatteoVPN")
 TOKEN = os.getenv("GITHUB_TOKEN", "")
+
+LANG_COLORS = {
+    "Python": "#3572A5",
+    "Shell": "#89e051",
+    "HTML": "#e34c26",
+    "CSS": "#563d7c",
+    "JavaScript": "#f1e05a",
+    "TypeScript": "#3178c6",
+    "Go": "#00ADD8",
+    "Dockerfile": "#384d54",
+}
 
 
 def fetch_repos():
@@ -25,6 +37,62 @@ def fetch_repos():
             repos[r["name"].lower()] = r
         page += 1
     return repos
+
+
+def generate_langs_svg(repos, out_path="assets/langs.svg"):
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    counts = {}
+    for r in repos.values():
+        if r.get("fork") and r.get("stargazers_count", 0) == 0:
+            continue
+        lang = r.get("language")
+        if lang:
+            counts[lang] = counts.get(lang, 0) + 1
+
+    if not counts:
+        counts = {"Shell": 3, "Python": 2, "HTML": 1}
+
+    total = sum(counts.values())
+    top = sorted(counts.items(), key=lambda x: x[1], reverse=True)[:6]
+
+    # Строим полосу прогресса
+    bar_x = 24
+    bar_w = 402
+    bar_segments = []
+    cur_x = bar_x
+    for idx, (lang, cnt) in enumerate(top):
+        seg_w = (bar_w - (cur_x - bar_x)) if idx == len(top) - 1 else round(bar_w * (cnt / total))
+        color = LANG_COLORS.get(lang, "#38bdf8")
+        bar_segments.append(
+            f'<rect x="{cur_x}" y="58" width="{max(seg_w, 2)}" height="10" rx="5" fill="{color}"/>'
+        )
+        cur_x += seg_w
+
+    # Строим список языков в две колонки
+    rows_svg = []
+    for i, (lang, cnt) in enumerate(top):
+        pct = round((cnt / total) * 100, 1)
+        color = LANG_COLORS.get(lang, "#38bdf8")
+        col = i % 2
+        row = i // 2
+        lx = 24 + col * 205
+        ly = 96 + row * 28
+        safe_lang = html.escape(lang)
+        rows_svg.append(
+            f'<circle cx="{lx + 6}" cy="{ly - 4}" r="5" fill="{color}"/>'
+            f'<text x="{lx + 18}" y="{ly}" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13">{safe_lang} <tspan fill="#94a3b8">{pct}%</tspan></text>'
+        )
+
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="450" height="195" viewBox="0 0 450 195">
+  <rect width="450" height="195" rx="12" fill="#0d1117"/>
+  <text x="24" y="34" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">Наиболее используемые языки</text>
+  <rect x="{bar_x}" y="58" width="{bar_w}" height="10" rx="5" fill="#1e293b"/>
+  {"".join(bar_segments)}
+  {"".join(rows_svg)}
+</svg>'''
+
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(svg)
 
 
 def replace_block(text, tag, content):
@@ -108,8 +176,9 @@ def main():
         readme = f.read()
 
     repos = fetch_repos()
-    auto_archived = []
+    generate_langs_svg(repos, "assets/langs.svg")
 
+    auto_archived = []
     readme = replace_block(readme, "SHOP", build_table(cfg.get("shop", []), repos, [], auto_archived))
     readme = replace_block(readme, "VPN", build_table(cfg.get("vpn", []), repos, [], auto_archived))
     readme = replace_block(readme, "REMNAWAVE", build_table(cfg.get("remnawave", []), repos, [], auto_archived))
