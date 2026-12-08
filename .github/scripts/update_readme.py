@@ -1,6 +1,7 @@
 import os
 import re
 import html
+import textwrap
 import urllib.parse
 import urllib.request
 import json
@@ -98,7 +99,6 @@ def encode_badge_part(text: str) -> str:
 
 
 def voxel_cube(x: int, y: int, s: int, t: dict, anim_class: str) -> str:
-    """Draws an isometric 3D voxel cube (Minecraft / network node aesthetic)."""
     dx = int(s * 0.866)
     dy = int(s * 0.5)
     top = f"{x},{y - s} {x + dx},{y - dy} {x},{y} {x - dx},{y - dy}"
@@ -106,54 +106,102 @@ def voxel_cube(x: int, y: int, s: int, t: dict, anim_class: str) -> str:
     right = f"{x + dx},{y - dy} {x},{y} {x},{y + s} {x + dx},{y + dy}"
     return (
         f'<g class="{anim_class}">'
-        f'<polygon points="{top}" fill="{t["cube_top"]}" fill-opacity="0.9"/>'
-        f'<polygon points="{left}" fill="{t["cube_left"]}" fill-opacity="0.85"/>'
-        f'<polygon points="{right}" fill="{t["cube_right"]}" fill-opacity="0.95"/>'
-        f'<polyline points="{x - dx},{y - dy} {x},{y} {x + dx},{y - dy}" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>'
+        f'<polygon points="{top}" fill="{t["cube_top"]}" fill-opacity="0.92"/>'
+        f'<polygon points="{left}" fill="{t["cube_left"]}" fill-opacity="0.86"/>'
+        f'<polygon points="{right}" fill="{t["cube_right"]}" fill-opacity="0.96"/>'
+        f'<polyline points="{x - dx},{y - dy} {x},{y} {x + dx},{y - dy}" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1"/>'
         f"</g>"
     )
+
+
+def generate_divider_svg(t: dict, out_path="assets/divider.svg"):
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="14" viewBox="0 0 1200 14" fill="none">
+  <style>
+    @keyframes pulseBeam {{
+      0% {{ transform: translateX(-220px); opacity: 0; }}
+      20% {{ opacity: 1; }}
+      80% {{ opacity: 1; }}
+      100% {{ transform: translateX(1200px); opacity: 0; }}
+    }}
+    .beam {{ animation: pulseBeam 4s linear infinite; }}
+  </style>
+  <defs>
+    <linearGradient id="divBase" x1="0" y1="7" x2="1200" y2="7" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{t['border']}" stop-opacity="0"/>
+      <stop offset="25%" stop-color="{t['border']}" stop-opacity="1"/>
+      <stop offset="75%" stop-color="{t['border']}" stop-opacity="1"/>
+      <stop offset="100%" stop-color="{t['border']}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="divBeam" x1="0" y1="7" x2="220" y2="7" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{t['primary']}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{t['primary']}" stop-opacity="1"/>
+      <stop offset="100%" stop-color="{t['accent']}" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="6" width="1200" height="2" fill="url(#divBase)"/>
+  <rect class="beam" x="0" y="5.5" width="220" height="3" rx="1.5" fill="url(#divBeam)"/>
+</svg>'''
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(svg)
 
 
 def generate_hero_svg(hero_cfg: dict, counts: dict, t: dict, out_path="assets/hero.svg"):
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     title = html.escape(hero_cfg.get("title", "DonMatteo Eco System"))
-    subtitle = html.escape(hero_cfg.get("subtitle", "Магазин & Бот  •  VPN-инфраструктура  •  Remnawave"))
-    status = html.escape(hero_cfg.get("status", "SYSTEM ONLINE"))
+    subtitle = html.escape(hero_cfg.get("subtitle", "Go & Python Core  •  VPN-инфраструктура  •  Remnawave"))
+    status = html.escape(hero_cfg.get("status", "ECOSYSTEM ONLINE"))
     counters_line = (
-        f"OWN: {counts['own']}  //  PRIVATE: {counts['private']}  //  "
-        f"FORKS: {counts['forks']}  //  STARS: {counts['stars']} ★"
+        f"PRIVATE CORE: {counts['private']}  //  EDITED FORKS: {counts['forks']}  //  "
+        f"STARS: {counts['stars']} ★"
     )
 
     cubes = (
         voxel_cube(115, 110, 26, t, "float1")
-        + voxel_cube(175, 185, 16, t, "float2")
-        + voxel_cube(75, 200, 14, t, "float3")
+        + voxel_cube(175, 190, 16, t, "float2")
+        + voxel_cube(72, 205, 14, t, "float3")
         + voxel_cube(1085, 115, 26, t, "float2")
-        + voxel_cube(1025, 190, 16, t, "float1")
-        + voxel_cube(1125, 205, 14, t, "float3")
+        + voxel_cube(1025, 195, 16, t, "float1")
+        + voxel_cube(1128, 208, 14, t, "float3")
+    )
+
+    particles = (
+        f'<circle class="twinkle1" cx="270" cy="65" r="2.2" fill="{t["primary"]}"/>'
+        f'<circle class="twinkle2" cx="320" cy="235" r="1.8" fill="{t["accent"]}"/>'
+        f'<circle class="twinkle3" cx="910" cy="58" r="2.2" fill="{t["secondary"]}"/>'
+        f'<circle class="twinkle1" cx="885" cy="240" r="1.8" fill="{t["primary"]}"/>'
+        f'<circle class="twinkle2" cx="235" cy="145" r="1.5" fill="#ffffff"/>'
+        f'<circle class="twinkle3" cx="965" cy="148" r="1.5" fill="#ffffff"/>'
     )
 
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="285" viewBox="0 0 1200 285" fill="none">
   <style>
     @keyframes floatY {{
       0%, 100% {{ transform: translateY(0px); }}
-      50% {{ transform: translateY(-10px); }}
+      50% {{ transform: translateY(-11px); }}
     }}
     @keyframes pulseDot {{
       0%, 100% {{ opacity: 1; }}
-      50% {{ opacity: 0.35; }}
+      50% {{ opacity: 0.3; }}
+    }}
+    @keyframes twinkle {{
+      0%, 100% {{ opacity: 0.9; }}
+      50% {{ opacity: 0.15; }}
     }}
     @keyframes scanMove {{
-      0% {{ transform: translateX(-300px); opacity: 0; }}
-      15% {{ opacity: 0.9; }}
-      85% {{ opacity: 0.9; }}
+      0% {{ transform: translateX(-280px); opacity: 0; }}
+      15% {{ opacity: 0.95; }}
+      85% {{ opacity: 0.95; }}
       100% {{ transform: translateX(1200px); opacity: 0; }}
     }}
-    .float1 {{ animation: floatY 4.2s ease-in-out infinite; }}
-    .float2 {{ animation: floatY 5.4s ease-in-out infinite 0.7s; }}
-    .float3 {{ animation: floatY 3.8s ease-in-out infinite 1.2s; }}
-    .pulse {{ animation: pulseDot 1.8s ease-in-out infinite; }}
-    .scanner {{ animation: scanMove 4.5s linear infinite; }}
+    .float1 {{ animation: floatY 4.0s ease-in-out infinite; }}
+    .float2 {{ animation: floatY 5.2s ease-in-out infinite 0.7s; }}
+    .float3 {{ animation: floatY 3.6s ease-in-out infinite 1.2s; }}
+    .pulse {{ animation: pulseDot 1.6s ease-in-out infinite; }}
+    .twinkle1 {{ animation: twinkle 2.4s ease-in-out infinite; }}
+    .twinkle2 {{ animation: twinkle 3.1s ease-in-out infinite 0.8s; }}
+    .twinkle3 {{ animation: twinkle 2.7s ease-in-out infinite 1.5s; }}
+    .scanner {{ animation: scanMove 4.2s linear infinite; }}
   </style>
 
   <defs>
@@ -163,11 +211,11 @@ def generate_hero_svg(hero_cfg: dict, counts: dict, t: dict, out_path="assets/he
       <stop offset="100%" stop-color="{t['bg1']}"/>
     </linearGradient>
     <radialGradient id="glowL" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(200 60) rotate(25) scale(460 220)">
-      <stop offset="0%" stop-color="{t['primary']}" stop-opacity="0.26"/>
+      <stop offset="0%" stop-color="{t['primary']}" stop-opacity="0.28"/>
       <stop offset="100%" stop-color="{t['primary']}" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="glowR" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1000 225) rotate(-25) scale(460 220)">
-      <stop offset="0%" stop-color="{t['secondary']}" stop-opacity="0.28"/>
+      <stop offset="0%" stop-color="{t['secondary']}" stop-opacity="0.30"/>
       <stop offset="100%" stop-color="{t['secondary']}" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="neonBar" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
@@ -175,7 +223,7 @@ def generate_hero_svg(hero_cfg: dict, counts: dict, t: dict, out_path="assets/he
       <stop offset="50%" stop-color="{t['secondary']}"/>
       <stop offset="100%" stop-color="{t['accent']}"/>
     </linearGradient>
-    <linearGradient id="scanGrad" x1="0" y1="0" x2="260" y2="0" gradientUnits="userSpaceOnUse">
+    <linearGradient id="scanGrad" x1="0" y1="0" x2="280" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="{t['primary']}" stop-opacity="0"/>
       <stop offset="50%" stop-color="{t['primary']}" stop-opacity="1"/>
       <stop offset="100%" stop-color="{t['accent']}" stop-opacity="0"/>
@@ -194,33 +242,26 @@ def generate_hero_svg(hero_cfg: dict, counts: dict, t: dict, out_path="assets/he
     <rect width="1200" height="285" fill="url(#glowL)"/>
     <rect width="1200" height="285" fill="url(#glowR)"/>
 
-    <!-- Animated Neon Scanner Beam -->
-    <rect class="scanner" x="0" y="0" width="260" height="3" fill="url(#scanGrad)"/>
-    <rect class="scanner" x="0" y="282" width="260" height="3" fill="url(#scanGrad)"/>
+    <rect class="scanner" x="0" y="0" width="280" height="3" fill="url(#scanGrad)"/>
+    <rect class="scanner" x="0" y="282" width="280" height="3" fill="url(#scanGrad)"/>
 
-    <!-- Floating Voxel Cubes -->
+    {particles}
     {cubes}
 
-    <!-- HUD Corner Brackets -->
     <path d="M 22 46 L 22 22 L 46 22" stroke="{t['primary']}" stroke-width="2" stroke-linecap="round"/>
     <path d="M 1154 22 L 1178 22 L 1178 46" stroke="{t['secondary']}" stroke-width="2" stroke-linecap="round"/>
     <path d="M 22 239 L 22 263 L 46 263" stroke="{t['secondary']}" stroke-width="2" stroke-linecap="round"/>
     <path d="M 1154 263 L 1178 263 L 1178 239" stroke="{t['accent']}" stroke-width="2" stroke-linecap="round"/>
 
-    <!-- Status Pill -->
-    <rect x="495" y="34" width="210" height="30" rx="15" fill="{t['card_bg']}" fill-opacity="0.9" stroke="{t['border']}" stroke-width="1.2"/>
-    <circle class="pulse" cx="517" cy="49" r="4.5" fill="#10b981"/>
-    <text x="608" y="53.5" text-anchor="middle" fill="#e2e8f0" font-family="Consolas, JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing="1.8">{status}</text>
+    <rect x="490" y="34" width="220" height="30" rx="15" fill="{t['card_bg']}" fill-opacity="0.92" stroke="{t['border']}" stroke-width="1.2"/>
+    <circle class="pulse" cx="513" cy="49" r="4.5" fill="#10b981"/>
+    <text x="608" y="53.5" text-anchor="middle" fill="#e2e8f0" font-family="Consolas, JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing="1.6">{status}</text>
 
-    <!-- Title -->
     <text x="600" y="138" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="56" font-weight="900" letter-spacing="-1">{title}</text>
-
-    <!-- Subtitle -->
     <text x="600" y="178" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17" font-weight="500">{subtitle}</text>
 
-    <!-- Live HUD Counters -->
     <rect x="330" y="208" width="540" height="34" rx="17" fill="{t['card_bg']}" fill-opacity="0.92" stroke="{t['border']}" stroke-width="1.2"/>
-    <rect x="330" y="208" width="540" height="2" rx="1" fill="url(#neonBar)" fill-opacity="0.6"/>
+    <rect x="330" y="208" width="540" height="2" rx="1" fill="url(#neonBar)" fill-opacity="0.65"/>
     <text x="600" y="230" text-anchor="middle" fill="{t['primary']}" font-family="Consolas, JetBrains Mono, monospace" font-size="13" font-weight="700" letter-spacing="1">{html.escape(counters_line)}</text>
   </g>
 
@@ -235,9 +276,16 @@ def generate_bento_card(filename, tag, title, line1, line2, cta, accent_color, t
     out_path = os.path.join("assets", filename)
     os.makedirs("assets", exist_ok=True)
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="560" height="168" viewBox="0 0 560 168" fill="none">
+  <style>
+    @keyframes dotBlink {{
+      0%, 100% {{ opacity: 1; }}
+      50% {{ opacity: 0.35; }}
+    }}
+    .dot {{ animation: dotBlink 2.2s ease-in-out infinite; }}
+  </style>
   <defs>
-    <radialGradient id="cg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(510 20) rotate(135) scale(240 160)">
-      <stop offset="0%" stop-color="{accent_color}" stop-opacity="0.22"/>
+    <radialGradient id="cg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(510 20) rotate(135) scale(250 165)">
+      <stop offset="0%" stop-color="{accent_color}" stop-opacity="0.24"/>
       <stop offset="100%" stop-color="{accent_color}" stop-opacity="0"/>
     </radialGradient>
   </defs>
@@ -245,31 +293,80 @@ def generate_bento_card(filename, tag, title, line1, line2, cta, accent_color, t
   <rect width="560" height="168" rx="16" fill="{t['card_bg']}"/>
   <rect width="560" height="168" rx="16" fill="url(#cg)"/>
   <rect x="0.75" y="0.75" width="558.5" height="166.5" rx="15.25" stroke="{t['border']}" stroke-width="1.5"/>
-  <rect x="24" y="0" width="90" height="3" rx="1.5" fill="{accent_color}"/>
+  <rect x="24" y="0" width="96" height="3" rx="1.5" fill="{accent_color}"/>
 
-  <!-- Tag Pill -->
-  <rect x="24" y="20" width="160" height="22" rx="11" fill="{accent_color}" fill-opacity="0.14" stroke="{accent_color}" stroke-opacity="0.4" stroke-width="1"/>
-  <text x="104" y="34.5" text-anchor="middle" fill="{accent_color}" font-family="Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1">{html.escape(tag)}</text>
+  <rect x="24" y="20" width="175" height="22" rx="11" fill="{accent_color}" fill-opacity="0.14" stroke="{accent_color}" stroke-opacity="0.45" stroke-width="1"/>
+  <circle class="dot" cx="38" cy="31" r="3.5" fill="{accent_color}"/>
+  <text x="116" y="34.5" text-anchor="middle" fill="{accent_color}" font-family="Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.9">{html.escape(tag)}</text>
 
-  <!-- Title -->
   <text x="24" y="72" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="20" font-weight="800">{html.escape(title)}</text>
-
-  <!-- Description -->
   <text x="24" y="100" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5">{html.escape(line1)}</text>
   <text x="24" y="120" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5">{html.escape(line2)}</text>
 
-  <!-- CTA -->
   <text x="24" y="148" fill="{accent_color}" font-family="Consolas, monospace" font-size="12.5" font-weight="700">{html.escape(cta)}</text>
-  <path d="M 526 144 L 536 144 L 536 134" stroke="{accent_color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+  <path d="M 526 144 L 536 144 L 536 134" stroke="{accent_color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
 </svg>'''
-
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(svg)
 
 
+def generate_private_card(idx: int, item: dict, t: dict) -> str:
+    filename = f"private_{idx}.svg"
+    out_path = os.path.join("assets", filename)
+    os.makedirs("assets", exist_ok=True)
+
+    palette = [t["primary"], t["secondary"], t["accent"], "#10b981"]
+    col = palette[idx % len(palette)]
+
+    name = html.escape(item.get("name", "Module"))
+    scope = html.escape(item.get("scope", "Core"))
+    access = html.escape(item.get("access", "PRIVATE"))
+    desc_lines = textwrap.wrap(item.get("desc", ""), width=54)[:2]
+    l1 = html.escape(desc_lines[0]) if len(desc_lines) > 0 else ""
+    l2 = html.escape(desc_lines[1]) if len(desc_lines) > 1 else ""
+
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="560" height="142" viewBox="0 0 560 142" fill="none">
+  <style>
+    @keyframes glowPulse {{
+      0%, 100% {{ opacity: 1; }}
+      50% {{ opacity: 0.4; }}
+    }}
+    .pdot {{ animation: glowPulse 2.4s ease-in-out infinite; }}
+  </style>
+  <defs>
+    <radialGradient id="pg{idx}" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(520 15) rotate(135) scale(220 140)">
+      <stop offset="0%" stop-color="{col}" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="{col}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="560" height="142" rx="14" fill="{t['card_bg']}"/>
+  <rect width="560" height="142" rx="14" fill="url(#pg{idx})"/>
+  <rect x="0.75" y="0.75" width="558.5" height="140.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
+  <rect x="0" y="22" width="3.5" height="98" rx="1.75" fill="{col}"/>
+
+  <!-- Access Badge -->
+  <rect x="424" y="18" width="114" height="22" rx="11" fill="{col}" fill-opacity="0.14" stroke="{col}" stroke-opacity="0.45" stroke-width="1"/>
+  <circle class="pdot" cx="436" cy="29" r="3" fill="{col}"/>
+  <text x="486" y="32.5" text-anchor="middle" fill="{col}" font-family="Consolas, monospace" font-size="10" font-weight="700">{access}</text>
+
+  <!-- Title & Scope -->
+  <text x="22" y="37" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18.5" font-weight="800">{name}</text>
+  <text x="22" y="59" fill="{col}" font-family="Consolas, monospace" font-size="12" font-weight="600">{scope}</text>
+
+  <!-- Description -->
+  <text x="22" y="92" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5">{l1}</text>
+  <text x="22" y="112" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5">{l2}</text>
+</svg>'''
+
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(svg)
+    return filename
+
+
 def generate_footer_svg(t: dict, out_path="assets/footer.svg"):
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="72" viewBox="0 0 1200 72" fill="none">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="74" viewBox="0 0 1200 74" fill="none">
   <defs>
     <linearGradient id="fGrad" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="{t['primary']}"/>
@@ -277,8 +374,8 @@ def generate_footer_svg(t: dict, out_path="assets/footer.svg"):
       <stop offset="100%" stop-color="{t['accent']}"/>
     </linearGradient>
   </defs>
-  <rect width="1200" height="72" rx="14" fill="{t['card_bg']}"/>
-  <rect x="0.75" y="0.75" width="1198.5" height="70.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
+  <rect width="1200" height="74" rx="14" fill="{t['card_bg']}"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="72.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
   <rect x="350" y="0" width="500" height="2.5" rx="1.25" fill="url(#fGrad)"/>
   <text x="600" y="34" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700">DonMatteo Eco System  •  Centralized GitHub Hub</text>
   <text x="600" y="54" text-anchor="middle" fill="#64748b" font-family="Consolas, monospace" font-size="11.5">AUTO-SYNCED FROM catalog.yml  //  POWERED BY GITHUB ACTIONS</text>
@@ -309,9 +406,9 @@ def build_nav(display: dict) -> str:
     if display.get("own_projects", True):
         nav_items.append("[**`🚀 Свои проекты`**](#-свои-проекты)")
     if display.get("shop_private", True):
-        nav_items.append("[**`🛒 Магазин и модули`**](#-закрытые-проекты-магазина-и-бота)")
+        nav_items.append("[**`⚡ Приватное ядро`**](#-приватное-ядро-экосистемы)")
     if display.get("forks", True):
-        nav_items.append("[**`🍴 Форки`**](#-форки)")
+        nav_items.append("[**`🍴 Доработанные форки`**](#-доработанные-форки)")
     if display.get("archive", True):
         nav_items.append("[**`📦 Архив`**](#-архив-и-неподдерживаемые-проекты)")
     if display.get("telemetry", True):
@@ -320,6 +417,10 @@ def build_nav(display: dict) -> str:
     if not nav_items:
         return ""
     return '<br>\n\n<div align="center">\n\n' + " &nbsp;｜&nbsp;\n".join(nav_items) + "\n\n</div>"
+
+
+def divider_block() -> str:
+    return '<br>\n<div align="center"><img src="./assets/divider.svg" width="100%" alt="" /></div>\n'
 
 
 def build_showcase_cards(links: dict, counts: dict, t: dict) -> str:
@@ -335,21 +436,21 @@ def build_showcase_cards(links: dict, counts: dict, t: dict) -> str:
     )
     generate_bento_card(
         "card_own.svg",
-        f"OWN CODE • {counts['own']} REPOS",
-        "Свои проекты и VPN-инфраструктура",
-        "Авторские утилиты, конфиги маршрутизации для РФ, чекеры",
-        "цензуры и диплинк-редиректы — без примеси форков.",
-        "ПЕРЕЙТИ К ПРОЕКТАМ ↓",
+        f"PRIVATE CORE • {counts['private']} MODULES",
+        "Закрытое ядро (Go / Python / Shell)",
+        "Собственный бот, панель управления, движок VPN-нод,",
+        "система лицензий и шлюзы — без битых ссылок 404.",
+        "СМОТРЕТЬ МОДУЛИ ↓",
         "#10b981",
         t,
     )
     generate_bento_card(
         "card_forks.svg",
-        f"FORKS • {counts['forks']} REPOS",
-        "Форки (Remnawave и автоматизация)",
-        "Адаптированные боты и скрипты обслуживания серверов",
-        "вынесены в отдельный блок для полной прозрачности.",
-        "СМОТРЕТЬ ФОРКИ ↓",
+        f"EDITED FORKS • {counts['forks']} REPOS",
+        "Доработанные форки (Remnawave / VPN)",
+        "Только те форки, в которые вносились реальные правки —",
+        "все нетронутые копии убраны с главной витрины.",
+        "ОТКРЫТЬ ФОРКИ ↓",
         t["secondary"],
         t,
     )
@@ -357,7 +458,7 @@ def build_showcase_cards(links: dict, counts: dict, t: dict) -> str:
         "card_archive.svg",
         "COMMUNITY & ARCHIVE",
         "Сообщество Telegram и Архив",
-        "Устаревшие проекты аккуратно скрыты внизу страницы,",
+        "Легендарный Reshala-Remnawave-Bedolaga (256 ★) в архиве,",
         "а все свежие релизы и обсуждения — в группе Telegram.",
         "ОТКРЫТЬ ГРУППУ TELEGRAM ↗",
         t["accent"],
@@ -367,15 +468,14 @@ def build_showcase_cards(links: dict, counts: dict, t: dict) -> str:
     cabinet_url = html.escape(links.get("cabinet_url", "#"))
     group_url = html.escape(links.get("group_url", "#"))
 
-    return f"""---
-
+    return f"""{divider_block()}
 ### 🧩 Направления экосистемы
 
 <div align="center">
   <a href="{cabinet_url}"><img src="./assets/card_shop.svg" width="49%" alt="Магазин и кабинет" /></a>
-  <a href="#-свои-проекты"><img src="./assets/card_own.svg" width="49%" alt="Свои проекты" /></a>
+  <a href="#-приватное-ядро-экосистемы"><img src="./assets/card_own.svg" width="49%" alt="Приватное ядро" /></a>
   <br>
-  <a href="#-форки"><img src="./assets/card_forks.svg" width="49%" alt="Форки" /></a>
+  <a href="#-доработанные-форки"><img src="./assets/card_forks.svg" width="49%" alt="Форки" /></a>
   <a href="{group_url}"><img src="./assets/card_archive.svg" width="49%" alt="Сообщество и архив" /></a>
 </div>"""
 
@@ -418,8 +518,7 @@ def build_repo_section(title, emoji, subtitle, items, repos, auto_archive_bucket
             f"| **[{slug}](https://github.com/{OWNER}/{slug})** | {tags_str} | {desc} | `{lang}` | {commit_badge} | {badge} |"
         )
 
-    return f"""---
-
+    return f"""{divider_block()}
 ### {emoji} {title}
 
 > {subtitle}
@@ -427,24 +526,22 @@ def build_repo_section(title, emoji, subtitle, items, repos, auto_archive_bucket
 {chr(10).join(rows)}"""
 
 
-def build_shop_private_section(items):
-    rows = [
-        "| Модуль / Проект | Назначение | Описание | Доступ |",
-        "| :--- | :---: | :--- | :---: |",
-    ]
-    for item in items:
-        scope = f"`{item.get('scope', 'Магазин / Бот')}`"
-        rows.append(
-            f"| **{item['name']}** | {scope} | {item['desc']} | ![Commercial](https://img.shields.io/badge/Shop_/_Private-7c3aed?style=flat-square) |"
-        )
+def build_shop_private_section(items, t: dict):
+    cards_html = []
+    for idx, item in enumerate(items):
+        fname = generate_private_card(idx, item, t)
+        cards_html.append(f'  <img src="./assets/{fname}" width="49%" alt="{html.escape(item["name"])}" />')
+        if idx % 2 == 1 and idx != len(items) - 1:
+            cards_html.append("  <br>")
 
-    return f"""---
+    return f"""{divider_block()}
+### ⚡ Приватное ядро экосистемы
 
-### 🛒 Закрытые проекты магазина и бота
+> Закрытые и коммерческие модули, работающие внутри магазина, бота, панели и серверов (без битых ссылок `404`):
 
-> Приватные и коммерческие модули внутри магазина, бота и веб-кабинета (без битых ссылок `404`):
-
-{chr(10).join(rows)}"""
+<div align="center">
+{chr(10).join(cards_html)}
+</div>"""
 
 
 def build_archive_section(items, repos):
@@ -465,8 +562,7 @@ def build_archive_section(items, repos):
             f"| **[{slug}](https://github.com/{OWNER}/{slug})** | `{scope}` | {note} | ![Archive](https://img.shields.io/badge/Archive-475569?style=flat-square) |"
         )
 
-    return f"""---
-
+    return f"""{divider_block()}
 ### 📦 Архив и неподдерживаемые проекты
 
 <details>
@@ -479,8 +575,7 @@ def build_archive_section(items, repos):
 
 
 def build_telemetry_section(tech_stack: str):
-    return f"""---
-
+    return f"""{divider_block()}
 ### 📊 Телеметрия и стек
 
 <div align="center">
@@ -552,7 +647,7 @@ def generate_langs_svg(repos, t: dict, out_path="assets/langs.svg"):
             counts[lang] = counts.get(lang, 0) + 1
 
     if not counts:
-        counts = {"Shell": 3, "Python": 2, "HTML": 1}
+        counts = {"Go": 3, "Python": 3, "Shell": 2, "TypeScript": 1}
 
     total = sum(counts.values())
     top = sorted(counts.items(), key=lambda x: x[1], reverse=True)[:6]
@@ -633,7 +728,7 @@ def main():
     display = cfg.get("display", {})
     links = cfg.get("links", {})
     hero_cfg = cfg.get("hero", {})
-    tech_stack = cfg.get("tech_stack", "linux,bash,python,docker,nginx,html,css,js,git,github")
+    tech_stack = cfg.get("tech_stack", "go,python,ts,js,bash,linux,docker,nginx,html,css,git,github")
 
     profile = fetch_user_profile()
     repos = fetch_repos()
@@ -646,6 +741,7 @@ def main():
         "stars": total_stars,
     }
 
+    generate_divider_svg(t, "assets/divider.svg")
     generate_hero_svg(hero_cfg, counts, t, "assets/hero.svg")
     generate_stats_svg(profile, repos, t, "assets/stats.svg")
     generate_langs_svg(repos, t, "assets/langs.svg")
@@ -660,25 +756,25 @@ def main():
         build_repo_section(
             "Свои проекты",
             "🚀",
-            "Собственные репозитории и разработки (**Магазин / Бот**, **VPN**, **Remnawave**, **Инфраструктура**):",
+            "Собственные открытые репозитории и разработки:",
             cfg.get("own_projects", []),
             repos,
             auto_archived,
             is_fork=False,
         )
-        if display.get("own_projects", True)
+        if display.get("own_projects", True) and cfg.get("own_projects")
         else ""
     )
     private_html = (
-        build_shop_private_section(cfg.get("shop_private", []))
+        build_shop_private_section(cfg.get("shop_private", []), t)
         if display.get("shop_private", True)
         else ""
     )
     forks_html = (
         build_repo_section(
-            "Форки",
+            "Доработанные форки",
             "🍴",
-            "Форкнутые репозитории (инструменты и боты вокруг Remnawave и VPN), вынесенные отдельно от авторских проектов:",
+            "Только те форки, в которые вносились изменения (Remnawave и VPN-инфраструктура):",
             cfg.get("forks", []),
             repos,
             auto_archived,
