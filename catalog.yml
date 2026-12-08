@@ -38,11 +38,11 @@ links:
   cabinet_url: "https://reshala-app-portal.ru/"
   cabinet_label: "Личный кабинет"
 
-  bot_url: "https://t.me/ваш_бот"
-  bot_label: "Telegram-бот"
+  bot_url: "https://t.me/DonMatteoEcoSystem_bot"
+  bot_label: "Telegram-Shop"
 
   telegram_url: "https://t.me/DonMatteoEcoSystem_bot"
-  telegram_label: "Telegram"
+  telegram_label: "Telegram-Бот"
 
   group_url: "https://t.me/reshala_prod"
   group_label: "Группа Telegram"
