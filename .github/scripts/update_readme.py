@@ -488,8 +488,8 @@ def format_tags(tags):
 
 def build_repo_section(title, emoji, subtitle, items, repos, auto_archive_bucket, is_fork=False):
     rows = [
-        "| Проект | Направление | Описание | Стек | Обновлено | Статус |",
-        "| :--- | :---: | :--- | :---: | :---: | :---: |",
+        "| Проект | Направление | Описание | Стек | ★ / 🍴 | Обновлено | Статус |",
+        "| :--- | :---: | :--- | :---: | :---: | :---: | :---: |",
     ]
     for item in items:
         slug = item["repo"]
@@ -508,6 +508,9 @@ def build_repo_section(title, emoji, subtitle, items, repos, auto_archive_bucket
 
         desc = item.get("desc") or meta.get("description") or "—"
         lang = item.get("stack") or meta.get("language") or "Shell"
+        stars = meta.get("stargazers_count", 0)
+        forks_cnt = meta.get("forks_count", 0)
+        metrics = f"`★ {stars}` `🍴 {forks_cnt}`"
         commit_badge = f"![Commit](https://img.shields.io/github/last-commit/{OWNER}/{slug}?style=flat-square&label=&color=1e293b)"
         badge = (
             "![Fork](https://img.shields.io/badge/Fork-3b82f6?style=flat-square)"
@@ -515,7 +518,7 @@ def build_repo_section(title, emoji, subtitle, items, repos, auto_archive_bucket
             else "![Active](https://img.shields.io/badge/Active-059669?style=flat-square)"
         )
         rows.append(
-            f"| **[{slug}](https://github.com/{OWNER}/{slug})** | {tags_str} | {desc} | `{lang}` | {commit_badge} | {badge} |"
+            f"| **[{slug}](https://github.com/{OWNER}/{slug})** | {tags_str} | {desc} | `{lang}` | {metrics} | {commit_badge} | {badge} |"
         )
 
     return f"""{divider_block()}
@@ -548,8 +551,8 @@ def build_shop_private_section(items, links: dict, t: dict):
 
 def build_archive_section(items, repos):
     rows = [
-        "| Проект | Направление | Примечание | Статус |",
-        "| :--- | :---: | :--- | :---: |",
+        "| Проект | Направление | Примечание | ★ / 🍴 | Статус |",
+        "| :--- | :---: | :--- | :---: | :---: |",
     ]
     seen = set()
     for item in items:
@@ -560,8 +563,11 @@ def build_archive_section(items, repos):
         meta = repos.get(slug.lower(), {})
         scope = item.get("scope", "Legacy")
         note = item.get("note") or meta.get("description") or "Поддержка прекращена"
+        stars = meta.get("stargazers_count", 0)
+        forks_cnt = meta.get("forks_count", 0)
+        metrics = f"`★ {stars}` `🍴 {forks_cnt}`"
         rows.append(
-            f"| **[{slug}](https://github.com/{OWNER}/{slug})** | `{scope}` | {note} | ![Archive](https://img.shields.io/badge/Archive-475569?style=flat-square) |"
+            f"| **[{slug}](https://github.com/{OWNER}/{slug})** | `{scope}` | {note} | {metrics} | ![Archive](https://img.shields.io/badge/Archive-475569?style=flat-square) |"
         )
 
     return f"""{divider_block()}
