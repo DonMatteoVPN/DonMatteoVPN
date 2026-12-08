@@ -152,8 +152,8 @@ def generate_hero_svg(hero_cfg: dict, counts: dict, t: dict, out_path="assets/he
     subtitle = html.escape(hero_cfg.get("subtitle", "Go & Python Core  •  VPN-инфраструктура  •  Remnawave"))
     status = html.escape(hero_cfg.get("status", "ECOSYSTEM ONLINE"))
     counters_line = (
-        f"PRIVATE CORE: {counts['private']}  //  EDITED FORKS: {counts['forks']}  //  "
-        f"STARS: {counts['stars']} ★"
+        f"OWN: {counts['own']}  //  PRIVATE CORE: {counts['private']}  //  "
+        f"FORKS: {counts['forks']}  //  STARS: {counts['stars']} ★"
     )
 
     cubes = (
@@ -260,8 +260,8 @@ def generate_hero_svg(hero_cfg: dict, counts: dict, t: dict, out_path="assets/he
     <text x="600" y="138" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="56" font-weight="900" letter-spacing="-1">{title}</text>
     <text x="600" y="178" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17" font-weight="500">{subtitle}</text>
 
-    <rect x="330" y="208" width="540" height="34" rx="17" fill="{t['card_bg']}" fill-opacity="0.92" stroke="{t['border']}" stroke-width="1.2"/>
-    <rect x="330" y="208" width="540" height="2" rx="1" fill="url(#neonBar)" fill-opacity="0.65"/>
+    <rect x="300" y="208" width="600" height="34" rx="17" fill="{t['card_bg']}" fill-opacity="0.92" stroke="{t['border']}" stroke-width="1.2"/>
+    <rect x="300" y="208" width="600" height="2" rx="1" fill="url(#neonBar)" fill-opacity="0.65"/>
     <text x="600" y="230" text-anchor="middle" fill="{t['primary']}" font-family="Consolas, JetBrains Mono, monospace" font-size="13" font-weight="700" letter-spacing="1">{html.escape(counters_line)}</text>
   </g>
 
@@ -275,36 +275,53 @@ def generate_hero_svg(hero_cfg: dict, counts: dict, t: dict, out_path="assets/he
 def generate_bento_card(filename, tag, title, line1, line2, cta, accent_color, t):
     out_path = os.path.join("assets", filename)
     os.makedirs("assets", exist_ok=True)
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="560" height="168" viewBox="0 0 560 168" fill="none">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="560" height="172" viewBox="0 0 560 172" fill="none">
   <style>
     @keyframes dotBlink {{
       0%, 100% {{ opacity: 1; }}
-      50% {{ opacity: 0.35; }}
+      50% {{ opacity: 0.3; }}
     }}
-    .dot {{ animation: dotBlink 2.2s ease-in-out infinite; }}
+    @keyframes cardScan {{
+      0% {{ transform: translateX(-160px); opacity: 0; }}
+      20% {{ opacity: 0.9; }}
+      80% {{ opacity: 0.9; }}
+      100% {{ transform: translateX(560px); opacity: 0; }}
+    }}
+    .dot {{ animation: dotBlink 2.0s ease-in-out infinite; }}
+    .cscan {{ animation: cardScan 4.8s linear infinite; }}
   </style>
   <defs>
-    <radialGradient id="cg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(510 20) rotate(135) scale(250 165)">
-      <stop offset="0%" stop-color="{accent_color}" stop-opacity="0.24"/>
+    <radialGradient id="cg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(515 20) rotate(135) scale(260 170)">
+      <stop offset="0%" stop-color="{accent_color}" stop-opacity="0.26"/>
       <stop offset="100%" stop-color="{accent_color}" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="cs" x1="0" y1="0" x2="160" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{accent_color}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{accent_color}" stop-opacity="1"/>
+      <stop offset="100%" stop-color="{accent_color}" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="bClip"><rect width="560" height="172" rx="16"/></clipPath>
   </defs>
 
-  <rect width="560" height="168" rx="16" fill="{t['card_bg']}"/>
-  <rect width="560" height="168" rx="16" fill="url(#cg)"/>
-  <rect x="0.75" y="0.75" width="558.5" height="166.5" rx="15.25" stroke="{t['border']}" stroke-width="1.5"/>
-  <rect x="24" y="0" width="96" height="3" rx="1.5" fill="{accent_color}"/>
+  <g clip-path="url(#bClip)">
+    <rect width="560" height="172" fill="{t['card_bg']}"/>
+    <rect width="560" height="172" fill="url(#cg)"/>
+    <rect class="cscan" x="0" y="0" width="160" height="2.5" fill="url(#cs)"/>
+  </g>
 
-  <rect x="24" y="20" width="175" height="22" rx="11" fill="{accent_color}" fill-opacity="0.14" stroke="{accent_color}" stroke-opacity="0.45" stroke-width="1"/>
-  <circle class="dot" cx="38" cy="31" r="3.5" fill="{accent_color}"/>
-  <text x="116" y="34.5" text-anchor="middle" fill="{accent_color}" font-family="Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.9">{html.escape(tag)}</text>
+  <rect x="0.75" y="0.75" width="558.5" height="170.5" rx="15.25" stroke="{t['border']}" stroke-width="1.5"/>
+  <path d="M 16 28 L 16 16 L 28 16" stroke="{accent_color}" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+  <path d="M 532 156 L 544 156 L 544 144" stroke="{accent_color}" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
 
-  <text x="24" y="72" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="20" font-weight="800">{html.escape(title)}</text>
-  <text x="24" y="100" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5">{html.escape(line1)}</text>
-  <text x="24" y="120" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5">{html.escape(line2)}</text>
+  <rect x="28" y="22" width="185" height="22" rx="11" fill="{accent_color}" fill-opacity="0.14" stroke="{accent_color}" stroke-opacity="0.45" stroke-width="1"/>
+  <circle class="dot" cx="42" cy="33" r="3.5" fill="{accent_color}"/>
+  <text x="124" y="36.5" text-anchor="middle" fill="{accent_color}" font-family="Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.8">{html.escape(tag)}</text>
 
-  <text x="24" y="148" fill="{accent_color}" font-family="Consolas, monospace" font-size="12.5" font-weight="700">{html.escape(cta)}</text>
-  <path d="M 526 144 L 536 144 L 536 134" stroke="{accent_color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+  <text x="28" y="75" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="20" font-weight="800">{html.escape(title)}</text>
+  <text x="28" y="103" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5">{html.escape(line1)}</text>
+  <text x="28" y="123" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5">{html.escape(line2)}</text>
+
+  <text x="28" y="151" fill="{accent_color}" font-family="Consolas, monospace" font-size="12.5" font-weight="700">{html.escape(cta)}</text>
 </svg>'''
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(svg)
@@ -317,6 +334,7 @@ def generate_private_card(idx: int, item: dict, t: dict) -> str:
 
     palette = [t["primary"], t["secondary"], t["accent"], "#10b981"]
     col = palette[idx % len(palette)]
+    delay = round((idx % 4) * 0.6, 1)
 
     name = html.escape(item.get("name", "Module"))
     scope = html.escape(item.get("scope", "Core"))
@@ -325,38 +343,53 @@ def generate_private_card(idx: int, item: dict, t: dict) -> str:
     l1 = html.escape(desc_lines[0]) if len(desc_lines) > 0 else ""
     l2 = html.escape(desc_lines[1]) if len(desc_lines) > 1 else ""
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="560" height="142" viewBox="0 0 560 142" fill="none">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="560" height="146" viewBox="0 0 560 146" fill="none">
   <style>
     @keyframes glowPulse {{
       0%, 100% {{ opacity: 1; }}
-      50% {{ opacity: 0.4; }}
+      50% {{ opacity: 0.35; }}
     }}
-    .pdot {{ animation: glowPulse 2.4s ease-in-out infinite; }}
+    @keyframes pScan {{
+      0% {{ transform: translateX(-140px); opacity: 0; }}
+      20% {{ opacity: 0.85; }}
+      80% {{ opacity: 0.85; }}
+      100% {{ transform: translateX(560px); opacity: 0; }}
+    }}
+    .pdot {{ animation: glowPulse 2.2s ease-in-out infinite {delay}s; }}
+    .pscan {{ animation: pScan 5.2s linear infinite {delay}s; }}
   </style>
   <defs>
-    <radialGradient id="pg{idx}" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(520 15) rotate(135) scale(220 140)">
-      <stop offset="0%" stop-color="{col}" stop-opacity="0.20"/>
+    <radialGradient id="pg{idx}" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(520 15) rotate(135) scale(230 145)">
+      <stop offset="0%" stop-color="{col}" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="{col}" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="psg{idx}" x1="0" y1="0" x2="140" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{col}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{col}" stop-opacity="1"/>
+      <stop offset="100%" stop-color="{col}" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="pClip{idx}"><rect width="560" height="146" rx="14"/></clipPath>
   </defs>
 
-  <rect width="560" height="142" rx="14" fill="{t['card_bg']}"/>
-  <rect width="560" height="142" rx="14" fill="url(#pg{idx})"/>
-  <rect x="0.75" y="0.75" width="558.5" height="140.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
-  <rect x="0" y="22" width="3.5" height="98" rx="1.75" fill="{col}"/>
+  <g clip-path="url(#pClip{idx})">
+    <rect width="560" height="146" fill="{t['card_bg']}"/>
+    <rect width="560" height="146" fill="url(#pg{idx})"/>
+    <rect class="pscan" x="0" y="0" width="140" height="2" fill="url(#psg{idx})"/>
+  </g>
 
-  <!-- Access Badge -->
-  <rect x="424" y="18" width="114" height="22" rx="11" fill="{col}" fill-opacity="0.14" stroke="{col}" stroke-opacity="0.45" stroke-width="1"/>
-  <circle class="pdot" cx="436" cy="29" r="3" fill="{col}"/>
-  <text x="486" y="32.5" text-anchor="middle" fill="{col}" font-family="Consolas, monospace" font-size="10" font-weight="700">{access}</text>
+  <rect x="0.75" y="0.75" width="558.5" height="144.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
+  <rect x="0" y="24" width="3.5" height="98" rx="1.75" fill="{col}"/>
 
-  <!-- Title & Scope -->
-  <text x="22" y="37" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18.5" font-weight="800">{name}</text>
-  <text x="22" y="59" fill="{col}" font-family="Consolas, monospace" font-size="12" font-weight="600">{scope}</text>
+  <rect x="422" y="18" width="116" height="22" rx="11" fill="{col}" fill-opacity="0.14" stroke="{col}" stroke-opacity="0.45" stroke-width="1"/>
+  <circle class="pdot" cx="434" cy="29" r="3" fill="{col}"/>
+  <text x="485" y="32.5" text-anchor="middle" fill="{col}" font-family="Consolas, monospace" font-size="10" font-weight="700">{access}</text>
 
-  <!-- Description -->
-  <text x="22" y="92" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5">{l1}</text>
-  <text x="22" y="112" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5">{l2}</text>
+  <text x="22" y="38" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18.5" font-weight="800">{name}</text>
+  <text x="22" y="60" fill="{col}" font-family="Consolas, monospace" font-size="12" font-weight="600">{scope}</text>
+
+  <text x="22" y="94" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5">{l1}</text>
+  <text x="22" y="114" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5">{l2}</text>
+  <text x="538" y="130" text-anchor="end" fill="{col}" font-family="Consolas, monospace" font-size="11" font-weight="700" opacity="0.85">ОТКРЫТЬ ↗</text>
 </svg>'''
 
     with open(out_path, "w", encoding="utf-8") as f:
@@ -404,11 +437,11 @@ def build_nav(display: dict) -> str:
     if display.get("showcase_cards", True):
         nav_items.append("[**`🧩 Направления`**](#-направления-экосистемы)")
     if display.get("own_projects", True):
-        nav_items.append("[**`🚀 Свои проекты`**](#-свои-проекты)")
+        nav_items.append("[**`🚀 Свои проекты`**](#-свои-публичные-проекты)")
     if display.get("shop_private", True):
         nav_items.append("[**`⚡ Приватное ядро`**](#-приватное-ядро-экосистемы)")
     if display.get("forks", True):
-        nav_items.append("[**`🍴 Доработанные форки`**](#-доработанные-форки)")
+        nav_items.append("[**`🍴 Форки`**](#-доработанные-форки)")
     if display.get("archive", True):
         nav_items.append("[**`📦 Архив`**](#-архив-и-неподдерживаемые-проекты)")
     if display.get("telemetry", True):
@@ -458,7 +491,7 @@ def build_showcase_cards(links: dict, counts: dict, t: dict) -> str:
         "card_archive.svg",
         "COMMUNITY & ARCHIVE",
         "Сообщество Telegram и Архив",
-        "Легендарный Reshala-Remnawave-Bedolaga (256 ★) в архиве,",
+        "Архивные проекты аккуратно сгруппированы внизу страницы,",
         "а все свежие релизы и обсуждения — в группе Telegram.",
         "ОТКРЫТЬ ГРУППУ TELEGRAM ↗",
         t["accent"],
@@ -486,17 +519,29 @@ def format_tags(tags):
     return " ".join(f"`{tg}`" for tg in tags)
 
 
-def build_repo_section(title, emoji, subtitle, items, repos, auto_archive_bucket, is_fork=False):
+def sort_repo_items(items, repos):
+    def sort_key(item):
+        meta = repos.get(item["repo"].lower(), {})
+        is_archived = 1 if meta.get("archived") else 0
+        stars = meta.get("stargazers_count", 0)
+        forks = meta.get("forks_count", 0)
+        return (is_archived, -stars, -forks, item["repo"].lower())
+
+    return sorted(items, key=sort_key)
+
+
+def build_repo_section(title, emoji, subtitle, items, repos, auto_archive_bucket, is_fork=False, keep_archived=False):
     rows = [
         "| Проект | Направление | Описание | Стек | ★ / 🍴 | Обновлено | Статус |",
         "| :--- | :---: | :--- | :---: | :---: | :---: | :---: |",
     ]
-    for item in items:
+    for item in sort_repo_items(items, repos):
         slug = item["repo"]
         meta = repos.get(slug.lower(), {})
         tags_str = format_tags(item.get("tags"))
+        is_archived = bool(meta.get("archived"))
 
-        if meta.get("archived"):
+        if is_archived and not keep_archived:
             auto_archive_bucket.append(
                 {
                     "repo": slug,
@@ -512,11 +557,14 @@ def build_repo_section(title, emoji, subtitle, items, repos, auto_archive_bucket
         forks_cnt = meta.get("forks_count", 0)
         metrics = f"`★ {stars}` `🍴 {forks_cnt}`"
         commit_badge = f"![Commit](https://img.shields.io/github/last-commit/{OWNER}/{slug}?style=flat-square&label=&color=1e293b)"
-        badge = (
-            "![Fork](https://img.shields.io/badge/Fork-3b82f6?style=flat-square)"
-            if is_fork
-            else "![Active](https://img.shields.io/badge/Active-059669?style=flat-square)"
-        )
+
+        if is_archived:
+            badge = "![Archived](https://img.shields.io/badge/Archived-475569?style=flat-square)"
+        elif is_fork:
+            badge = "![Fork](https://img.shields.io/badge/Fork-3b82f6?style=flat-square)"
+        else:
+            badge = "![Active](https://img.shields.io/badge/Active-059669?style=flat-square)"
+
         rows.append(
             f"| **[{slug}](https://github.com/{OWNER}/{slug})** | {tags_str} | {desc} | `{lang}` | {metrics} | {commit_badge} | {badge} |"
         )
@@ -527,6 +575,7 @@ def build_repo_section(title, emoji, subtitle, items, repos, auto_archive_bucket
 > {subtitle}
 
 {chr(10).join(rows)}"""
+
 
 def build_shop_private_section(items, links: dict, t: dict):
     default_url = links.get("cabinet_url", "https://reshala-app-portal.ru/")
@@ -549,13 +598,14 @@ def build_shop_private_section(items, links: dict, t: dict):
 {chr(10).join(cards_html)}
 </div>"""
 
+
 def build_archive_section(items, repos):
     rows = [
         "| Проект | Направление | Примечание | ★ / 🍴 | Статус |",
         "| :--- | :---: | :--- | :---: | :---: |",
     ]
     seen = set()
-    for item in items:
+    for item in sort_repo_items(items, repos):
         slug = item["repo"]
         if slug.lower() in seen:
             continue
@@ -762,13 +812,14 @@ def main():
     showcase_html = build_showcase_cards(links, counts, t) if display.get("showcase_cards", True) else ""
     own_html = (
         build_repo_section(
-            "Свои проекты",
+            "Свои публичные проекты",
             "🚀",
-            "Собственные открытые репозитории и разработки:",
+            "Авторские открытые репозитории (архивные помечаются автоматически, сортировка по активности и ★):",
             cfg.get("own_projects", []),
             repos,
             auto_archived,
             is_fork=False,
+            keep_archived=True,
         )
         if display.get("own_projects", True) and cfg.get("own_projects")
         else ""
@@ -782,11 +833,12 @@ def main():
         build_repo_section(
             "Доработанные форки",
             "🍴",
-            "Только те форки, в которые вносились изменения (Remnawave и VPN-инфраструктура):",
+            "Только те форки, в которые вносились изменения (сортировка по активности и ★):",
             cfg.get("forks", []),
             repos,
             auto_archived,
             is_fork=True,
+            keep_archived=False,
         )
         if display.get("forks", True)
         else ""
