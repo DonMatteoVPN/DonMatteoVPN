@@ -1,23 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="14" viewBox="0 0 1200 14" fill="none">
   <style>
-    @keyframes pulseBeam {
-      0% { transform: translateX(-220px); opacity: 0; }
-      20% { opacity: 1; }
-      80% { opacity: 1; }
-      100% { transform: translateX(1200px); opacity: 0; }
-    }
+    @keyframes pulseBeam { 0% { transform: translateX(-220px); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateX(1200px); opacity: 0; } }
     .beam { animation: pulseBeam 4s linear infinite; }
   </style>
   <defs>
     <linearGradient id="divBase" x1="0" y1="7" x2="1200" y2="7" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#3b1722" stop-opacity="0"/>
-      <stop offset="25%" stop-color="#3b1722" stop-opacity="1"/>
-      <stop offset="75%" stop-color="#3b1722" stop-opacity="1"/>
-      <stop offset="100%" stop-color="#3b1722" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#3b1722" stop-opacity="0"/><stop offset="25%" stop-color="#3b1722" stop-opacity="1"/>
+      <stop offset="75%" stop-color="#3b1722" stop-opacity="1"/><stop offset="100%" stop-color="#3b1722" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="divBeam" x1="0" y1="7" x2="220" y2="7" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#fb7185" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#fb7185" stop-opacity="1"/>
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0"/><stop offset="50%" stop-color="#fb7185" stop-opacity="1"/>
       <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
     </linearGradient>
   </defs>

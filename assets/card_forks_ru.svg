@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="172" viewBox="0 0 560 172" fill="none">
+  <style>
+    @keyframes dotBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    @keyframes cardScan { 0% { transform: translateX(-160px); opacity: 0; } 20% { opacity: 0.9; } 80% { opacity: 0.9; } 100% { transform: translateX(560px); opacity: 0; } }
+    .dot { animation: dotBlink 2.0s ease-in-out infinite; }
+    .cscan { animation: cardScan 4.8s linear infinite; }
+  </style>
+  <defs>
+    <radialGradient id="cg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(515 20) rotate(135) scale(260 170)">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.26"/><stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cs" x1="0" y1="0" x2="160" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0"/><stop offset="50%" stop-color="#f97316" stop-opacity="1"/><stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="bClip"><rect width="560" height="172" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#bClip)">
+    <rect width="560" height="172" fill="#160a0e"/>
+    <rect width="560" height="172" fill="url(#cg)"/>
+    <rect class="cscan" x="0" y="0" width="160" height="2.5" fill="url(#cs)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="558.5" height="170.5" rx="15.25" stroke="#3b1722" stroke-width="1.5"/>
+  <path d="M 16 28 L 16 16 L 28 16" stroke="#f97316" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+  <path d="M 532 156 L 544 156 L 544 144" stroke="#f97316" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+  <rect x="28" y="22" width="220" height="22" rx="11" fill="#f97316" fill-opacity="0.14" stroke="#f97316" stroke-opacity="0.45" stroke-width="1"/>
+  <circle class="dot" cx="42" cy="33" r="3.5" fill="#f97316"/>
+  <text x="142" y="36.5" text-anchor="middle" fill="#f97316" font-family="Segoe UI, Consolas, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.6">ДОРАБОТАННЫЕ ФОРКИ • 7</text>
+  <text x="28" y="75" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="20" font-weight="800">Форки (Remnawave и VPN)</text>
+  <text x="28" y="103" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5">Только те форки, в которые вносились реальные правки —</text>
+  <text x="28" y="123" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5">все нетронутые копии убраны с витрины.</text>
+  <text x="28" y="151" fill="#f97316" font-family="Segoe UI, Consolas, sans-serif" font-size="12.5" font-weight="700">ОТКРЫТЬ ФОРКИ ↓</text>
+</svg>
