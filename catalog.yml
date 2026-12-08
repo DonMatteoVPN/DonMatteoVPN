@@ -73,11 +73,15 @@ tech_stack: "go,python,ts,js,bash,linux,docker,nginx,postgres,redis,html,css,git
 # 1. СОБСТВЕННЫЕ ПУБЛИЧНЫЕ ПРОЕКТЫ
 # ------------------------------------------------------------------------------
 own_projects:
+  - repo: DonMatteoVPN
+    tags: ["Экосистема", "Портал"]
+    stack: "Python / YAML"
+    desc_ru: "Центральный GitHub-портал DonMatteo Eco System с автогенерацией анимированных SVG, каталога и телеметрии"
+    desc_en: "Centralized DonMatteo Eco System GitHub portal with automated SVG generation, catalog sync, and telemetry"
   - repo: Reshala-Remnawave-Bedolaga
     tags: ["Remnawave", "Инфраструктура"]
-    desc_ru: "Авторский инструмент автоматизации от Решалы (развитие перенесено автоустановочники Remnawave-панели, Нод для-Remnawave и бота+веб кабинета Bedolaga)"
-    desc_en: "Custom automation toolkit by Reshala (Development has been shifted to include auto-installers for the Remnawave panel, a Remnawave node, and the Bedolaga bot + web dashboard.)"
-
+    desc_ru: "Авторский инструмент автоматизации от Решалы (развитие перенесено в автоустановщики Remnawave-панели, нод и бота+кабинета Bedolaga)"
+    desc_en: "Custom automation toolkit by Reshala (development shifted to auto-installers for Remnawave panel, nodes, and Bedolaga bot + web cabinet)"
 # ------------------------------------------------------------------------------
 # 2. ПРИВАТНОЕ ЯДРО ЭКОСИСТЕМЫ (кликабельные SVG-карточки)
 # ------------------------------------------------------------------------------
