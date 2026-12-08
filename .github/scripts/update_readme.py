@@ -20,6 +20,16 @@ LANG_COLORS = {
 }
 
 
+def fetch_user_profile():
+    headers = {"Accept": "application/vnd.github+json"}
+    if TOKEN:
+        headers["Authorization"] = f"Bearer {TOKEN}"
+    url = f"https://api.github.com/users/{OWNER}"
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req) as resp:
+        return json.loads(resp.read().decode())
+
+
 def fetch_repos():
     headers = {"Accept": "application/vnd.github+json"}
     if TOKEN:
@@ -39,6 +49,39 @@ def fetch_repos():
     return repos
 
 
+def generate_stats_svg(profile, repos, out_path="assets/stats.svg"):
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    total_stars = sum(r.get("stargazers_count", 0) for r in repos.values())
+    total_forks = sum(r.get("forks_count", 0) for r in repos.values())
+    public_repos = profile.get("public_repos", len(repos))
+    followers = profile.get("followers", 0)
+
+    metrics = [
+        ("Всего звёзд (Stars)", str(total_stars), "#facc15"),
+        ("Всего форков (Forks)", str(total_forks), "#38bdf8"),
+        ("Публичных репозиториев", str(public_repos), "#34d399"),
+        ("Подписчиков", str(followers), "#a78bfa"),
+    ]
+
+    rows = []
+    for i, (label, val, col) in enumerate(metrics):
+        y = 74 + i * 30
+        rows.append(
+            f'<circle cx="32" cy="{y - 4}" r="5" fill="{col}"/>'
+            f'<text x="46" y="{y}" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="14">{html.escape(label)}</text>'
+            f'<text x="422" y="{y}" text-anchor="end" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">{html.escape(val)}</text>'
+        )
+
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="450" height="195" viewBox="0 0 450 195">
+  <rect width="450" height="195" rx="12" fill="#0d1117"/>
+  <text x="24" y="34" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">Статистика DonMatteo Eco System</text>
+  {"".join(rows)}
+</svg>'''
+
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(svg)
+
+
 def generate_langs_svg(repos, out_path="assets/langs.svg"):
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     counts = {}
@@ -55,7 +98,6 @@ def generate_langs_svg(repos, out_path="assets/langs.svg"):
     total = sum(counts.values())
     top = sorted(counts.items(), key=lambda x: x[1], reverse=True)[:6]
 
-    # Строим полосу прогресса
     bar_x = 24
     bar_w = 402
     bar_segments = []
@@ -68,7 +110,6 @@ def generate_langs_svg(repos, out_path="assets/langs.svg"):
         )
         cur_x += seg_w
 
-    # Строим список языков в две колонки
     rows_svg = []
     for i, (lang, cnt) in enumerate(top):
         pct = round((cnt / total) * 100, 1)
@@ -175,7 +216,9 @@ def main():
     with open("README.md", "r", encoding="utf-8") as f:
         readme = f.read()
 
+    profile = fetch_user_profile()
     repos = fetch_repos()
+    generate_stats_svg(profile, repos, "assets/stats.svg")
     generate_langs_svg(repos, "assets/langs.svg")
 
     auto_archived = []
