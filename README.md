@@ -1,58 +1,80 @@
 <!-- ======================================================================= -->
-<!--                   DONMATTEO ECO SYSTEM — PROFILE HUB                    -->
+<!--                DONMATTEO ECO SYSTEM — LANDING & PORTAL                  -->
 <!-- ======================================================================= -->
 
+<!-- HERO BANNER -->
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:090d16,40:1e1b4b,75:4338ca,100:06b6d4&height=210&section=header&text=DonMatteo%20Eco%20System&fontSize=46&fontColor=ffffff&fontAlignY=38&desc=Магазин%20%E2%80%A2%20VPN-инфраструктура%20%E2%80%A2%20Экосистема%20Remnawave&descAlignY=60&descSize=16&animation=fadeIn" width="100%" alt="DonMatteo Eco System" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:060913,35:1e1b4b,70:3730a3,100:0284c7&height=230&section=header&text=DonMatteo%20Eco%20System&fontSize=50&fontColor=ffffff&fontAlignY=36&desc=Единая%20экосистема%20сервисов%2C%20VPN-инфраструктуры%20и%20инструментов%20Remnawave&descAlignY=58&descSize=15&animation=fadeIn" width="100%" alt="DonMatteo Eco System" />
 </div>
 
+<!-- HERO SUBTITLE & TERMINAL -->
 <div align="center">
   <a href="https://webcabinet.donmatteo.monster">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=16&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&multiline=false&width=720&height=36&lines=%24+eco-system+--status+%E2%9E%9C+All+core+services+operational;%24+modules+--list+%E2%9E%9C+Shop+%7C+VPN+%26+Configs+%7C+Remnawave+Tools;%24+sync+--mode+auto+%E2%9E%9C+%D0%90%D0%BA%D1%82%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9+%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3+%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BE%D0%B2" alt="Status Terminal" />
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=3200&pause=1000&color=38BDF8&center=true&vCenter=true&multiline=false&width=760&height=34&lines=SYSTEM+READY+%E2%80%A2+%D0%9C%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD+%D0%BF%D0%BE%D0%B4%D0%BF%D0%B8%D1%81%D0%BE%D0%BA+%7C+VPN+%D0%B8+%D0%BE%D0%B1%D1%85%D0%BE%D0%B4+DPI+%7C+%D0%A3%D1%82%D0%B8%D0%BB%D0%B8%D1%82%D1%8B+Remnawave;AUTO-SYNC+%E2%80%A2+%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3+%D0%B8+%D1%82%D0%B5%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F+%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D1%8F%D1%8E%D1%82%D1%81%D1%8F+%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8" alt="Live Status" />
   </a>
 </div>
 
+<br>
+
+<!-- NAVBAR / CTA BUTTONS (КАК ШАПКА САЙТА) -->
 <div align="center">
 
-[![Web Cabinet](https://img.shields.io/badge/Web_Cabinet-Личный_кабинет-0f172a?style=for-the-badge&logo=googlechrome&logoColor=38bdf8&labelColor=1e1b4b)](https://webcabinet.donmatteo.monster)
-[![Telegram](https://img.shields.io/badge/Telegram-Связь_и_поддержка-0f172a?style=for-the-badge&logo=telegram&logoColor=38bdf8&labelColor=0c4a6e)](https://t.me/ваш_ник)
-[![Repositories](https://img.shields.io/badge/GitHub-Каталог_проектов-0f172a?style=for-the-badge&logo=github&logoColor=a78bfa&labelColor=312e81)](https://github.com/DonMatteoVPN?tab=repositories)
-
-</div>
+[![Открыть Web Cabinet](https://img.shields.io/badge/🌐_WEB_CABINET-Личный_кабинет-0284c7?style=for-the-badge&labelColor=0f172a)](https://webcabinet.donmatteo.monster)
+[![Telegram Поддержка](https://img.shields.io/badge/✈️_TELEGRAM-Связаться_с_автором-2563eb?style=for-the-badge&labelColor=0f172a)](https://t.me/ваш_ник)
+[![Все репозитории](https://img.shields.io/badge/📦_GITHUB-Все_проекты-7c3aed?style=for-the-badge&labelColor=0f172a)](https://github.com/DonMatteoVPN?tab=repositories)
 
 <br>
 
-<!-- БЫСТРАЯ НАВИГАЦИЯ -->
-<div align="center">
-
-[**🛒 Магазин и биллинг**](#-01-магазин-и-биллинг) &nbsp;•&nbsp;
-[**🛡️ VPN и конфигурации**](#️-02-vpn-и-конфигурации) &nbsp;•&nbsp;
-[**⚙️ Экосистема Remnawave**](#️-03-экосистема-remnawave) &nbsp;•&nbsp;
-[**🔐 Private-модули**](#-04-приватные-разработки-private) &nbsp;•&nbsp;
-[**📦 Архив**](#-05-архив-и-legacy) &nbsp;•&nbsp;
-[**📊 Статистика**](#-06-телеметрия-и-стек)
+[**`01. Обзор витрины`**](#-витрина-экосистемы) &nbsp;｜&nbsp;
+[**`02. Магазин`**](#-01-магазин-и-биллинг) &nbsp;｜&nbsp;
+[**`03. VPN и сети`**](#️-02-vpn-и-конфигурации) &nbsp;｜&nbsp;
+[**`04. Remnawave`**](#️-03-экосистема-remnawave) &nbsp;｜&nbsp;
+[**`05. Private`**](#-04-приватные-разработки-private) &nbsp;｜&nbsp;
+[**`06. Архив`**](#-05-архив-и-legacy) &nbsp;｜&nbsp;
+[**`07. Телеметрия`**](#-06-телеметрия-и-стек)
 
 </div>
 
-<br>
+---
 
-<!-- ВИТРИНА КЛЮЧЕВЫХ НАПРАВЛЕНИЙ (2 КОЛОНКИ) -->
+### 🧩 Витрина экосистемы
+
+> Ключевые направления **DonMatteo Eco System** в формате интерактивных карточек:
+
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>🛒 Магазин и клиентский контур</h3>
-      <p>Автоматизация продаж подписок, веб-кабинет пользователя, генерация профилей и интеграция с биллингом.</p>
+      <h3>🛒 Магазин и биллинг</h3>
+      <p>Автоматизация продаж подписок в Telegram, веб-админка и клиентский портал <b>webcabinet.donmatteo.monster</b>.</p>
       <p>
-        <a href="#-01-магазин-и-биллинг"><img src="https://img.shields.io/badge/Перейти_к_модулям-4f46e5?style=flat-square" alt="Shop" /></a>
-        <a href="https://webcabinet.donmatteo.monster"><img src="https://img.shields.io/badge/Открыть_Web_Cabinet-0284c7?style=flat-square" alt="Cabinet" /></a>
+        <a href="#-01-магазин-и-биллинг"><img src="https://img.shields.io/badge/Смотреть_модули_→-2563eb?style=flat-square" alt="Shop" /></a>
+        <a href="https://webcabinet.donmatteo.monster"><img src="https://img.shields.io/badge/Открыть_кабинет_↗-0f172a?style=flat-square" alt="Web Cabinet" /></a>
       </p>
     </td>
     <td width="50%" valign="top">
-      <h3>⚙️ Инфраструктура VPN & Remnawave</h3>
-      <p>Скрипты развёртывания панелей, проверенные конфигурации под белые списки, диагностика DPI и диплинки.</p>
+      <h3>🛡️ VPN и обход ограничений</h3>
+      <p>Проверенные конфигурации под белые списки РФ, диплинк-редиректы для клиентов и диагностика блокировок DPI.</p>
       <p>
-        <a href="#️-02-vpn-и-конфигурации"><img src="https://img.shields.io/badge/VPN_и_конфиги-059669?style=flat-square" alt="VPN" /></a>
-        <a href="#️-03-экосистема-remnawave"><img src="https://img.shields.io/badge/Инструменты_Remnawave-7c3aed?style=flat-square" alt="Remnawave" /></a>
+        <a href="#️-02-vpn-и-конфигурации"><img src="https://img.shields.io/badge/Смотреть_конфиги_→-059669?style=flat-square" alt="VPN" /></a>
+        <a href="https://github.com/DonMatteoVPN/vpn-configs-for-russia"><img src="https://img.shields.io/badge/vpn--configs--for--russia-0f172a?style=flat-square" alt="Configs" /></a>
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>⚙️ Экосистема Remnawave</h3>
+      <p>Комбайны развёртывания, автоматизации серверов и интеграции с API панели <b>Remnawave 2.6.0+</b>.</p>
+      <p>
+        <a href="#️-03-экосистема-remnawave"><img src="https://img.shields.io/badge/Инструменты_Remnawave_→-7c3aed?style=flat-square" alt="Remnawave" /></a>
+        <a href="https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga"><img src="https://img.shields.io/badge/Reshala--Remnawave-0f172a?style=flat-square" alt="Reshala" /></a>
+      </p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🔐 Private & Legacy</h3>
+      <p>Закрытые модули инфраструктуры и архив старых проектов (3x-ui и др.), переведённых в режим read-only.</p>
+      <p>
+        <a href="#-04-приватные-разработки-private"><img src="https://img.shields.io/badge/Private_модули-4f46e5?style=flat-square" alt="Private" /></a>
+        <a href="#-05-архив-и-legacy"><img src="https://img.shields.io/badge/Архив_проектов-475569?style=flat-square" alt="Archive" /></a>
       </p>
     </td>
   </tr>
@@ -102,7 +124,7 @@
 
 ### 🔐 04. Приватные разработки (Private)
 
-> Внутренние сервисы экосистемы с закрытым исходным кодом (перечислены справочно без ссылок на `404`):
+> Внутренние сервисы экосистемы с закрытым исходным кодом (перечислены справочно без битых ссылок `404`):
 
 <!-- AUTO-CATALOG:PRIVATE:START -->
 | Модуль | Назначение | Доступ |
@@ -118,7 +140,7 @@
 > Репозитории, которые **больше не обновляются и не поддерживаются** (устаревшие панели, старые боты, экспериментальные форки):
 
 <details>
-<summary><b>🗂️ Развернуть список архивных проектов</b></summary>
+<summary><b>🗂️ Нажмите, чтобы развернуть список архивных проектов</b></summary>
 <br>
 
 <!-- AUTO-CATALOG:ARCHIVE:START -->
@@ -133,21 +155,26 @@
 
 ### 📊 06. Телеметрия и стек
 
+> Графики ниже генерируются локально внутри репозитория через GitHub Actions и **никогда не падают**:
+
 <div align="center">
 
-<img height="168em" src="https://github-readme-stats.vercel.app/api?username=DonMatteoVPN&show_icons=true&count_private=true&theme=tokyonight&hide_border=true&bg_color=090d16&title_color=38bdf8&icon_color=818cf8&text_color=e2e8f0&locale=ru" alt="GitHub Stats" />
-<img height="168em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=DonMatteoVPN&layout=compact&theme=tokyonight&hide_border=true&bg_color=090d16&title_color=38bdf8&text_color=e2e8f0&locale=ru" alt="Top Languages" />
+<!-- ЛОКАЛЬНЫЕ SVG-КАРТОЧКИ, КОТОРЫЕ ГЕНЕРИРУЕТ ACTION В ПАПКУ assets/ -->
+<img src="./assets/stats.svg" width="49%" alt="GitHub Stats" />
+<img src="./assets/langs.svg" width="49%" alt="Top Languages" />
 
 <br><br>
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=DonMatteoVPN&bg_color=090d16&color=38bdf8&line=818cf8&point=34d399&area=true&hide_border=true&custom_title=АКТИВНОСТЬ%20DONMATTEO%20ECO%20SYSTEM" width="96%" alt="Activity Graph" />
+<!-- ЛОКАЛЬНЫЙ ГРАФИК АКТИВНОСТИ / АНИМИРОВАННАЯ ЗМЕЙКА ПО ВАШИМ КОММИТАМ -->
+<img src="./assets/snake.svg" width="98%" alt="Contribution Snake" />
 
 <br><br>
 
+<!-- СТЕК ТЕХНОЛОГИЙ -->
 <img src="https://skillicons.dev/icons?i=linux,bash,python,docker,nginx,html,css,js,git,github&theme=dark" alt="Tech Stack" />
 
 </div>
 
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:06b6d4,40:4338ca,75:1e1b4b,100:090d16&height=95&section=footer" width="100%" alt="Footer" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0284c7,35:3730a3,70:1e1b4b,100:060913&height=95&section=footer" width="100%" alt="Footer" />
 </div>
