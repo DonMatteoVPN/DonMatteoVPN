@@ -11,9 +11,9 @@
 
 <div align="center">
 
-[![Client Portal](https://img.shields.io/badge/🌐_Client_Portal-e11d48?style=for-the-badge)](https://reshala-app-portal.ru/)
+[![Client Portal](https://img.shields.io/badge/🌐_Client_Portal-0284c7?style=for-the-badge)](https://reshala-app-portal.ru/)
 [![Telegram Shop](https://img.shields.io/badge/🤖_Telegram_Shop-0ea5e9?style=for-the-badge)](https://t.me/DonMatteoEcoSystem_bot)
-[![Telegram Group](https://img.shields.io/badge/👥_Telegram_Group-ea580c?style=for-the-badge)](https://t.me/reshala_prod)
+[![Telegram Group](https://img.shields.io/badge/👥_Telegram_Group-4f46e5?style=for-the-badge)](https://t.me/reshala_prod)
 [![All Repositories](https://img.shields.io/badge/📦_All_Repositories-7c3aed?style=for-the-badge)](https://github.com/DonMatteoVPN?tab=repositories)
 
 </div>
@@ -53,7 +53,7 @@
 
 | Project | Category | Description | Stack | ★ / 🍴 | Updated | Status |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
-| **[Reshala-Remnawave-Bedolaga](https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga)** | `Remnawave` `Инфраструктура` | Custom automation toolkit by Reshala (further development moved to private core) | `Shell` | `★ 256` `🍴 21` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/Reshala-Remnawave-Bedolaga?style=flat-square&label=&color=1e293b) | ![Archived](https://img.shields.io/badge/Archived-475569?style=flat-square) |
+| **[Reshala-Remnawave-Bedolaga](https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga)** | `Remnawave` `Инфраструктура` | Custom automation toolkit by Reshala (Development has been shifted to include auto-installers for the Remnawave panel, a Remnawave node, and the Bedolaga bot + web dashboard.) | `Shell` | `★ 256` `🍴 21` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/Reshala-Remnawave-Bedolaga?style=flat-square&label=&color=1e293b) | ![Archived](https://img.shields.io/badge/Archived-475569?style=flat-square) |
 
 <br>
 <div align="center"><img src="./assets/divider.svg" width="100%" alt="" /></div>
@@ -63,16 +63,13 @@
 > Closed-source & commercial modules powering the shop, bot, panel, and VPN servers:
 
 <div align="center">
-  <a href="https://t.me/DonMatteoEcoSystem_bot"><img src="./assets/private_0_en.svg" width="49%" alt="DonMatteo Bot Core" /></a>
-  <a href="https://reshala-app-portal.ru/"><img src="./assets/private_1_en.svg" width="49%" alt="DonMatteo Panel" /></a>
+  <a href="https://reshala-app-portal.ru"><img src="./assets/private_0_en.svg" width="49%" alt="DonMatteo Bot+Cabinet (forks Bedolaga)" /></a>
+  <a href="https://reshala-app-portal.ru"><img src="./assets/private_1_en.svg" width="49%" alt="DonMatteo Panel Remnawave" /></a>
   <br>
-  <a href="https://reshala-app-portal.ru/"><img src="./assets/private_2_en.svg" width="49%" alt="DonMatteo Node Engine" /></a>
-  <a href="https://webcabinet.donmatteo.monster"><img src="./assets/private_3_en.svg" width="49%" alt="LiveVPN Bot &amp; Cabinet" /></a>
+  <a href="https://reshala-app-portal.ru"><img src="./assets/private_2_en.svg" width="49%" alt="DonMatteo Node Remnawave" /></a>
+  <a href="https://reshala-app-portal.ru"><img src="./assets/private_3_en.svg" width="49%" alt="DonMatteo Bot Bedolaga" /></a>
   <br>
-  <a href="https://reshala-app-portal.ru/"><img src="./assets/private_4_en.svg" width="49%" alt="License Manager" /></a>
-  <a href="https://reshala-app-portal.ru/"><img src="./assets/private_5_en.svg" width="49%" alt="VPN Gateway &amp; VK Cloud" /></a>
-  <br>
-  <a href="https://reshala-app-portal.ru/"><img src="./assets/private_6_en.svg" width="49%" alt="MyRemnawave &amp; Skaner" /></a>
+  <a href="https://reshala-app-portal.ru/"><img src="./assets/private_4_en.svg" width="49%" alt="MyRemnawave &amp; Skaner" /></a>
 </div>
 
 <br>
@@ -84,13 +81,7 @@
 
 | Project | Category | Description | Stack | ★ / 🍴 | Updated | Status |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
-| **[censorcheck](https://github.com/DonMatteoVPN/censorcheck)** | `VPN` `Инфраструктура` | Server script for checking network blocks and censorship | `Shell` | `★ 1` `🍴 0` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/censorcheck?style=flat-square&label=&color=1e293b) | ![Fork](https://img.shields.io/badge/Fork-3b82f6?style=flat-square) |
 | **[redirect-page](https://github.com/DonMatteoVPN/redirect-page)** | `VPN` `Магазин / Бот` | Redirect page for deep links and one-click VPN subscription import | `HTML` | `★ 1` `🍴 0` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/redirect-page?style=flat-square&label=&color=1e293b) | ![Fork](https://img.shields.io/badge/Fork-3b82f6?style=flat-square) |
-| **[bedolaga-cabinet](https://github.com/DonMatteoVPN/bedolaga-cabinet)** | `Магазин / Бот` `Remnawave` | TypeScript web cabinet for Remnawave Bedolaga | `Shell` | `★ 0` `🍴 0` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/bedolaga-cabinet?style=flat-square&label=&color=1e293b) | ![Fork](https://img.shields.io/badge/Fork-3b82f6?style=flat-square) |
-| **[olcrtc](https://github.com/DonMatteoVPN/olcrtc)** | `VPN` | Whitelist bypass implementation using legal meeting services (Go) | `Shell` | `★ 0` `🍴 0` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/olcrtc?style=flat-square&label=&color=1e293b) | ![Fork](https://img.shields.io/badge/Fork-3b82f6?style=flat-square) |
-| **[remnawave-bedolaga-telegram-bot](https://github.com/DonMatteoVPN/remnawave-bedolaga-telegram-bot)** | `Магазин / Бот` `Remnawave` | Telegram & web subscription sales system integrated with Remnawave | `Shell` | `★ 0` `🍴 0` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/remnawave-bedolaga-telegram-bot?style=flat-square&label=&color=1e293b) | ![Fork](https://img.shields.io/badge/Fork-3b82f6?style=flat-square) |
-| **[remnawave-STEALTHNET-Bot](https://github.com/DonMatteoVPN/remnawave-STEALTHNET-Bot)** | `Remnawave` `VPN` | STEALTHNET panel and Telegram bot bundle for Remnawave | `Shell` | `★ 0` `🍴 0` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/remnawave-STEALTHNET-Bot?style=flat-square&label=&color=1e293b) | ![Fork](https://img.shields.io/badge/Fork-3b82f6?style=flat-square) |
-| **[vpn-configs-for-russia](https://github.com/DonMatteoVPN/vpn-configs-for-russia)** | `VPN` | Verified VPN configurations for Russia and whitelist bypass | `Shell` | `★ 0` `🍴 0` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/vpn-configs-for-russia?style=flat-square&label=&color=1e293b) | ![Fork](https://img.shields.io/badge/Fork-3b82f6?style=flat-square) |
 
 <br>
 <div align="center"><img src="./assets/divider.svg" width="100%" alt="" /></div>
@@ -104,6 +95,7 @@
 | Project | Category | Note | ★ / 🍴 | Status |
 | :--- | :---: | :--- | :---: | :---: |
 | **[3x-ui-telegram-bot](https://github.com/DonMatteoVPN/3x-ui-telegram-bot)** | `Fork • VPN / Panels` | Telegram bot for 3x-ui panel — no longer updated or maintained | `★ 0` `🍴 0` | ![Archive](https://img.shields.io/badge/Archived-475569?style=flat-square) |
+| **[Reshala-Remnawave-Bedolaga](https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga)** | `Remnawave • Инфраструктура` | Custom automation toolkit by Reshala (Development has been shifted to include auto-installers for the Remnawave panel, a Remnawave node, and the Bedolaga bot + web dashboard.) | `★ 256` `🍴 21` | ![Archive](https://img.shields.io/badge/Archived-475569?style=flat-square) |
 
 </details>
 
