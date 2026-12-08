@@ -54,40 +54,207 @@ def encode_badge_part(text: str) -> str:
     return urllib.parse.quote(text.replace(" ", "_").replace("-", "--"), safe="_")
 
 
-def build_links_block(links: dict) -> str:
-    cabinet_url = links.get("cabinet_url", "https://webcabinet.donmatteo.monster")
+def build_top_buttons(links: dict) -> str:
+    cabinet_url = links.get("cabinet_url", "https://reshala-app-portal.ru/")
     cabinet_label = links.get("cabinet_label", "Личный кабинет")
 
-    bot_url = links.get("bot_url", "https://t.me/ваш_бот")
-    bot_label = links.get("bot_label", "Telegram-бот")
+    bot_url = links.get("bot_url", "https://t.me/DonMatteoEcoSystem_bot")
+    bot_label = links.get("bot_label", "Telegram-Shop")
 
-    telegram_url = links.get("telegram_url", "https://t.me/ваш_ник_или_канал")
-    telegram_label = links.get("telegram_label", "Telegram")
+    web_url = links.get("web_url", "https://webcabinet.donmatteo.monster")
+    web_label = links.get("web_label", "Веб-кабинет VPN")
 
-    group_url = links.get("group_url", "https://t.me/ваш_чат_или_группа")
+    group_url = links.get("group_url", "https://t.me/reshala_prod")
     group_label = links.get("group_label", "Группа Telegram")
 
     repos_url = links.get("repos_url", f"https://github.com/{OWNER}?tab=repositories")
     repos_label = links.get("repos_label", "Все репозитории")
 
     lines = [
-        f'  <a href="{html.escape(cabinet_url)}">',
-        '    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=3200&pause=1000&color=38BDF8&center=true&vCenter=true&multiline=false&width=760&height=34&lines=SYSTEM+READY+%E2%80%A2+%D0%9C%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD+%D0%BF%D0%BE%D0%B4%D0%BF%D0%B8%D1%81%D0%BE%D0%BA+%7C+VPN+%D0%B8+%D0%BE%D0%B1%D1%85%D0%BE%D0%B4+DPI+%7C+%D0%A3%D1%82%D0%B8%D0%BB%D0%B8%D1%82%D1%8B+Remnawave;AUTO-SYNC+%E2%80%A2+%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3+%D0%B8+%D1%82%D0%B5%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F+%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D1%8F%D1%8E%D1%82%D1%81%D1%8F+%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8" alt="Live Status" />',
-        "  </a>",
-        "</div>",
-        "",
-        "<br>",
-        "",
-        "<!-- NAVBAR / CTA BUTTONS (БЕРУТСЯ ИЗ catalog.yml -> links) -->",
         '<div align="center">',
         "",
-        f"[![{cabinet_label}](https://img.shields.io/badge/🌐_WEB_CABINET-{encode_badge_part(cabinet_label)}-0284c7?style=for-the-badge&labelColor=0f172a)]({cabinet_url})",
-        f"[![{bot_label}](https://img.shields.io/badge/🤖_BOT-{encode_badge_part(bot_label)}-0ea5e9?style=for-the-badge&labelColor=0f172a)]({bot_url})",
-        f"[![{telegram_label}](https://img.shields.io/badge/✈️_TELEGRAM-{encode_badge_part(telegram_label)}-2563eb?style=for-the-badge&labelColor=0f172a)]({telegram_url})",
+        f"[![{cabinet_label}](https://img.shields.io/badge/🌐_CABINET-{encode_badge_part(cabinet_label)}-0284c7?style=for-the-badge&labelColor=0f172a)]({cabinet_url})",
+        f"[![{bot_label}](https://img.shields.io/badge/🤖_SHOP_BOT-{encode_badge_part(bot_label)}-0ea5e9?style=for-the-badge&labelColor=0f172a)]({bot_url})",
+        f"[![{web_label}](https://img.shields.io/badge/🛡️_VPN_WEB-{encode_badge_part(web_label)}-2563eb?style=for-the-badge&labelColor=0f172a)]({web_url})",
         f"[![{group_label}](https://img.shields.io/badge/👥_GROUP-{encode_badge_part(group_label)}-4f46e5?style=for-the-badge&labelColor=0f172a)]({group_url})",
-        f"[![{repos_label}](https://img.shields.io/badge/📦_GITHUB-{encode_badge_part(repos_label)}-7c3aed?style=for-the-badge&labelColor=0f172a)]({repos_url})",
+        f"[![{repos_label}](https://img.shields.io/badge/📦_REPOS-{encode_badge_part(repos_label)}-7c3aed?style=for-the-badge&labelColor=0f172a)]({repos_url})",
+        "",
+        "</div>",
     ]
     return "\n".join(lines)
+
+
+def build_showcase_cards(links: dict) -> str:
+    cabinet_url = links.get("cabinet_url", "https://reshala-app-portal.ru/")
+    bot_url = links.get("bot_url", "https://t.me/DonMatteoEcoSystem_bot")
+    web_url = links.get("web_url", "https://webcabinet.donmatteo.monster")
+    group_url = links.get("group_url", "https://t.me/reshala_prod")
+
+    return f"""---
+
+### 🧩 Направления экосистемы
+
+> Быстрый обзор экосистемы **DonMatteo Eco System** — от клиентского магазина и веб-кабинета VPN до собственных утилит и форков:
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🛒 Магазин, бот и личный кабинет</h3>
+      <p>Продажа подписок, автоматизация через <b>Telegram-Shop</b>, личный кабинет и веб-интерфейс <b>VPN</b> для пользователей.</p>
+      <p>
+        <a href="{html.escape(cabinet_url)}"><img src="https://img.shields.io/badge/Личный_кабинет_↗-0284c7?style=flat-square" alt="Cabinet" /></a>
+        <a href="{html.escape(bot_url)}"><img src="https://img.shields.io/badge/Бот_магазина_↗-0ea5e9?style=flat-square" alt="Bot" /></a>
+        <a href="{html.escape(web_url)}"><img src="https://img.shields.io/badge/Веб_VPN_↗-2563eb?style=flat-square" alt="VPN Web" /></a>
+      </p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🚀 Свои проекты и VPN-инфраструктура</h3>
+      <p>Авторские репозитории, конфигурации, скрипты проверки сети и диплинк-редиректы — отделены от сторонних форков.</p>
+      <p>
+        <a href="#-свои-проекты"><img src="https://img.shields.io/badge/К_своим_проектам_↓-059669?style=flat-square" alt="Own Projects" /></a>
+        <a href="#-закрытые-проекты-магазина-и-бота"><img src="https://img.shields.io/badge/Закрытые_модули_↓-7c3aed?style=flat-square" alt="Private Shop" /></a>
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🍴 Форки (Remnawave и инструменты)</h3>
+      <p>Адаптированные и используемые форки вынесены в отдельный раздел, чтобы не смешивать их с собственными репозиториями.</p>
+      <p>
+        <a href="#-форки"><img src="https://img.shields.io/badge/Открыть_список_форков_↓-4f46e5?style=flat-square" alt="Forks" /></a>
+      </p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>📦 Архив без поддержки</h3>
+      <p>Устаревшие и неподдерживаемые проекты собраны внизу страницы с пометкой статуса, чтобы пользователи не тратили время.</p>
+      <p>
+        <a href="#-архив-и-неподдерживаемые-проекты"><img src="https://img.shields.io/badge/Перейти_в_архив_↓-475569?style=flat-square" alt="Archive" /></a>
+        <a href="{html.escape(group_url)}"><img src="https://img.shields.io/badge/Группа_в_Telegram_↗-3730a3?style=flat-square" alt="Group" /></a>
+      </p>
+    </td>
+  </tr>
+</table>"""
+
+
+def format_tags(tags):
+    if not tags:
+        return "`Eco System`"
+    return " • ".join(f"`{t}`" for t in tags)
+
+
+def build_repo_section(title, emoji, subtitle, items, repos, auto_archive_bucket, is_fork=False):
+    rows = [
+        "| Проект | Направление | Описание | Стек | Обновлено | Тип / Статус |",
+        "| :--- | :---: | :--- | :---: | :---: | :---: |",
+    ]
+    for item in items:
+        slug = item["repo"]
+        meta = repos.get(slug.lower(), {})
+        tags_str = format_tags(item.get("tags"))
+
+        if meta.get("archived"):
+            auto_archive_bucket.append(
+                {
+                    "repo": slug,
+                    "scope": " • ".join(item.get("tags", [])) or "Eco System",
+                    "note": item.get("desc") or meta.get("description") or "Архивирован на GitHub",
+                }
+            )
+            continue
+
+        desc = item.get("desc") or meta.get("description") or "—"
+        lang = item.get("stack") or meta.get("language") or "Shell"
+        commit_badge = f"![Commit](https://img.shields.io/github/last-commit/{OWNER}/{slug}?style=flat-square&label=&color=1e293b)"
+        badge = (
+            "![Fork](https://img.shields.io/badge/Fork-3b82f6?style=flat-square)"
+            if is_fork
+            else "![Active](https://img.shields.io/badge/Active-059669?style=flat-square)"
+        )
+        rows.append(
+            f"| **[{slug}](https://github.com/{OWNER}/{slug})** | {tags_str} | {desc} | `{lang}` | {commit_badge} | {badge} |"
+        )
+
+    return f"""---
+
+### {emoji} {title}
+
+> {subtitle}
+
+{chr(10).join(rows)}"""
+
+
+def build_shop_private_section(items):
+    rows = [
+        "| Модуль / Проект | Назначение | Описание | Доступ |",
+        "| :--- | :---: | :--- | :---: |",
+    ]
+    for item in items:
+        scope = f"`{item.get('scope', 'Магазин / Бот')}`"
+        rows.append(
+            f"| **{item['name']}** | {scope} | {item['desc']} | ![Commercial](https://img.shields.io/badge/Shop_/_Private-7c3aed?style=flat-square) |"
+        )
+
+    return f"""---
+
+### 🛒 Закрытые проекты магазина и бота
+
+> Приватные и коммерческие модули, которые продаются или работают внутри магазина, бота и веб-кабинета (без битых ссылок `404`):
+
+{chr(10).join(rows)}"""
+
+
+def build_archive_section(items, repos):
+    rows = [
+        "| Проект | Направление | Примечание | Статус |",
+        "| :--- | :---: | :--- | :---: |",
+    ]
+    seen = set()
+    for item in items:
+        slug = item["repo"]
+        if slug.lower() in seen:
+            continue
+        seen.add(slug.lower())
+        meta = repos.get(slug.lower(), {})
+        scope = item.get("scope", "Legacy")
+        note = item.get("note") or meta.get("description") or "Поддержка прекращена"
+        rows.append(
+            f"| **[{slug}](https://github.com/{OWNER}/{slug})** | `{scope}` | {note} | ![Archive](https://img.shields.io/badge/Archive-475569?style=flat-square) |"
+        )
+
+    return f"""---
+
+### 📦 Архив и неподдерживаемые проекты
+
+> Репозитории, которые **больше не обновляются и не поддерживаются**:
+
+<details>
+<summary><b>🗂️ Развернуть список архивных и неподдерживаемых репозиториев</b></summary>
+<br>
+
+{chr(10).join(rows)}
+
+</details>"""
+
+
+def build_telemetry_section():
+    return """---
+
+### 📊 Телеметрия и стек
+
+<div align="center">
+
+<img src="./assets/stats.svg" width="49%" alt="GitHub Stats" />
+<img src="./assets/langs.svg" width="49%" alt="Top Languages" />
+
+<br><br>
+
+<img src="./assets/snake.svg" width="98%" alt="Contribution Snake" />
+
+<br><br>
+
+<img src="https://skillicons.dev/icons?i=linux,bash,python,docker,nginx,html,css,js,git,github&theme=dark" alt="Tech Stack" />
+
+</div>"""
 
 
 def generate_stats_svg(profile, repos, out_path="assets/stats.svg"):
@@ -178,77 +345,9 @@ def generate_langs_svg(repos, out_path="assets/langs.svg"):
 
 
 def replace_block(text, tag, content):
-    pattern = rf"(<!-- AUTO-{tag}:START -->)(.*?)(<!-- AUTO-{tag}:END -->)"
-    return re.sub(pattern, rf"\1\n{content}\n\3", text, flags=re.S)
-
-
-def build_table(items, repos, archived_repos, auto_archive_bucket):
-    lines = [
-        "| Проект | Описание | Стек | Обновлено | Статус |",
-        "| :--- | :--- | :---: | :---: | :---: |",
-    ]
-    for item in items:
-        if item.get("private"):
-            name = item["name"]
-            desc = item.get("desc", "")
-            stack = item.get("stack", "Private")
-            lines.append(
-                f"| **{name}** | {desc} | `{stack}` | `Private` | ![Private](https://img.shields.io/badge/Private-7c3aed?style=flat-square) |"
-            )
-            continue
-
-        slug = item["repo"]
-        meta = repos.get(slug.lower(), {})
-        if meta.get("archived"):
-            auto_archive_bucket.append(
-                {
-                    "repo": slug,
-                    "area": item.get("area", "Eco System"),
-                    "note": item.get("desc") or meta.get("description") or "Архивирован на GitHub",
-                }
-            )
-            continue
-
-        desc = item.get("desc") or meta.get("description") or "—"
-        lang = item.get("stack") or meta.get("language") or "Shell"
-        commit_badge = f"![Commit](https://img.shields.io/github/last-commit/{OWNER}/{slug}?style=flat-square&label=&color=1e293b)"
-        status_badge = "![Active](https://img.shields.io/badge/Active-059669?style=flat-square)"
-        lines.append(
-            f"| **[{slug}](https://github.com/{OWNER}/{slug})** | {desc} | `{lang}` | {commit_badge} | {status_badge} |"
-        )
-    return "\n".join(lines)
-
-
-def build_private_table(items):
-    lines = [
-        "| Модуль | Назначение | Доступ |",
-        "| :--- | :--- | :---: |",
-    ]
-    for item in items:
-        lines.append(
-            f"| **{item['name']}** | {item['desc']} | ![Private](https://img.shields.io/badge/Private-7c3aed?style=flat-square) |"
-        )
-    return "\n".join(lines)
-
-
-def build_archive_table(items, repos):
-    lines = [
-        "| Проект | Направление | Примечание | Статус |",
-        "| :--- | :---: | :--- | :---: |",
-    ]
-    seen = set()
-    for item in items:
-        slug = item["repo"]
-        if slug.lower() in seen:
-            continue
-        seen.add(slug.lower())
-        meta = repos.get(slug.lower(), {})
-        area = item.get("area", "Legacy")
-        note = item.get("note") or meta.get("description") or "Поддержка прекращена"
-        lines.append(
-            f"| **[{slug}](https://github.com/{OWNER}/{slug})** | `{area}` | {note} | ![Archive](https://img.shields.io/badge/Archive-475569?style=flat-square) |"
-        )
-    return "\n".join(lines)
+    pattern = rf"(<!-- AUTO:{tag}:START -->)(.*?)(<!-- AUTO:{tag}:END -->)"
+    body = f"\n{content}\n" if content else "\n"
+    return re.sub(pattern, rf"\1{body}\3", text, flags=re.S)
 
 
 def main():
@@ -257,20 +356,61 @@ def main():
     with open("README.md", "r", encoding="utf-8") as f:
         readme = f.read()
 
+    display = cfg.get("display", {})
+    links = cfg.get("links", {})
+
     profile = fetch_user_profile()
     repos = fetch_repos()
     generate_stats_svg(profile, repos, "assets/stats.svg")
     generate_langs_svg(repos, "assets/langs.svg")
 
     auto_archived = []
-    readme = replace_block(readme, "LINKS", build_links_block(cfg.get("links", {})))
-    readme = replace_block(readme, "CATALOG:SHOP", build_table(cfg.get("shop", []), repos, [], auto_archived))
-    readme = replace_block(readme, "CATALOG:VPN", build_table(cfg.get("vpn", []), repos, [], auto_archived))
-    readme = replace_block(readme, "CATALOG:REMNAWAVE", build_table(cfg.get("remnawave", []), repos, [], auto_archived))
-    readme = replace_block(readme, "CATALOG:PRIVATE", build_private_table(cfg.get("private_vault", [])))
+
+    top_btn_html = build_top_buttons(links) if display.get("top_buttons", True) else ""
+    showcase_html = build_showcase_cards(links) if display.get("showcase_cards", True) else ""
+    own_html = (
+        build_repo_section(
+            "Свои проекты",
+            "🚀",
+            "Собственные репозитории и разработки с указанием направления (Магазин / Бот, VPN, Remnawave, Инфраструктура):",
+            cfg.get("own_projects", []),
+            repos,
+            auto_archived,
+            is_fork=False,
+        )
+        if display.get("own_projects", True)
+        else ""
+    )
+    private_html = (
+        build_shop_private_section(cfg.get("shop_private", []))
+        if display.get("shop_private", True)
+        else ""
+    )
+    forks_html = (
+        build_repo_section(
+            "Форки",
+            "🍴",
+            "Форкнутые репозитории (инструменты и боты вокруг Remnawave и VPN), вынесенные отдельно от авторских проектов:",
+            cfg.get("forks", []),
+            repos,
+            auto_archived,
+            is_fork=True,
+        )
+        if display.get("forks", True)
+        else ""
+    )
 
     archive_items = list(cfg.get("archive", [])) + auto_archived
-    readme = replace_block(readme, "CATALOG:ARCHIVE", build_archive_table(archive_items, repos))
+    archive_html = build_archive_section(archive_items, repos) if display.get("archive", True) else ""
+    telemetry_html = build_telemetry_section() if display.get("telemetry", True) else ""
+
+    readme = replace_block(readme, "TOP_BUTTONS", top_btn_html)
+    readme = replace_block(readme, "SHOWCASE_CARDS", showcase_html)
+    readme = replace_block(readme, "OWN_PROJECTS", own_html)
+    readme = replace_block(readme, "SHOP_PRIVATE", private_html)
+    readme = replace_block(readme, "FORKS", forks_html)
+    readme = replace_block(readme, "ARCHIVE", archive_html)
+    readme = replace_block(readme, "TELEMETRY", telemetry_html)
 
     with open("README.md", "w", encoding="utf-8") as f:
         f.write(readme)
