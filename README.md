@@ -63,7 +63,7 @@
 > Закрытые и коммерческие модули, работающие внутри магазина, бота, панели и серверов:
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru"><img src="./assets/private_0_ru.svg" width="49%" alt="DonMatteo Bot+Cabinet (forks Bedolaga)" /></a>
+  <a href="https://reshala-app-portal.ru"><img src="./assets/private_0_ru.svg" width="49%" alt="Bot+Cabinet (forks Bedolaga)" /></a>
   <a href="https://reshala-app-portal.ru"><img src="./assets/private_1_ru.svg" width="49%" alt="DonMatteo Panel Remnawave" /></a>
   <br>
   <a href="https://reshala-app-portal.ru"><img src="./assets/private_2_ru.svg" width="49%" alt="DonMatteo Node Remnawave" /></a>

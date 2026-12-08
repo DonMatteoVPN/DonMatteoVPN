@@ -63,7 +63,7 @@
 > Closed-source & commercial modules powering the shop, bot, panel, and VPN servers:
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru"><img src="./assets/private_0_en.svg" width="49%" alt="DonMatteo Bot+Cabinet (forks Bedolaga)" /></a>
+  <a href="https://reshala-app-portal.ru"><img src="./assets/private_0_en.svg" width="49%" alt="Bot+Cabinet (forks Bedolaga)" /></a>
   <a href="https://reshala-app-portal.ru"><img src="./assets/private_1_en.svg" width="49%" alt="DonMatteo Panel Remnawave" /></a>
   <br>
   <a href="https://reshala-app-portal.ru"><img src="./assets/private_2_en.svg" width="49%" alt="DonMatteo Node Remnawave" /></a>
