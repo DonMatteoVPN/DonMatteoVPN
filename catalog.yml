@@ -27,7 +27,7 @@
 #    Если хотите временно скрыть — поставьте символ `#` в начале каждой его строки.
 # ==============================================================================
 
-theme: "crimson"
+theme: "cyber"
 
 hero:
   title: "DonMatteo Eco System"
@@ -75,57 +75,45 @@ tech_stack: "go,python,ts,js,bash,linux,docker,nginx,postgres,redis,html,css,git
 own_projects:
   - repo: Reshala-Remnawave-Bedolaga
     tags: ["Remnawave", "Инфраструктура"]
-    desc_ru: "Авторский инструмент автоматизации от Решалы (развитие перенесено в приватное ядро)"
-    desc_en: "Custom automation toolkit by Reshala (further development moved to private core)"
+    desc_ru: "Авторский инструмент автоматизации от Решалы (развитие перенесено автоустановочники Remnawave-панели, Нод для-Remnawave и бота+веб кабинета Bedolaga)"
+    desc_en: "Custom automation toolkit by Reshala (Development has been shifted to include auto-installers for the Remnawave panel, a Remnawave node, and the Bedolaga bot + web dashboard.)"
 
 # ------------------------------------------------------------------------------
 # 2. ПРИВАТНОЕ ЯДРО ЭКОСИСТЕМЫ (кликабельные SVG-карточки)
 # ------------------------------------------------------------------------------
 shop_private:
-  - name: "DonMatteo Bot Core"
-    scope_ru: "Магазин / Бот • Go"
-    scope_en: "Shop / Bot • Go"
-    access_ru: "ПРИВАТНОЕ ЯДРО"
-    access_en: "PRIVATE CORE"
-    url: "https://t.me/DonMatteoEcoSystem_bot"
-    desc_ru: "Высоконагруженное ядро Telegram-бота и магазина: тарифы, автовыдача, оплаты"
-    desc_en: "High-load Telegram shop bot core in Go: plans, auto-delivery, and payments"
-  - name: "DonMatteo Panel"
-    scope_ru: "VPN / Панель • Go"
-    scope_en: "VPN / Panel • Go"
-    access_ru: "ПРИВАТНОЕ ЯДРО"
-    access_en: "PRIVATE CORE"
-    desc_ru: "Собственная панель управления подписками, пользователями и узлами экосистемы"
-    desc_en: "Custom control panel for managing subscriptions, users, and VPN nodes"
-  - name: "DonMatteo Node Engine"
-    scope_ru: "Инфраструктура • Shell"
-    scope_en: "Infrastructure • Shell"
-    access_ru: "ПРИВАТНОЕ ЯДРО"
-    access_en: "PRIVATE CORE"
-    desc_ru: "Автоматическое развёртывание, настройка и обслуживание VPN-нод на серверах"
-    desc_en: "Automated deployment, configuration, and maintenance of VPN server nodes"
-  - name: "LiveVPN Bot & Cabinet"
+  - name: "DonMatteo Bot+Cabinet (forks Bedolaga)"
     scope_ru: "Веб / Бот • TS + Python"
     scope_en: "Web / Bot • TS + Python"
     access_ru: "КОММЕРЧЕСКИЙ"
     access_en: "COMMERCIAL"
-    url: "https://webcabinet.donmatteo.monster"
-    desc_ru: "Веб-кабинет пользователя и клиентский бот для управления подписками и устройствами"
-    desc_en: "User web cabinet and client bot for managing subscriptions and devices"
-  - name: "License Manager"
-    scope_ru: "Защита • JavaScript"
-    scope_en: "Security • JavaScript"
+    url: "https://reshala-app-portal.ru"
+    desc_ru: "Личный форк Веб кабинета и бота Bedolaga с множеством переработак (по сути практически переписан и переработан заново)"
+    desc_en: "A personal fork of the Bedolaga web dashboard and bot, featuring extensive modifications (essentially rewritten and overhauled from the ground up)."
+  - name: "DonMatteo Panel Remnawave"
+    scope_ru: "VPN / Панель Remnawave • Go + Shell"
+    scope_en: "VPN / Panel Remnawave • Go + Shell"
     access_ru: "ПРИВАТНОЕ ЯДРО"
     access_en: "PRIVATE CORE"
-    desc_ru: "Система управления лицензиями, ключами и правами доступа коммерческих модулей"
-    desc_en: "License, key, and access control management system for commercial modules"
-  - name: "VPN Gateway & VK Cloud"
-    scope_ru: "Инфраструктура • Python"
-    scope_en: "Infrastructure • Python"
-    access_ru: "ИНФРАСТРУКТУРА"
-    access_en: "PRIVATE INFRA"
-    desc_ru: "Защищённый шлюз-зеркало лендинга и автоподбор Floating IP в VK Cloud"
-    desc_en: "Secure VPN landing mirror gateway and VK Cloud Floating IP auto-allocator"
+    url: "https://reshala-app-portal.ru"
+    desc_ru: "Собственная разработка полной автоматической установки и полной настройки всего сервера для продакшен работы Remnawave"
+    desc_en: "In-house development of a fully automated installation and complete configuration process for the entire Remnawave server, tailored for production use."
+  - name: "DonMatteo Node Remnawave"
+    scope_ru: "Инфраструктура • Go + Shell"
+    scope_en: "Infrastructure • Go + Shell"
+    access_ru: "ПРИВАТНОЕ ЯДРО"
+    access_en: "PRIVATE CORE"
+    url: "https://reshala-app-portal.ru"
+    desc_ru: "Автоматическое развёртывание, настройка и обслуживание VPN-нод на серверах и полная автоматическая настройка под продакшен самих серверов"
+    desc_en: "Automated deployment, configuration, and maintenance of VPN nodes on servers, along with full automated setup of the servers themselves for production use."
+  - name: "DonMatteo Bot Bedolaga"
+    scope_ru: "Веб / Бот • Go + Shell"
+    scope_en: "Web / Bot • Go + Shell"
+    access_ru: "ПРИВАТНОЕ ЯДРО"
+    access_en: "PRIVATE CORE"
+    url: "https://reshala-app-portal.ru"
+    desc_ru: "Полная полностью автоматическая установка и настройка бота + Веб кабинета Bedolaga, полная настройка серверной части."
+    desc_en: "Complete, fully automated installation and configuration of the Bedolaga bot and its web dashboard, including full setup of the server-side infrastructure."
   - name: "MyRemnawave & Skaner"
     scope_ru: "Remnawave • Shell + Python"
     scope_en: "Remnawave • Shell + Python"
@@ -138,34 +126,10 @@ shop_private:
 # 3. ДОРАБОТАННЫЕ ФОРКИ
 # ------------------------------------------------------------------------------
 forks:
-  - repo: vpn-configs-for-russia
-    tags: ["VPN"]
-    desc_ru: "Проверенные VPN-конфигурации для работы в РФ и обхода белых списков"
-    desc_en: "Verified VPN configurations for Russia and whitelist bypass"
-  - repo: remnawave-bedolaga-telegram-bot
-    tags: ["Магазин / Бот", "Remnawave"]
-    desc_ru: "Система продажи подписок в Telegram и вебе с интеграцией Remnawave"
-    desc_en: "Telegram & web subscription sales system integrated with Remnawave"
-  - repo: bedolaga-cabinet
-    tags: ["Магазин / Бот", "Remnawave"]
-    desc_ru: "Веб-кабинет (TypeScript) для связки с Remnawave Bedolaga"
-    desc_en: "TypeScript web cabinet for Remnawave Bedolaga"
-  - repo: remnawave-STEALTHNET-Bot
-    tags: ["Remnawave", "VPN"]
-    desc_ru: "Связка панели и Telegram-бота STEALTHNET для Remnawave"
-    desc_en: "STEALTHNET panel and Telegram bot bundle for Remnawave"
-  - repo: censorcheck
-    tags: ["VPN", "Инфраструктура"]
-    desc_ru: "Скрипт-чекер для проверки блокировок и цензуры на сервере"
-    desc_en: "Server script for checking network blocks and censorship"
   - repo: redirect-page
     tags: ["VPN", "Магазин / Бот"]
     desc_ru: "Страница переадресации для диплинков и быстрого импорта подписок"
     desc_en: "Redirect page for deep links and one-click VPN subscription import"
-  - repo: olcrtc
-    tags: ["VPN"]
-    desc_ru: "Реализация обхода белых списков через легальные meet-сервисы (Go)"
-    desc_en: "Whitelist bypass implementation using legal meeting services (Go)"
 
 # ------------------------------------------------------------------------------
 # 4. АРХИВ СТАРЫХ ФОРКОВ
