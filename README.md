@@ -59,19 +59,19 @@
 
 ### ⚡ Приватное ядро экосистемы
 
-> Закрытые и коммерческие модули, работающие внутри магазина, бота, панели и серверов (без битых ссылок `404`):
+> Закрытые и коммерческие модули, работающие внутри магазина, бота, панели и серверов:
 
 <div align="center">
-  <img src="./assets/private_0.svg" width="49%" alt="DonMatteo Bot Core" />
-  <img src="./assets/private_1.svg" width="49%" alt="DonMatteo Panel" />
+  <a href="https://reshala-app-portal.ru/"><img src="./assets/private_0.svg" width="49%" alt="DonMatteo Bot Core" /></a>
+  <a href="https://reshala-app-portal.ru/"><img src="./assets/private_1.svg" width="49%" alt="DonMatteo Panel" /></a>
   <br>
-  <img src="./assets/private_2.svg" width="49%" alt="DonMatteo Node Engine" />
-  <img src="./assets/private_3.svg" width="49%" alt="LiveVPN Bot &amp; Cabinet" />
+  <a href="https://reshala-app-portal.ru/"><img src="./assets/private_2.svg" width="49%" alt="DonMatteo Node Engine" /></a>
+  <a href="https://reshala-app-portal.ru/"><img src="./assets/private_3.svg" width="49%" alt="LiveVPN Bot &amp; Cabinet" /></a>
   <br>
-  <img src="./assets/private_4.svg" width="49%" alt="License Manager" />
-  <img src="./assets/private_5.svg" width="49%" alt="VPN Gateway &amp; VK Cloud" />
+  <a href="https://reshala-app-portal.ru/"><img src="./assets/private_4.svg" width="49%" alt="License Manager" /></a>
+  <a href="https://reshala-app-portal.ru/"><img src="./assets/private_5.svg" width="49%" alt="VPN Gateway &amp; VK Cloud" /></a>
   <br>
-  <img src="./assets/private_6.svg" width="49%" alt="MyRemnawave &amp; Skaner" />
+  <a href="https://reshala-app-portal.ru/"><img src="./assets/private_6.svg" width="49%" alt="MyRemnawave &amp; Skaner" /></a>
 </div>
 <!-- AUTO:SHOP_PRIVATE:END -->
 
