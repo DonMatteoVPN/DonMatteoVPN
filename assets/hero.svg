@@ -75,18 +75,18 @@
     <!-- Status Pill -->
     <rect x="495" y="34" width="210" height="30" rx="15" fill="#0b1120" fill-opacity="0.9" stroke="#1e293b" stroke-width="1.2"/>
     <circle class="pulse" cx="517" cy="49" r="4.5" fill="#10b981"/>
-    <text x="608" y="53.5" text-anchor="middle" fill="#e2e8f0" font-family="Consolas, JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing="1.8">SYSTEM ONLINE</text>
+    <text x="608" y="53.5" text-anchor="middle" fill="#e2e8f0" font-family="Consolas, JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing="1.8">ECOSYSTEM ONLINE</text>
 
     <!-- Title -->
     <text x="600" y="138" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="56" font-weight="900" letter-spacing="-1">DonMatteo Eco System</text>
 
     <!-- Subtitle -->
-    <text x="600" y="178" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17" font-weight="500">Магазин &amp; Бот  •  VPN-инфраструктура  •  Remnawave  •  Private &amp; Forks</text>
+    <text x="600" y="178" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17" font-weight="500">Go &amp; Python Core  •  VPN-инфраструктура  •  Remnawave  •  Telegram-Shop</text>
 
     <!-- Live HUD Counters -->
     <rect x="330" y="208" width="540" height="34" rx="17" fill="#0b1120" fill-opacity="0.92" stroke="#1e293b" stroke-width="1.2"/>
     <rect x="330" y="208" width="540" height="2" rx="1" fill="url(#neonBar)" fill-opacity="0.6"/>
-    <text x="600" y="230" text-anchor="middle" fill="#38bdf8" font-family="Consolas, JetBrains Mono, monospace" font-size="13" font-weight="700" letter-spacing="1">OWN: 3  //  PRIVATE: 3  //  FORKS: 2  //  STARS: 266 ★</text>
+    <text x="600" y="230" text-anchor="middle" fill="#38bdf8" font-family="Consolas, JetBrains Mono, monospace" font-size="13" font-weight="700" letter-spacing="1">OWN: 0  //  PRIVATE: 7  //  FORKS: 7  //  STARS: 266 ★</text>
   </g>
 
   <rect x="0.75" y="0.75" width="1198.5" height="283.5" rx="19.25" stroke="#1e293b" stroke-width="1.5"/>

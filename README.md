@@ -27,7 +27,6 @@
 <div align="center">
 
 [**`🧩 Направления`**](#-направления-экосистемы) &nbsp;｜&nbsp;
-[**`🚀 Свои проекты`**](#-свои-проекты) &nbsp;｜&nbsp;
 [**`🛒 Магазин и модули`**](#-закрытые-проекты-магазина-и-бота) &nbsp;｜&nbsp;
 [**`🍴 Форки`**](#-форки) &nbsp;｜&nbsp;
 [**`📦 Архив`**](#-архив-и-неподдерживаемые-проекты) &nbsp;｜&nbsp;
@@ -51,17 +50,6 @@
 <!-- AUTO:SHOWCASE_CARDS:END -->
 
 <!-- AUTO:OWN_PROJECTS:START -->
----
-
-### 🚀 Свои проекты
-
-> Собственные репозитории и разработки (**Магазин / Бот**, **VPN**, **Remnawave**, **Инфраструктура**):
-
-| Проект | Направление | Описание | Стек | Обновлено | Статус |
-| :--- | :---: | :--- | :---: | :---: | :---: |
-| **[redirect-page](https://github.com/DonMatteoVPN/redirect-page)** | `VPN` `Магазин / Бот` | Страница переадресации для диплинков, подписок и быстрого импорта в VPN-клиенты | `HTML` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/redirect-page?style=flat-square&label=&color=1e293b) | ![Active](https://img.shields.io/badge/Active-059669?style=flat-square) |
-| **[vpn-configs-for-russia](https://github.com/DonMatteoVPN/vpn-configs-for-russia)** | `VPN` | Конфигурации, правила маршрутизации и решения для работы VPN в РФ | `Shell` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/vpn-configs-for-russia?style=flat-square&label=&color=1e293b) | ![Active](https://img.shields.io/badge/Active-059669?style=flat-square) |
-| **[censorcheck](https://github.com/DonMatteoVPN/censorcheck)** | `VPN` `Инфраструктура` | Скрипт проверки доступности узлов, блокировок и цензуры на сервере | `Shell` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/censorcheck?style=flat-square&label=&color=1e293b) | ![Active](https://img.shields.io/badge/Active-059669?style=flat-square) |
 <!-- AUTO:OWN_PROJECTS:END -->
 
 <!-- AUTO:SHOP_PRIVATE:START -->
@@ -73,9 +61,13 @@
 
 | Модуль / Проект | Назначение | Описание | Доступ |
 | :--- | :---: | :--- | :---: |
-| **DonMatteo EcoSystem Shop & Bot Core** | `Магазин / Telegram-бот` | Ядро магазина и Telegram-бота: тарифы, автовыдача доступов, оплаты и уведомления | ![Commercial](https://img.shields.io/badge/Shop_/_Private-7c3aed?style=flat-square) |
-| **Web Cabinet & Subscription Portal** | `Магазин / VPN` | Веб-кабинет пользователя, управление подписками, устройствами и клиентскими профилями | ![Commercial](https://img.shields.io/badge/Shop_/_Private-7c3aed?style=flat-square) |
-| **Remnawave Billing & Node Bridge** | `Remnawave / Магазин` | Закрытые модули синхронизации клиентов, лимитов и узлов с панелью Remnawave | ![Commercial](https://img.shields.io/badge/Shop_/_Private-7c3aed?style=flat-square) |
+| **DonMatteo Bot Core (Go)** | `Магазин / Telegram-бот` | Высоконагруженное ядро Telegram-бота и магазина на Go: тарифы, автовыдача, оплаты | ![Commercial](https://img.shields.io/badge/Shop_/_Private-7c3aed?style=flat-square) |
+| **DonMatteo Panel (Go)** | `VPN / Панель` | Собственная панель управления подписками, пользователями и узлами экосистемы | ![Commercial](https://img.shields.io/badge/Shop_/_Private-7c3aed?style=flat-square) |
+| **DonMatteo Node Engine (Shell)** | `Инфраструктура / VPN` | Автоматическое развёртывание, настройка и обслуживание VPN-нод | ![Commercial](https://img.shields.io/badge/Shop_/_Private-7c3aed?style=flat-square) |
+| **LiveVPN Bot & Web Cabinet** | `Магазин / Web` | Веб-кабинет пользователя (TypeScript) и клиентский бот (Python) для управления доступом | ![Commercial](https://img.shields.io/badge/Shop_/_Private-7c3aed?style=flat-square) |
+| **License Manager** | `Магазин / Защита` | Система управления лицензиями, ключами и правами доступа коммерческих продуктов | ![Commercial](https://img.shields.io/badge/Shop_/_Private-7c3aed?style=flat-square) |
+| **VPN Gateway & VK Cloud IP Tools** | `Инфраструктура / Python` | Защищённый шлюз-зеркало лендинга (vpn-gateway-project) и автоподбор Floating IP (vkcloud-BS) | ![Commercial](https://img.shields.io/badge/Shop_/_Private-7c3aed?style=flat-square) |
+| **MyRemnawave & Skaner** | `Remnawave / Инфраструктура` | Приватные скрипты автоматизации под Remnawave и сетевой сканер серверов | ![Commercial](https://img.shields.io/badge/Shop_/_Private-7c3aed?style=flat-square) |
 <!-- AUTO:SHOP_PRIVATE:END -->
 
 <!-- AUTO:FORKS:START -->
@@ -87,7 +79,13 @@
 
 | Проект | Направление | Описание | Стек | Обновлено | Статус |
 | :--- | :---: | :--- | :---: | :---: | :---: |
-| **[remnawave-bedolaga-telegram-bot](https://github.com/DonMatteoVPN/remnawave-bedolaga-telegram-bot)** | `Магазин / Бот` `Remnawave` | Форк Telegram-бота продаж подписок с интеграцией Remnawave | `Python` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/remnawave-bedolaga-telegram-bot?style=flat-square&label=&color=1e293b) | ![Fork](https://img.shields.io/badge/Fork-3b82f6?style=flat-square) |
+| **[vpn-configs-for-russia](https://github.com/DonMatteoVPN/vpn-configs-for-russia)** | `VPN` | Проверенные VPN-конфигурации для работы в РФ и обхода белых списков | `Shell` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/vpn-configs-for-russia?style=flat-square&label=&color=1e293b) | ![Fork](https://img.shields.io/badge/Fork-3b82f6?style=flat-square) |
+| **[remnawave-bedolaga-telegram-bot](https://github.com/DonMatteoVPN/remnawave-bedolaga-telegram-bot)** | `Магазин / Бот` `Remnawave` | Система продажи подписок в Telegram и вебе с интеграцией Remnawave | `Python` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/remnawave-bedolaga-telegram-bot?style=flat-square&label=&color=1e293b) | ![Fork](https://img.shields.io/badge/Fork-3b82f6?style=flat-square) |
+| **[bedolaga-cabinet](https://github.com/DonMatteoVPN/bedolaga-cabinet)** | `Магазин / Бот` `Remnawave` | Веб-кабинет (TypeScript) для связки с Remnawave Bedolaga | `TypeScript` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/bedolaga-cabinet?style=flat-square&label=&color=1e293b) | ![Fork](https://img.shields.io/badge/Fork-3b82f6?style=flat-square) |
+| **[remnawave-STEALTHNET-Bot](https://github.com/DonMatteoVPN/remnawave-STEALTHNET-Bot)** | `Remnawave` `VPN` | Связка панели и Telegram-бота STEALTHNET для Remnawave | `TypeScript` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/remnawave-STEALTHNET-Bot?style=flat-square&label=&color=1e293b) | ![Fork](https://img.shields.io/badge/Fork-3b82f6?style=flat-square) |
+| **[censorcheck](https://github.com/DonMatteoVPN/censorcheck)** | `VPN` `Инфраструктура` | Скрипт-чекер для проверки блокировок и цензуры на сервере | `Shell` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/censorcheck?style=flat-square&label=&color=1e293b) | ![Fork](https://img.shields.io/badge/Fork-3b82f6?style=flat-square) |
+| **[redirect-page](https://github.com/DonMatteoVPN/redirect-page)** | `VPN` `Магазин / Бот` | Страница переадресации для диплинков и быстрого импорта подписок | `HTML` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/redirect-page?style=flat-square&label=&color=1e293b) | ![Fork](https://img.shields.io/badge/Fork-3b82f6?style=flat-square) |
+| **[olcrtc](https://github.com/DonMatteoVPN/olcrtc)** | `VPN` | Реализация обхода белых списков через легальные meet-сервисы (Go) | `Go` | ![Commit](https://img.shields.io/github/last-commit/DonMatteoVPN/olcrtc?style=flat-square&label=&color=1e293b) | ![Fork](https://img.shields.io/badge/Fork-3b82f6?style=flat-square) |
 <!-- AUTO:FORKS:END -->
 
 <!-- AUTO:ARCHIVE:START -->
@@ -101,8 +99,8 @@
 
 | Проект | Направление | Примечание | Статус |
 | :--- | :---: | :--- | :---: |
-| **[3x-ui-telegram-bot](https://github.com/DonMatteoVPN/3x-ui-telegram-bot)** | `VPN / Панели` | Бот для панели 3x-ui — больше не обновляется и не поддерживается | ![Archive](https://img.shields.io/badge/Archive-475569?style=flat-square) |
-| **[Reshala-Remnawave-Bedolaga](https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga)** | `Remnawave` | Форк скриптов автоматизации и обслуживания серверов и панели Remnawave | ![Archive](https://img.shields.io/badge/Archive-475569?style=flat-square) |
+| **[Reshala-Remnawave-Bedolaga](https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga)** | `Own • 256 ★ • Remnawave` | Авторский инструмент автоматизации от Решалы (перенесён в архив, развитие идёт в приватном ядре) | ![Archive](https://img.shields.io/badge/Archive-475569?style=flat-square) |
+| **[3x-ui-telegram-bot](https://github.com/DonMatteoVPN/3x-ui-telegram-bot)** | `Fork • VPN / Панели` | Telegram-бот для панели 3x-ui — больше не обновляется и не поддерживается | ![Archive](https://img.shields.io/badge/Archive-475569?style=flat-square) |
 
 </details>
 <!-- AUTO:ARCHIVE:END -->
@@ -123,7 +121,7 @@
 
 <br><br>
 
-<img src="https://skillicons.dev/icons?i=linux,bash,python,docker,nginx,postgres,redis,html,css,js,git,github&theme=dark" alt="Tech Stack" />
+<img src="https://skillicons.dev/icons?i=go,python,ts,js,bash,linux,docker,nginx,postgres,redis,html,css,git,github&theme=dark" alt="Tech Stack" />
 
 </div>
 <!-- AUTO:TELEMETRY:END -->
