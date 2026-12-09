@@ -21,12 +21,12 @@
   </g>
   <rect x="0.75" y="0.75" width="438.5" height="174.5" rx="13.25" stroke="#cbd5e1" stroke-width="1.5"/>
   <rect x="0" y="24" width="3.5" height="128" rx="1.75" fill="#4f46e5"/>
-  <text x="20" y="31" fill="#4f46e5" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">VPN / Panel Remnawave • Go + Shell</text>
+  <text x="20" y="31" fill="#4f46e5" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">Panel • Go + Shell</text>
   <rect x="284" y="16" width="138" height="21" rx="10.5" fill="#4f46e5" fill-opacity="0.14" stroke="#4f46e5" stroke-opacity="0.45" stroke-width="1"/>
   <circle class="pdot" cx="296" cy="26.5" r="3" fill="#4f46e5"/>
   <text x="357" y="30" text-anchor="middle" fill="#4f46e5" font-family="Segoe UI, Consolas, sans-serif" font-size="9.5" font-weight="700">AUTO-INSTALLER</text>
   <text x="20" y="61" fill="#0f172a" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="800">DonMatteo Panel Remnawave</text>
-  <text x="20" y="88" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">In-house fully automated installation and complete</text><text x="20" y="105" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">production server setup for Remnawave panel</text>
+  <text x="20" y="88" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">Go deployment agent for Remnawave: TinyAuth SSO,</text><text x="20" y="105" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">central CertWarden Wildcard SSL for all servers,</text><text x="20" y="122" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">Sub page, Mini-App &amp; nftables</text>
   <rect x="20" y="143" width="64" height="20" rx="10" fill="#059669" fill-opacity="0.15" stroke="#059669" stroke-opacity="0.5" stroke-width="1"/><circle class="pdot" cx="31" cy="153" r="3" fill="#059669"/><text x="58" y="156.5" text-anchor="middle" fill="#059669" font-family="Segoe UI, Consolas, sans-serif" font-size="9.5" font-weight="800">FRESH</text><text x="92" y="157" fill="#64748b" font-family="Consolas, monospace" font-size="11.5" font-weight="700">v2.3.35 • upd 04.12</text>
   <text x="420" y="157" text-anchor="end" fill="#4f46e5" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">OPEN ↗</text>
 </svg>

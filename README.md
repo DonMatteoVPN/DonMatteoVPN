@@ -82,27 +82,27 @@
 ### ❓ Быстрый старт и FAQ
 
 <details>
-<summary><b>🚀 Что именно доступно в DonMatteo-Shop и как получить доступ?</b></summary>
+<summary><b>🚀 В каком порядке разворачивается экосистема и как всё связывается?</b></summary>
 
-> В **[DonMatteo-Shop](https://reshala-app-portal.ru/)** и **[Telegram-Магазине](https://t.me/DonMatteoEcoSystem_bot)** доступны продакшен-автоустановщики с полной настройкой серверов: **панель Remnawave**, **VPN-ноды** и **автоустановщик бота + веб-кабинета Bedolaga**.
+> 1) **Панель (`donmatteo-panel`)** ставится первой: поднимает Remnawave, SSO TinyAuth и центр сертификатов **CertWarden** (Wildcard SSL через Cloudflare), который командой `--certwarden-env` выдаёт готовые конфиги SSL для остальных серверов.<br>2) **Ноды (`donmatteo-node`)** подхватывают SSL от панели, закрывают порт `2222` только на `PANEL_IP`, поднимают Xray (`cdnfix`), заглушку `selfsteal` и при желании Psiphon/WARP и доп. страны.<br>3) **Бот и кабинет (`donmatteo-bot`)** получают SSL и API-токен панели — после этого клиенты сразу оформляют подписки и импортируют их в 1 клик.
 
 </details>
 <details>
 <summary><b>🔧 Продаётся ли ваш личный форк бота и кабинета Bedolaga?</b></summary>
 
-> **Нет.** Наш личный форк `Bot+Cabinet (forks Bedolaga)` используется исключительно внутри экосистемы и **не продаётся и не распространяется**. Вместо этого мы предлагаем автоустановщик с полной настройкой сервера под продакшен, который умеет разворачивать **как оригинальный Bedolaga, так и ваш собственный или любой сторонний форк** — достаточно указать нужный репозиторий и ветку в конфигураторе `.env`.
+> **Нет.** Личный форк `Bot+Cabinet (forks Bedolaga)` используется только внутри и **не продаётся и не распространяется**. В **[DonMatteo-Shop](https://reshala-app-portal.ru/)** доступны продакшен-автоустановщики: `donmatteo-bot` умеет разворачивать **как оригинальный Bedolaga, так и ваш или любой сторонний форк** (включая приватные по GitHub PAT) — достаточно указать `BOT_REPO_URL` / `CABINET_REPO_URL` и ветку в `.env`.
 
 </details>
 <details>
-<summary><b>⚡ Чем актуальные автоустановщики отличаются от старого Reshala-Remnawave-Bedolaga?</b></summary>
+<summary><b>🔑 Как работают лицензии (`license.key`), переустановка ОС и обновления?</b></summary>
 
-> Старый публичный скрипт `Reshala-Remnawave-Bedolaga` переведён в архив. Вся актуальная разработка разделена на независимые продакшен-инструменты на Go/Shell для каждого узла: отдельный деплой панели, нод и связки бота с веб-кабинетом.
+> Каждый агент работает с подписанным `license.key` в `/opt/remnawave/`. Переустановка ОС на том же сервере разрешена без ограничений, а смена IP входит в тариф. Обновления (`--update`) и перезапуски (`--restart`) идут в фоновой службе (обрыв SSH их не прерывает, прогресс — `--job`), есть встроенный мониторинг `na-status` / `na-top` и автомиграция базы бота на **PostgreSQL 18** с откатом.
 
 </details>
 <details>
-<summary><b>💬 Где осуществляется техническая поддержка и где следить за обновлениями?</b></summary>
+<summary><b>💬 Где купить автоустановщики, получить поддержку и следить за новостями?</b></summary>
 
-> Вся техническая поддержка осуществляется **напрямую в DonMatteo-Shop** — как на **[сайте](https://reshala-app-portal.ru/)**, так и в **[Telegram-боте](https://t.me/DonMatteoEcoSystem_bot)**. Анонсы обновлений и новости сообщества публикуются в **[Группе Telegram](https://t.me/reshala_prod)**.
+> Лицензии и вся техническая поддержка осуществляются **напрямую в DonMatteo-Shop** — как на **[сайте](https://reshala-app-portal.ru/)**, так и в **[Telegram-боте](https://t.me/DonMatteoEcoSystem_bot)**. Новости релизов и обсуждения — в **[Группе Telegram](https://t.me/reshala_prod)**.
 
 </details>
 
@@ -261,27 +261,27 @@
 ### ❓ Quick Start & FAQ
 
 <details>
-<summary><b>🚀 What is available in DonMatteo-Shop and how do I get access?</b></summary>
+<summary><b>🚀 What is the deployment order and how do servers connect?</b></summary>
 
-> **[DonMatteo-Shop](https://reshala-app-portal.ru/)** and the **[Telegram Shop](https://t.me/DonMatteoEcoSystem_bot)** provide production auto-installers with complete server provisioning: **Remnawave Panel**, **VPN Nodes**, and the **Bedolaga Bot + Web Cabinet Installer**.
+> 1) **Panel (`donmatteo-panel`)** goes first: deploys Remnawave, TinyAuth SSO, and **CertWarden** Wildcard SSL (Cloudflare), printing ready SSL blocks via `--certwarden-env` for other servers.<br>2) **Nodes (`donmatteo-node`)** pull SSL from the panel, lock port `2222` to `PANEL_IP`, start Xray (`cdnfix`), `selfsteal` stub site, and optional Psiphon/WARP & country locations.<br>3) **Bot & Cabinet (`donmatteo-bot`)** connect via SSL + Panel API token — clients can immediately purchase and import subscriptions in 1 click.
 
 </details>
 <details>
 <summary><b>🔧 Do you sell or distribute your personal fork of Bedolaga bot & cabinet?</b></summary>
 
-> **No.** Our personal `Bot+Cabinet (forks Bedolaga)` fork is strictly internal and **not sold or distributed**. Instead, we offer a full production auto-installer that deploys **either the original Bedolaga or your own / any third-party fork** simply by specifying the repository URL and branch in the `.env` configurator.
+> **No.** Our personal `Bot+Cabinet (forks Bedolaga)` fork is strictly internal and **not sold or distributed**. **[DonMatteo-Shop](https://reshala-app-portal.ru/)** provides production auto-installers: `donmatteo-bot` deploys **either original Bedolaga or your own / any 3rd-party fork** (including private repos via GitHub PAT) by setting `BOT_REPO_URL` / `CABINET_REPO_URL` and branch in `.env`.
 
 </details>
 <details>
-<summary><b>⚡ How do the current auto-installers differ from legacy Reshala-Remnawave-Bedolaga?</b></summary>
+<summary><b>🔑 How do licenses (`license.key`), OS reinstalls, and updates work?</b></summary>
 
-> The legacy `Reshala-Remnawave-Bedolaga` repo is archived. Active development is split into independent Go/Shell production tools for each component: dedicated panel, VPN node, and bot + web cabinet installers.
+> Each agent uses a signed `license.key` in `/opt/remnawave/`. OS reinstalls on the same server are unlimited, and IP replacement is included in the plan. Updates (`--update`) and restarts (`--restart`) run in a background service (SSH drops won't interrupt them; track via `--job`), with built-in `na-status` / `na-top` monitoring and automatic **PostgreSQL 18** migration with rollback.
 
 </details>
 <details>
-<summary><b>💬 Where do I get technical support and follow updates?</b></summary>
+<summary><b>💬 Where do I purchase installers, get support, and follow updates?</b></summary>
 
-> All technical support is handled **directly inside DonMatteo-Shop** — both on the **[website](https://reshala-app-portal.ru/)** and inside the **[Telegram Bot](https://t.me/DonMatteoEcoSystem_bot)**. Release news and announcements are posted in our **[Telegram Group](https://t.me/reshala_prod)**.
+> Licenses and all technical support are handled **directly inside DonMatteo-Shop** — both on the **[website](https://reshala-app-portal.ru/)** and in the **[Telegram Bot](https://t.me/DonMatteoEcoSystem_bot)**. Release announcements live in our **[Telegram Group](https://t.me/reshala_prod)**.
 
 </details>
 

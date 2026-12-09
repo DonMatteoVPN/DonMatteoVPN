@@ -27,7 +27,7 @@
   <circle class="cdot" cx="28" cy="34" r="3.5" fill="#10b981"/>
   <text x="40" y="38" fill="#38bdf8" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.8">DONMATTEO-SHOP • ЛИЦЕНЗИИ И ПОДДЕРЖКА</text>
   <text x="26" y="75" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" font-weight="900">Готовые автоустановщики под продакшен</text>
-  <text x="26" y="108" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600">Полная настройка серверов   •   Оригинал и любые форки (.env)   •   Поддержка в Shop (сайт и бот)</text>
+  <text x="26" y="108" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600">Panel + Nodes + Bot на Go-агентах   •   Оригинал и любые форки в .env   •   Поддержка в Shop (сайт и бот)</text>
   <rect x="656" y="43" width="216" height="52" rx="14" fill="url(#ctaBtn)"/>
   <text x="764" y="74.5" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Consolas, sans-serif" font-size="14" font-weight="800" letter-spacing="0.6">ОТКРЫТЬ SHOP ↗</text>
 </svg>

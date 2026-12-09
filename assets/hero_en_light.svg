@@ -46,7 +46,7 @@
     <circle class="pulse" cx="352" cy="42" r="4.5" fill="#059669"/>
     <text x="458" y="46.5" text-anchor="middle" fill="#334155" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">ECOSYSTEM ONLINE</text>
     <text x="450" y="122" text-anchor="middle" fill="#0f172a" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="48" font-weight="900" letter-spacing="-0.8">DonMatteo Eco System</text>
-    <text x="450" y="158" text-anchor="middle" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="500">Go &amp; Python Core  •  VPN Infrastructure  •  Remnawave  •  Auto-Installers</text>
+    <text x="450" y="158" text-anchor="middle" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="500">Go Deployment Agents  •  Remnawave  •  Hardened VPN Nodes  •  Bot + Cabinet</text>
     <rect x="170" y="186" width="560" height="34" rx="17" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="1.2"/>
     <rect x="170" y="186" width="560" height="2" rx="1" fill="url(#neonBar)" fill-opacity="0.7"/>
     <text x="450" y="208" text-anchor="middle" fill="#0284c7" font-family="Segoe UI, Consolas, sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.6">OWN: 2  •  CORE: 5  •  FORKS: 1  •  STARS: 258 ★</text>
