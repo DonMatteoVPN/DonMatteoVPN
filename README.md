@@ -24,7 +24,7 @@
 
 <div align="center">
 
-[**`🧩 Направления`**](#-направления-экосистемы) &nbsp;•&nbsp; [**`🔗 Архитектура`**](#-архитектура-экосистемы) &nbsp;•&nbsp; [**`🚀 Проекты`**](#-свои-публичные-проекты) &nbsp;•&nbsp; [**`⚡ Ядро`**](#-приватное-ядро-экосистемы) &nbsp;•&nbsp; [**`❓ FAQ`**](#-быстрый-старт-и-faq) &nbsp;•&nbsp; [**`🍴 Форки`**](#-доработанные-форки) &nbsp;•&nbsp; [**`📦 Архив`**](#-архив-и-неподдерживаемые-проекты) &nbsp;•&nbsp; [**`💻 Лог`**](#-лента-активности) &nbsp;•&nbsp; [**`📊 Статистика`**](#-статистика-и-стек)
+[**`🧩 Направления`**](#-направления-экосистемы) &nbsp;•&nbsp; [**`🔗 Архитектура`**](#-архитектура-экосистемы) &nbsp;•&nbsp; [**`🚀 Проекты`**](#-свои-публичные-проекты) &nbsp;•&nbsp; [**`⚡ Ядро`**](#-приватное-ядро-экосистемы) &nbsp;•&nbsp; [**`🗺️ Планы`**](#-дорожная-карта-и-планы) &nbsp;•&nbsp; [**`❓ FAQ`**](#-быстрый-старт-и-faq) &nbsp;•&nbsp; [**`🍴 Форки`**](#-доработанные-форки) &nbsp;•&nbsp; [**`📦 Архив`**](#-архив-и-неподдерживаемые-проекты) &nbsp;•&nbsp; [**`💻 Лог`**](#-лента-активности) &nbsp;•&nbsp; [**`📊 Статистика`**](#-статистика-и-стек)
 
 </div>
 
@@ -74,6 +74,18 @@
   <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_2_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_2_ru_dark.svg" /><img src="./assets/private_2_ru_dark.svg" width="405" alt="donmatteo-bot (Bedolaga)" /></picture></a>
   <a href="#-быстрый-старт-и-faq"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_3_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_3_ru_dark.svg" /><img src="./assets/private_3_ru_dark.svg" width="405" alt="Bot+Cabinet (forks Bedolaga)" /></picture></a>
   <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_4_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_4_ru_dark.svg" /><img src="./assets/private_4_ru_dark.svg" width="405" alt="MyRemnawave &amp; Skaner" /></picture></a>
+</div>
+
+<br>
+<div align="center"><a href="#-направления-экосистемы"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
+
+### 🗺️ Дорожная карта и планы
+
+> Ближайшие обновления экосистемы DonMatteo — развитие нод и централизация управления:
+
+<div align="center">
+  <a href="https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/roadmap_0_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/roadmap_0_ru_dark.svg" /><img src="./assets/roadmap_0_ru_dark.svg" width="405" alt="Шейпер-система в donmatteo-node" /></picture></a>
+  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/roadmap_1_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/roadmap_1_ru_dark.svg" /><img src="./assets/roadmap_1_ru_dark.svg" width="405" alt="Обновление и продление в 1 клик" /></picture></a>
 </div>
 
 <br>
@@ -203,7 +215,7 @@
 
 <div align="center">
 
-[**`🧩 Ecosystem`**](#-ecosystem-overview) &nbsp;•&nbsp; [**`🔗 Architecture`**](#-ecosystem-architecture) &nbsp;•&nbsp; [**`🚀 Projects`**](#-own-public-projects) &nbsp;•&nbsp; [**`⚡ Core`**](#-private-ecosystem-core) &nbsp;•&nbsp; [**`❓ FAQ`**](#-quick-start--faq) &nbsp;•&nbsp; [**`🍴 Forks`**](#-customized-forks) &nbsp;•&nbsp; [**`📦 Archive`**](#-archive--deprecated) &nbsp;•&nbsp; [**`💻 Log`**](#-activity-log) &nbsp;•&nbsp; [**`📊 Telemetry`**](#-telemetry--tech-stack)
+[**`🧩 Ecosystem`**](#-ecosystem-overview) &nbsp;•&nbsp; [**`🔗 Architecture`**](#-ecosystem-architecture) &nbsp;•&nbsp; [**`🚀 Projects`**](#-own-public-projects) &nbsp;•&nbsp; [**`⚡ Core`**](#-private-ecosystem-core) &nbsp;•&nbsp; [**`🗺️ Roadmap`**](#-roadmap--upcoming-plans) &nbsp;•&nbsp; [**`❓ FAQ`**](#-quick-start--faq) &nbsp;•&nbsp; [**`🍴 Forks`**](#-customized-forks) &nbsp;•&nbsp; [**`📦 Archive`**](#-archive--deprecated) &nbsp;•&nbsp; [**`💻 Log`**](#-activity-log) &nbsp;•&nbsp; [**`📊 Telemetry`**](#-telemetry--tech-stack)
 
 </div>
 
@@ -253,6 +265,18 @@
   <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_2_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_2_en_dark.svg" /><img src="./assets/private_2_en_dark.svg" width="405" alt="donmatteo-bot (Bedolaga)" /></picture></a>
   <a href="#-quick-start--faq"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_3_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_3_en_dark.svg" /><img src="./assets/private_3_en_dark.svg" width="405" alt="Bot+Cabinet (forks Bedolaga)" /></picture></a>
   <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_4_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_4_en_dark.svg" /><img src="./assets/private_4_en_dark.svg" width="405" alt="MyRemnawave &amp; Skaner" /></picture></a>
+</div>
+
+<br>
+<div align="center"><a href="#-ecosystem-overview"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
+
+### 🗺️ Roadmap & Upcoming Plans
+
+> Upcoming DonMatteo ecosystem upgrades — smarter VPN nodes and centralized 1-click control:
+
+<div align="center">
+  <a href="https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/roadmap_0_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/roadmap_0_en_dark.svg" /><img src="./assets/roadmap_0_en_dark.svg" width="405" alt="Traffic Shaper in donmatteo-node" /></picture></a>
+  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/roadmap_1_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/roadmap_1_en_dark.svg" /><img src="./assets/roadmap_1_en_dark.svg" width="405" alt="1-Click Updates &amp; Renewals" /></picture></a>
 </div>
 
 <br>
