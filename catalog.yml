@@ -34,7 +34,7 @@ announcement:
 # ------------------------------------------------------------------------------
 status_checks:
   - id: "portal"
-    name_ru: "Портал (Личный кабинет)"
+    name_ru: "Портал (DonMatteo-Shop)"
     name_en: "Client Portal"
     url: "https://reshala-app-portal.ru/"
   - id: "webvpn"
@@ -47,8 +47,8 @@ status_checks:
 # ------------------------------------------------------------------------------
 links:
   cabinet_url: "https://reshala-app-portal.ru/"
-  cabinet_label_ru: "Личный кабинет"
-  cabinet_label_en: "Client Portal"
+  cabinet_label_ru: "DonMatteo-Shop"
+  cabinet_label_en: "DonMatteo-Shop"
 
   bot_url: "https://t.me/DonMatteoEcoSystem_bot"
   bot_label_ru: "Telegram-Магазин"
