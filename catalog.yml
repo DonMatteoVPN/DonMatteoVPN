@@ -83,6 +83,51 @@ display:
   terminal_log: true      # Мини-терминал с лентой активности
   telemetry: true         # Статистика, языки, змейка и локальный стек
 
+# ------------------------------------------------------------------------------
+# АРХИТЕКТУРА ЭКОСИСТЕМЫ (от 2 до 4 блоков слева направо)
+# Цвета: primary | green | secondary | accent (или свой #hex)
+# ------------------------------------------------------------------------------
+architecture:
+  footer_ru: "ПОЛНЫЙ ЦИКЛ АВТОМАТИЗАЦИИ: ОТ УСТАНОВКИ СЕРВЕРА ДО ВЫДАЧИ ДОСТУПА"
+  footer_en: "END-TO-END AUTOMATION: FROM SERVER DEPLOYMENT TO CLIENT ACCESS"
+  nodes:
+    - tag_ru: "01 • КЛИЕНТЫ"
+      tag_en: "01 • CLIENTS"
+      title_ru: "Пользователи"
+      title_en: "End Users"
+      sub1_ru: "iOS • Android • ПК"
+      sub1_en: "iOS • Android • PC"
+      sub2_ru: "Подписка в 1 клик"
+      sub2_en: "1-Click Import"
+      color: "primary"
+    - tag_ru: "02 • ВИТРИНА"
+      tag_en: "02 • FRONTEND"
+      title_ru: "Бот и Кабинет"
+      title_en: "Bot & Web Portal"
+      sub1_ru: "Bedolaga Fork (TS/Py)"
+      sub1_en: "Bedolaga Fork (TS/Py)"
+      sub2_ru: "Оплаты • Тарифы"
+      sub2_en: "Billing • Plans"
+      color: "green"
+    - tag_ru: "03 • ЯДРО"
+      tag_en: "03 • CORE"
+      title_ru: "Панель Remnawave"
+      title_en: "Remnawave Panel"
+      sub1_ru: "Go + Shell Deploy"
+      sub1_en: "Go + Shell Deploy"
+      sub2_ru: "API • Лимиты • Учёт"
+      sub2_en: "API • Quotas • Sync"
+      color: "secondary"
+    - tag_ru: "04 • СЕТЬ"
+      tag_en: "04 • NETWORK"
+      title_ru: "VPN-Ноды"
+      title_en: "VPN Nodes"
+      sub1_ru: "VLESS • Reality • XHTTP"
+      sub1_en: "VLESS • Reality • XHTTP"
+      sub2_ru: "RU / EU / US кластер"
+      sub2_en: "RU / EU / US Cluster"
+      color: "accent"
+
 # Локальный SVG-виджет технологий (без внешних сервисов)
 tech_stack:
   - "Go"
@@ -140,6 +185,7 @@ own_projects:
 # ------------------------------------------------------------------------------
 shop_private:
   - name: "DonMatteo Bot+Cabinet (Bedolaga)"
+    match: ["cabinet", "portal", "web"]
     scope_ru: "Веб / Бот • TS + Python"
     scope_en: "Web / Bot • TS + Python"
     access_ru: "КОММЕРЧЕСКИЙ"
@@ -148,6 +194,7 @@ shop_private:
     desc_ru: "Личный форк веб-кабинета и бота Bedolaga с глубокой переработкой — практически переписан с нуля"
     desc_en: "Personal fork of Bedolaga web dashboard and bot with extensive modifications, rebuilt from the ground up"
   - name: "DonMatteo Panel Remnawave"
+    match: ["panel"]
     scope_ru: "VPN / Панель Remnawave • Go + Shell"
     scope_en: "VPN / Panel Remnawave • Go + Shell"
     access_ru: "ПРИВАТНОЕ ЯДРО"
@@ -156,6 +203,7 @@ shop_private:
     desc_ru: "Собственная разработка полной автоматической установки и настройки всего сервера для продакшена Remnawave"
     desc_en: "In-house fully automated installation and complete production server setup for Remnawave panel"
   - name: "DonMatteo Node Remnawave"
+    match: ["node"]
     scope_ru: "Инфраструктура • Go + Shell"
     scope_en: "Infrastructure • Go + Shell"
     access_ru: "ПРИВАТНОЕ ЯДРО"
@@ -164,6 +212,7 @@ shop_private:
     desc_ru: "Автоматическое развёртывание, обслуживание VPN-нод и полная настройка серверов под продакшен"
     desc_en: "Automated deployment and maintenance of VPN nodes with full production server configuration"
   - name: "DonMatteo Bot Bedolaga"
+    match: ["bedolaga", "bot"]
     scope_ru: "Веб / Бот • Go + Shell"
     scope_en: "Web / Bot • Go + Shell"
     access_ru: "ПРИВАТНОЕ ЯДРО"
@@ -172,6 +221,7 @@ shop_private:
     desc_ru: "Полностью автоматическая установка и настройка бота, веб-кабинета Bedolaga и всей серверной части"
     desc_en: "Fully automated installation and configuration of Bedolaga bot, web cabinet, and server infrastructure"
   - name: "MyRemnawave & Skaner"
+    match: ["myremnawave", "skaner", "scanner"]
     scope_ru: "Remnawave • Shell + Python"
     scope_en: "Remnawave • Shell + Python"
     access_ru: "ИНФРАСТРУКТУРА"
