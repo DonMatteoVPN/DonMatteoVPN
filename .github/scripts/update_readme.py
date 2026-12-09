@@ -194,14 +194,17 @@ def fetch_activity_log(repos: dict, cfg: dict, limit: int = 5):
         })
 
     auto_entries = []
+    print(f"[activity] PRIVATE_STATS_TOKEN set: {bool(PRIVATE_TOKEN)}")
 
-    # 1. Приватные события и свежие пуши (через PRIVATE_STATS_TOKEN, названия только из shop_private)
+    # 1. Приватные события и свежие пуши (названия подменяются на имена из shop_private)
     if PRIVATE_TOKEN:
         try:
             events = api_get(f"https://api.github.com/users/{OWNER}/events?per_page=30", token_override=PRIVATE_TOKEN)
+            priv_ev_cnt = 0
             for ev in events:
                 if ev.get("public", True):
                     continue
+                priv_ev_cnt += 1
                 iso_ts = ev.get("created_at") or ""
                 dt = iso_ts[:10]
                 date_fmt = f"{dt[8:10]}.{dt[5:7]}" if len(dt) == 10 else "--.--"
@@ -221,14 +224,16 @@ def fetch_activity_log(repos: dict, cfg: dict, limit: int = 5):
                         "msg_ru": "выпущен новый релиз",
                         "msg_en": "published new release",
                     })
-        except Exception:
-            pass
+            print(f"[activity] private events fetched: {priv_ev_cnt}")
+        except Exception as e:
+            print(f"[activity] private events error: {type(e).__name__} {getattr(e, 'code', '')}")
 
         try:
             priv_repos = api_get(
-                "https://api.github.com/user/repos?visibility=private&affiliation=owner&sort=pushed&per_page=20",
+                "https://api.github.com/user/repos?visibility=private&sort=pushed&per_page=30",
                 token_override=PRIVATE_TOKEN,
             )
+            print(f"[activity] private repos fetched: {len(priv_repos)}")
             for r in priv_repos:
                 iso_ts = r.get("pushed_at") or ""
                 if not iso_ts:
@@ -241,8 +246,8 @@ def fetch_activity_log(repos: dict, cfg: dict, limit: int = 5):
                     "msg_ru": "обновление кодовой базы",
                     "msg_en": "codebase updated",
                 })
-        except Exception:
-            pass
+        except Exception as e:
+            print(f"[activity] private repos error: {type(e).__name__} {getattr(e, 'code', '')}")
 
     # 2. Публичные события (исключая сам DonMatteoVPN)
     try:
@@ -285,6 +290,26 @@ def fetch_activity_log(repos: dict, cfg: dict, limit: int = 5):
         result.append(e)
         if len(result) >= limit:
             break
+
+    # Фолбэк по публичным репам, если строк меньше limit
+    if len(result) < limit:
+        seen_repos = {e["repo"].lower() for e in result}
+        for r in sorted(repos.values(), key=lambda x: x.get("pushed_at") or "", reverse=True):
+            name = r["name"]
+            if name.lower() == OWNER.lower() or name.lower() in seen_repos:
+                continue
+            dt = (r.get("pushed_at") or "")[:10]
+            date_fmt = f"{dt[8:10]}.{dt[5:7]}" if len(dt) == 10 else "--.--"
+            lg = r.get("language") or "repo"
+            result.append({
+                "date": date_fmt, "repo": name,
+                "msg_ru": f"синхронизировано ({lg}) • ★ {r.get('stargazers_count', 0)}",
+                "msg_en": f"synced ({lg}) • ★ {r.get('stargazers_count', 0)}",
+            })
+            seen_repos.add(name.lower())
+            if len(result) >= limit:
+                break
+    return result[:limit]
 
     # Фолбэк по публичным репам, если строк меньше limit
     if len(result) < limit:
