@@ -29,8 +29,8 @@
 
   <text x="20" y="62" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="800">DonMatteo Node Remnawave</text>
 
-  <text x="20" y="92" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">Automated deployment, configuration, and</text>
-  <text x="20" y="111" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">maintenance of VPN nodes on servers, along with</text>
+  <text x="20" y="92" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">Automated deployment and maintenance of VPN</text>
+  <text x="20" y="111" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">nodes with full production server configuration</text>
 
   <text x="420" y="144" text-anchor="end" fill="#c084fc" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700" opacity="0.9">OPEN ↗</text>
 </svg>

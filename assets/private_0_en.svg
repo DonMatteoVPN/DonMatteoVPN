@@ -27,10 +27,10 @@
   <circle class="pdot" cx="304" cy="26.5" r="3" fill="#38bdf8"/>
   <text x="362" y="30" text-anchor="middle" fill="#38bdf8" font-family="Segoe UI, Consolas, sans-serif" font-size="9.5" font-weight="700">COMMERCIAL</text>
 
-  <text x="20" y="62" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="800">Bot+Cabinet (forks Bedolaga)</text>
+  <text x="20" y="62" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="800">DonMatteo Bot+Cabinet (Bedolaga)</text>
 
-  <text x="20" y="92" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">A personal fork of the Bedolaga web dashboard</text>
-  <text x="20" y="111" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">and bot, featuring extensive modifications</text>
+  <text x="20" y="92" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">Personal fork of Bedolaga web dashboard and bot</text>
+  <text x="20" y="111" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">with extensive modifications, rebuilt from the</text>
 
   <text x="420" y="144" text-anchor="end" fill="#38bdf8" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700" opacity="0.9">OPEN ↗</text>
 </svg>

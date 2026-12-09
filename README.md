@@ -57,11 +57,11 @@
 > Закрытые и коммерческие модули, работающие внутри магазина, бота, панели и серверов:
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru"><img src="./assets/private_0_ru.svg" width="405" alt="Bot+Cabinet (forks Bedolaga)" /></a>
+  <a href="https://reshala-app-portal.ru"><img src="./assets/private_0_ru.svg" width="405" alt="DonMatteo Bot+Cabinet (Bedolaga)" /></a>
   <a href="https://reshala-app-portal.ru"><img src="./assets/private_1_ru.svg" width="405" alt="DonMatteo Panel Remnawave" /></a>
   <a href="https://reshala-app-portal.ru"><img src="./assets/private_2_ru.svg" width="405" alt="DonMatteo Node Remnawave" /></a>
   <a href="https://reshala-app-portal.ru"><img src="./assets/private_3_ru.svg" width="405" alt="DonMatteo Bot Bedolaga" /></a>
-  <a href="https://reshala-app-portal.ru/"><img src="./assets/private_4_ru.svg" width="405" alt="MyRemnawave &amp; Skaner" /></a>
+  <a href="https://reshala-app-portal.ru"><img src="./assets/private_4_ru.svg" width="405" alt="MyRemnawave &amp; Skaner" /></a>
 </div>
 
 <br>
@@ -182,11 +182,11 @@
 > Closed-source & commercial modules powering the shop, bot, panel, and VPN servers:
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru"><img src="./assets/private_0_en.svg" width="405" alt="Bot+Cabinet (forks Bedolaga)" /></a>
+  <a href="https://reshala-app-portal.ru"><img src="./assets/private_0_en.svg" width="405" alt="DonMatteo Bot+Cabinet (Bedolaga)" /></a>
   <a href="https://reshala-app-portal.ru"><img src="./assets/private_1_en.svg" width="405" alt="DonMatteo Panel Remnawave" /></a>
   <a href="https://reshala-app-portal.ru"><img src="./assets/private_2_en.svg" width="405" alt="DonMatteo Node Remnawave" /></a>
   <a href="https://reshala-app-portal.ru"><img src="./assets/private_3_en.svg" width="405" alt="DonMatteo Bot Bedolaga" /></a>
-  <a href="https://reshala-app-portal.ru/"><img src="./assets/private_4_en.svg" width="405" alt="MyRemnawave &amp; Skaner" /></a>
+  <a href="https://reshala-app-portal.ru"><img src="./assets/private_4_en.svg" width="405" alt="MyRemnawave &amp; Skaner" /></a>
 </div>
 
 <br>

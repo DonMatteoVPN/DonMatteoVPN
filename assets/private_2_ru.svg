@@ -29,8 +29,8 @@
 
   <text x="20" y="62" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="800">DonMatteo Node Remnawave</text>
 
-  <text x="20" y="92" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">Автоматическое развёртывание, настройка и</text>
-  <text x="20" y="111" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">обслуживание VPN-нод на серверах и полная</text>
+  <text x="20" y="92" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">Автоматическое развёртывание, обслуживание VPN-</text>
+  <text x="20" y="111" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">нод и полная настройка серверов под продакшен</text>
 
   <text x="420" y="144" text-anchor="end" fill="#c084fc" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700" opacity="0.9">ОТКРЫТЬ ↗</text>
 </svg>
