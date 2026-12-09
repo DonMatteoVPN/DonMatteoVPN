@@ -395,3 +395,5 @@ archive:
     scope_en: "Fork • VPN / Panels"
     note_ru: "Telegram-бот для панели 3x-ui — больше не обновляется и не поддерживается"
     note_en: "Telegram bot for 3x-ui panel — no longer updated or maintained"
+
+:::test_alert
