@@ -153,6 +153,159 @@ I18N = {
     },
 }
 
+def resolve_private_display_name(raw_name: str, shop_private: list) -> str:
+    raw_low = (raw_name or "").lower()
+    if not raw_low:
+        return "DonMatteo Private Core"
+    best_name, best_score = None, 0
+    for item in shop_private or []:
+        disp = item.get("name") or ""
+        if not disp:
+            continue
+        score = 0
+        for kw in item.get("match") or []:
+            kw_low = str(kw).strip().lower()
+            if not kw_low:
+                continue
+            if kw_low == raw_low:
+                return disp
+            if kw_low in raw_low:
+                score += len(kw_low) * 2
+        if score == 0:
+            for w in disp.lower().replace("+", " ").replace("(", " ").replace(")", " ").split():
+                if len(w) >= 4 and w not in ("donmatteo", "forks", "remnawave") and w in raw_low:
+                    score += len(w)
+        if score > best_score:
+            best_score = score
+            best_name = disp
+    return best_name or "DonMatteo Private Core"
+
+
+def fetch_activity_log(repos: dict, cfg: dict, limit: int = 5):
+    shop_private = cfg.get("shop_private") or []
+    manual_entries = []
+    for m in cfg.get("manual_log") or []:
+        manual_entries.append({
+            "ts": "9999-99-99T00:00:00Z",
+            "date": str(m.get("date", "--.--")),
+            "repo": str(m.get("repo", "DonMatteo Private Core")),
+            "msg_ru": str(m.get("msg_ru") or m.get("msg") or "обновление модуля"),
+            "msg_en": str(m.get("msg_en") or m.get("msg") or "module updated"),
+        })
+
+    auto_entries = []
+
+    # 1. Приватные события и свежие пуши (через PRIVATE_STATS_TOKEN, названия только из shop_private)
+    if PRIVATE_TOKEN:
+        try:
+            events = api_get(f"https://api.github.com/users/{OWNER}/events?per_page=30", token_override=PRIVATE_TOKEN)
+            for ev in events:
+                if ev.get("public", True):
+                    continue
+                iso_ts = ev.get("created_at") or ""
+                dt = iso_ts[:10]
+                date_fmt = f"{dt[8:10]}.{dt[5:7]}" if len(dt) == 10 else "--.--"
+                raw_name = (ev.get("repo", {}).get("name", "")).split("/")[-1]
+                disp_name = resolve_private_display_name(raw_name, shop_private)
+                etype = ev.get("type", "")
+                if etype == "PushEvent":
+                    cnt = len((ev.get("payload") or {}).get("commits") or []) or 1
+                    auto_entries.append({
+                        "ts": iso_ts, "date": date_fmt, "repo": disp_name,
+                        "msg_ru": f"обновлён модуль ({cnt} комм.)",
+                        "msg_en": f"module updated ({cnt} commits)",
+                    })
+                elif etype == "ReleaseEvent":
+                    auto_entries.append({
+                        "ts": iso_ts, "date": date_fmt, "repo": disp_name,
+                        "msg_ru": "выпущен новый релиз",
+                        "msg_en": "published new release",
+                    })
+        except Exception:
+            pass
+
+        try:
+            priv_repos = api_get(
+                "https://api.github.com/user/repos?visibility=private&affiliation=owner&sort=pushed&per_page=20",
+                token_override=PRIVATE_TOKEN,
+            )
+            for r in priv_repos:
+                iso_ts = r.get("pushed_at") or ""
+                if not iso_ts:
+                    continue
+                dt = iso_ts[:10]
+                date_fmt = f"{dt[8:10]}.{dt[5:7]}" if len(dt) == 10 else "--.--"
+                disp_name = resolve_private_display_name(r.get("name", ""), shop_private)
+                auto_entries.append({
+                    "ts": iso_ts, "date": date_fmt, "repo": disp_name,
+                    "msg_ru": "обновление кодовой базы",
+                    "msg_en": "codebase updated",
+                })
+        except Exception:
+            pass
+
+    # 2. Публичные события (исключая сам DonMatteoVPN)
+    try:
+        events = api_get(f"https://api.github.com/users/{OWNER}/events/public?per_page=30")
+        for ev in events:
+            repo_full = ev.get("repo", {}).get("name", "")
+            repo_name = repo_full.split("/")[-1] if repo_full else OWNER
+            if repo_name.lower() == OWNER.lower():
+                continue
+            iso_ts = ev.get("created_at") or ""
+            dt = iso_ts[:10]
+            date_fmt = f"{dt[8:10]}.{dt[5:7]}" if len(dt) == 10 else "--.--"
+            etype = ev.get("type", "")
+            payload = ev.get("payload", {})
+            if etype == "PushEvent":
+                commits = payload.get("commits") or []
+                msg = commits[-1].get("message", "").splitlines()[0] if commits else "pushed new commits"
+            elif etype == "ReleaseEvent":
+                tag = payload.get("release", {}).get("tag_name", "")
+                msg = f"released {tag}".strip()
+            elif etype == "CreateEvent":
+                msg = f"created {payload.get('ref_type', 'branch')} {payload.get('ref') or ''}".strip()
+            elif etype == "ForkEvent":
+                msg = "forked repository"
+            else:
+                continue
+            auto_entries.append({"ts": iso_ts, "date": date_fmt, "repo": repo_name, "msg_ru": msg, "msg_en": msg})
+    except Exception:
+        pass
+
+    # Сортируем по дате (сначала свежие) и убираем дубли за один день по тому же модулю
+    auto_entries.sort(key=lambda x: x["ts"], reverse=True)
+    result = list(manual_entries)
+    seen = {(e["date"], e["repo"].lower()) for e in result}
+    for e in auto_entries:
+        key = (e["date"], e["repo"].lower())
+        if key in seen:
+            continue
+        seen.add(key)
+        result.append(e)
+        if len(result) >= limit:
+            break
+
+    # Фолбэк по публичным репам, если строк меньше limit
+    if len(result) < limit:
+        seen_repos = {e["repo"].lower() for e in result}
+        for r in sorted(repos.values(), key=lambda x: x.get("pushed_at") or "", reverse=True):
+            name = r["name"]
+            if name.lower() == OWNER.lower() or name.lower() in seen_repos:
+                continue
+            dt = (r.get("pushed_at") or "")[:10]
+            date_fmt = f"{dt[8:10]}.{dt[5:7]}" if len(dt) == 10 else "--.--"
+            lg = r.get("language") or "repo"
+            result.append({
+                "date": date_fmt, "repo": name,
+                "msg_ru": f"синхронизировано ({lg}) • ★ {r.get('stargazers_count', 0)}",
+                "msg_en": f"synced ({lg}) • ★ {r.get('stargazers_count', 0)}",
+            })
+            seen_repos.add(name.lower())
+            if len(result) >= limit:
+                break
+    return result[:limit]
+
 
 def picture_tag(base_name: str, width: str, alt: str = "", align: str = "") -> str:
     al = f' align="{align}"' if align else ""
@@ -651,46 +804,57 @@ def generate_top_button_svg(idx: int, icon_type: str, label: str, accent: str, t
     return base
 
 
-def generate_architecture_svg(t: dict, lang: str, mode: str):
+def generate_architecture_svg(arch_cfg: dict, t: dict, lang: str, mode: str):
     out_path = f"assets/arch_{lang}_{mode}.svg"
-    if lang == "ru":
+    raw_nodes = (arch_cfg or {}).get("nodes") or []
+    palette_cycle = [t["primary"], t["green"], t["secondary"], t["accent"]]
+
+    if raw_nodes:
+        nodes = []
+        for i, n in enumerate(raw_nodes[:4]):
+            c_key = str(n.get("color") or "").strip()
+            col = t.get(c_key, c_key) if c_key else palette_cycle[i % 4]
+            nodes.append((
+                str(n.get(f"tag_{lang}") or n.get("tag") or f"0{i + 1}"),
+                str(n.get(f"title_{lang}") or n.get("title") or "Module"),
+                str(n.get(f"sub1_{lang}") or n.get("sub1") or ""),
+                str(n.get(f"sub2_{lang}") or n.get("sub2") or ""),
+                col,
+            ))
+        foot = str((arch_cfg or {}).get(f"footer_{lang}") or (arch_cfg or {}).get("footer") or "")
+    else:
         nodes = [
             ("01 • КЛИЕНТЫ", "Пользователи", "iOS • Android • ПК", "Подписка в 1 клик", t["primary"]),
             ("02 • ВИТРИНА", "Бот и Кабинет", "Bedolaga Fork (TS/Py)", "Оплаты • Тарифы", t["green"]),
             ("03 • ЯДРО", "Панель Remnawave", "Go + Shell Deploy", "API • Лимиты • Учёт", t["secondary"]),
             ("04 • СЕТЬ", "VPN-Ноды", "VLESS • Reality • XHTTP", "RU / EU / US кластер", t["accent"]),
         ]
-        foot = "ПОЛНЫЙ ЦИКЛ АВТОМАТИЗАЦИИ: ОТ ОПЛАТЫ В TELEGRAM ДО ВЫДАЧИ ДОСТУПА НА VPN-НОДАХ"
-    else:
-        nodes = [
-            ("01 • CLIENTS", "End Users", "iOS • Android • PC", "1-Click Import", t["primary"]),
-            ("02 • FRONTEND", "Bot & Web Portal", "Bedolaga Fork (TS/Py)", "Billing • Plans", t["green"]),
-            ("03 • CORE", "Remnawave Panel", "Go + Shell Deploy", "API • Quotas • Sync", t["secondary"]),
-            ("04 • NETWORK", "VPN Nodes", "VLESS • Reality • XHTTP", "RU / EU / US Cluster", t["accent"]),
-        ]
-        foot = "END-TO-END AUTOMATION: FROM TELEGRAM CHECKOUT TO LIVE VPN NODE PROVISIONING"
+        foot = "ПОЛНЫЙ ЦИКЛ АВТОМАТИЗАЦИИ ЭКОСИСТЕМЫ DONMATTEO" if lang == "ru" else "END-TO-END DONMATTEO ECOSYSTEM AUTOMATION"
 
+    count = max(1, len(nodes))
+    gap = 36
+    bw = (852 - (count - 1) * gap) // count
     boxes = []
-    xs = [24, 246, 468, 690]
+    connectors = ""
+
     for i, (tag, title, sub1, sub2, col) in enumerate(nodes):
-        x = xs[i]
+        x = 24 + i * (bw + gap)
         boxes.append(
-            f'<rect x="{x}" y="34" width="186" height="130" rx="14" fill="{t["card_bg"]}" stroke="{col}" stroke-opacity="0.55" stroke-width="1.5"/>'
+            f'<rect x="{x}" y="34" width="{bw}" height="130" rx="14" fill="{t["card_bg"]}" stroke="{col}" stroke-opacity="0.55" stroke-width="1.5"/>'
             f'<rect x="{x + 18}" y="34" width="60" height="2.8" rx="1.4" fill="{col}"/>'
             f'<text x="{x + 14}" y="58" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.6">{html.escape(tag)}</text>'
             f'<text x="{x + 14}" y="86" fill="{t["text_main"]}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="800">{html.escape(title)}</text>'
             f'<text x="{x + 14}" y="114" fill="{t["text_sub"]}" font-family="Consolas, monospace" font-size="11.5">{html.escape(sub1)}</text>'
             f'<text x="{x + 14}" y="136" fill="{t["text_body"]}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5">{html.escape(sub2)}</text>'
-            f'<circle class="ap{i}" cx="{x + 168}" cy="54" r="3.5" fill="{col}"/>'
+            f'<circle class="ap{i}" cx="{x + bw - 18}" cy="54" r="3.5" fill="{col}"/>'
         )
-
-    connectors = ""
-    for cx in [210, 432, 654]:
-        connectors += (
-            f'<line x1="{cx}" y1="99" x2="{cx + 36}" y2="99" stroke="{t["border"]}" stroke-width="2.5"/>'
-            f'<line class="flow" x1="{cx}" y1="99" x2="{cx + 36}" y2="99" stroke="{t["primary"]}" stroke-width="2.5" stroke-dasharray="6 6"/>'
-            f'<polygon points="{cx + 36},99 {cx + 28},94 {cx + 28},104" fill="{t["primary"]}"/>'
-        )
+        if i < count - 1:
+            cx = x + bw
+            connectors += (
+                f'<line x1="{cx}" y1="99" x2="{cx + gap}" y2="99" stroke="{t["border"]}" stroke-width="2.5"/>'
+                f'<line class="flow" x1="{cx}" y1="99" x2="{cx + gap}" y2="99" stroke="{t["primary"]}" stroke-width="2.5" stroke-dasharray="6 6"/>'
+                f'<polygon points="{cx + gap},99 {cx + gap - 8},94 {cx + gap - 8},104" fill="{t["primary"]}"/>'
+            )
 
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="212" viewBox="0 0 900 212" fill="none">
   <style>
@@ -729,7 +893,8 @@ def generate_terminal_svg(entries: list, t: dict, lang: str, mode: str):
     for idx, ev in enumerate(entries[:5]):
         y = 84 + idx * 24
         raw_msg = ev.get(f"msg_{lang}", "")
-        clean_msg = raw_msg if len(raw_msg) <= 56 else raw_msg[:53] + "..."
+        max_len = max(24, 96 - len(ev["repo"]))
+        clean_msg = raw_msg if len(raw_msg) <= max_len else raw_msg[:max_len - 3] + "..."
         rows.append(
             f'<text x="22" y="{y}" font-family="Consolas, JetBrains Mono, monospace" font-size="12.5">'
             f'<tspan fill="{t["text_muted"]}">[{html.escape(ev["date"])}]</tspan> '
@@ -1357,7 +1522,7 @@ def render_page(cfg, profile, repos, counts, status_res, log_entries, theme_pair
 
     if display.get("architecture", True):
         for mode in ("dark", "light"):
-            generate_architecture_svg(theme_pair[mode], lang, mode)
+            generate_architecture_svg(cfg.get("architecture", {}), theme_pair[mode], lang, mode)
         parts.append(
             f"{divider_block(lang)}\n{txt['sec_arch']}\n\n"
             f'<div align="center">\n  <a href="{cabinet_url}">{picture_tag(f"arch_{lang}", "100%", "Architecture")}</a>\n</div>'
