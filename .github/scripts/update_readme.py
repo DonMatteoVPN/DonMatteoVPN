@@ -971,61 +971,149 @@ def generate_top_button_svg(idx: int, icon_type: str, label: str, accent: str, t
 
 def generate_architecture_svg(arch_cfg: dict, t: dict, lang: str, mode: str):
     out_path = f"assets/arch_{lang}_{mode}.svg"
-    raw_nodes = (arch_cfg or {}).get("nodes") or []
-    palette_cycle = [t["primary"], t["green"], t["secondary"], t["accent"]]
+    cfg = arch_cfg or {}
+    palette_cycle = [t["green"], t["primary"], t["secondary"], t["accent"]]
 
-    if raw_nodes:
-        nodes = []
-        for i, n in enumerate(raw_nodes[:4]):
-            c_key = str(n.get("color") or "").strip()
-            col = t.get(c_key, c_key) if c_key else palette_cycle[i % 4]
-            nodes.append((
-                str(n.get(f"tag_{lang}") or n.get("tag") or f"0{i + 1}"),
-                str(n.get(f"title_{lang}") or n.get("title") or "Module"),
-                str(n.get(f"sub1_{lang}") or n.get("sub1") or ""),
-                str(n.get(f"sub2_{lang}") or n.get("sub2") or ""),
-                col,
-            ))
-        foot = str((arch_cfg or {}).get(f"footer_{lang}") or (arch_cfg or {}).get("footer") or "")
-    else:
-        nodes = [
-            ("01 • КЛИЕНТЫ", "Пользователи", "iOS • Android • ПК", "Подписка в 1 клик", t["primary"]),
-            ("02 • ВИТРИНА", "Бот и Кабинет", "Оригинал / форк (.env)", "Автодеплой и тюнинг", t["green"]),
-            ("03 • ЯДРО", "Панель Remnawave", "Go + Shell Deploy", "API • Лимиты • Учёт", t["secondary"]),
-            ("04 • СЕТЬ", "VPN-Ноды", "VLESS • Reality • XHTTP", "RU / EU / US кластер", t["accent"]),
-        ]
-        foot = "ПОЛНЫЙ ЦИКЛ АВТОМАТИЗАЦИИ ЭКОСИСТЕМЫ DONMATTEO" if lang == "ru" else "END-TO-END DONMATTEO ECOSYSTEM AUTOMATION"
+    deploy_raw = cfg.get("deploy_nodes") or []
+    flow_raw = cfg.get("flow_nodes") or cfg.get("nodes") or []
 
-    count = max(1, len(nodes))
-    gap = 36
-    bw = (852 - (count - 1) * gap) // count
-    boxes = []
-    connectors = ""
+    # --- Уровень 1: 3 серверных узла (Бот ⇄ Панель-центр → Ноды) ---
+    if not deploy_raw:
+        if lang == "ru":
+            deploy_raw = [
+                {"tag_ru": "ШАГ 3 • donmatteo-bot", "title_ru": "Бот и Веб-кабинет", "color": "green",
+                 "lines_ru": ["• bash install.sh + license.key", "• Bedolaga: оригинал / форк (.env)", "• PostgreSQL 18 + Psiphon (ИИ)", "• UFW/nftables + CertWarden SSL"]},
+                {"tag_ru": "ШАГ 1 • donmatteo-panel", "title_ru": "Панель и SSL-центр", "color": "primary",
+                 "lines_ru": ["• bash install.sh + license.key", "• Remnawave + SSO TinyAuth", "• CertWarden Wildcard SSL", "• Sub-страница и TG Mini-App"]},
+                {"tag_ru": "ШАГ 2 • donmatteo-node", "title_ru": "Кластер VPN-нод", "color": "secondary",
+                 "lines_ru": ["• bash install.sh + license.key", "• Xray (cdnfix) + сайт selfsteal", "• L3-L7 nftables + Self-Heal", "• Psiphon / WARP + доп. страны"]},
+            ]
+        else:
+            deploy_raw = [
+                {"tag_en": "STEP 3 • donmatteo-bot", "title_en": "Bot & Web Cabinet", "color": "green",
+                 "lines_en": ["• bash install.sh + license.key", "• Bedolaga: original / fork (.env)", "• PostgreSQL 18 + Psiphon (AI)", "• UFW/nftables + CertWarden SSL"]},
+                {"tag_en": "STEP 1 • donmatteo-panel", "title_en": "Panel & SSL Center", "color": "primary",
+                 "lines_en": ["• bash install.sh + license.key", "• Remnawave + SSO TinyAuth", "• CertWarden Wildcard SSL", "• Sub Page & TG Mini-App"]},
+                {"tag_en": "STEP 2 • donmatteo-node", "title_en": "VPN Node Fleet", "color": "secondary",
+                 "lines_en": ["• bash install.sh + license.key", "• Xray (cdnfix) + selfsteal stub", "• L3-L7 nftables + Self-Heal", "• Psiphon / WARP + Countries"]},
+            ]
 
-    for i, (tag, title, sub1, sub2, col) in enumerate(nodes):
-        x = 24 + i * (bw + gap)
-        boxes.append(
-            f'<rect x="{x}" y="34" width="{bw}" height="130" rx="14" fill="{t["card_bg"]}" stroke="{col}" stroke-opacity="0.55" stroke-width="1.5"/>'
-            f'<rect x="{x + 18}" y="34" width="60" height="2.8" rx="1.4" fill="{col}"/>'
-            f'<text x="{x + 14}" y="58" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.6">{html.escape(tag)}</text>'
-            f'<text x="{x + 14}" y="86" fill="{t["text_main"]}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="800">{html.escape(title)}</text>'
-            f'<text x="{x + 14}" y="114" fill="{t["text_sub"]}" font-family="Consolas, monospace" font-size="11.5">{html.escape(sub1)}</text>'
-            f'<text x="{x + 14}" y="136" fill="{t["text_body"]}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5">{html.escape(sub2)}</text>'
-            f'<circle class="ap{i}" cx="{x + bw - 18}" cy="54" r="3.5" fill="{col}"/>'
+    if not flow_raw:
+        if lang == "ru":
+            flow_raw = [
+                {"tag_ru": "01 • ПОДПИСКА", "title_ru": "Клиент и Бот", "sub1_ru": "Оплата в боте / кабинете", "sub2_ru": "Импорт в 1 клик (Happ/Xray)", "color": "primary"},
+                {"tag_ru": "02 • ТРАНСПОРТ", "title_ru": "Вход в сеть", "sub1_ru": "Reality • Hysteria2 • XHTTP", "sub2_ru": "Yandex / Selectel CDN", "color": "green"},
+                {"tag_ru": "03 • ЗАЩИТА НОДЫ", "title_ru": "Фильтрация", "sub1_ru": "nftables + Anti-Scanner", "sub2_ru": "selfsteal • ядро cdnfix", "color": "secondary"},
+                {"tag_ru": "04 • ВЫХОД", "title_ru": "Маршрутизация", "sub1_ru": "Прямой выход с ноды", "sub2_ru": "Psiphon (AI/страны) • WARP", "color": "accent"},
+            ]
+        else:
+            flow_raw = [
+                {"tag_en": "01 • SUBSCRIPTION", "title_en": "Client & Bot", "sub1_en": "Checkout in Bot / Portal", "sub2_en": "1-Click Import (Happ/Xray)", "color": "primary"},
+                {"tag_en": "02 • TRANSPORT", "title_en": "Network Entry", "sub1_en": "Reality • Hysteria2 • XHTTP", "sub2_en": "Yandex / Selectel CDN", "color": "green"},
+                {"tag_en": "03 • HARDENING", "title_en": "Node Shield", "sub1_en": "nftables + Anti-Scanner", "sub2_en": "selfsteal • cdnfix core", "color": "secondary"},
+                {"tag_en": "04 • EGRESS", "title_en": "Smart Routing", "sub1_en": "Direct Node Egress", "sub2_en": "Psiphon (AI/Geo) • WARP", "color": "accent"},
+            ]
+
+    stage1_lbl = str(cfg.get(f"stage1_{lang}") or ("ЭТАП 1 • УСТАНОВКА И СВЯЗКА СЕРВЕРОВ" if lang == "ru" else "STAGE 1 • SERVER DEPLOYMENT & MESH"))
+    stage1_badge = str(cfg.get(f"stage1_badge_{lang}") or "GO-AGENTS • DOCKER • NFTABLES")
+    mesh_lbl = str(cfg.get(f"mesh_{lang}") or ("СВЯЗКА: Panel ⇄ Bot (API + CertWarden SSL)  •  Panel → Node (:2222 IP-Lock + SSL)" if lang == "ru" else "MESH: Panel ⇄ Bot (API + CertWarden SSL)  •  Panel → Node (:2222 IP-Lock + SSL)"))
+    stage2_lbl = str(cfg.get(f"stage2_{lang}") or ("ЭТАП 2 • КАК ПОДКЛЮЧАЕТСЯ КЛИЕНТ И ИДЁТ ТРАФИК" if lang == "ru" else "STAGE 2 • CLIENT CONNECTION & TRAFFIC FLOW"))
+    foot = str(cfg.get(f"footer_{lang}") or cfg.get("footer") or ("УПРАВЛЕНИЕ: --UPDATE / --JOB  •  NA-STATUS / NA-TOP  •  SELF-HEAL" if lang == "ru" else "OPS: --UPDATE / --JOB  •  NA-STATUS / NA-TOP  •  SELF-HEAL"))
+
+    # Рендер 3 серверных блоков (x=22, bw=262, gap=35 -> 22+262+35+262+35+262=878)
+    deploy_boxes = []
+    d_count = min(3, len(deploy_raw))
+    d_gap = 35
+    d_bw = (856 - (d_count - 1) * d_gap) // d_count
+    for i, n in enumerate(deploy_raw[:3]):
+        x = 22 + i * (d_bw + d_gap)
+        c_key = str(n.get("color") or "").strip()
+        col = t.get(c_key, c_key) if c_key else palette_cycle[i % 4]
+        tag = str(n.get(f"tag_{lang}") or n.get("tag") or f"0{i + 1}")
+        title = str(n.get(f"title_{lang}") or n.get("title") or "Server")
+        lines = n.get(f"lines_{lang}") or n.get("lines") or []
+        lines_svg = "".join(
+            f'<text x="{x + 14}" y="{112 + li * 19}" fill="{t["text_body"] if li == 0 else t["text_sub"]}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5">{html.escape(str(ln)[:35])}</text>'
+            for li, ln in enumerate(lines[:4])
         )
-        if i < count - 1:
-            cx = x + bw
-            connectors += (
-                f'<line x1="{cx}" y1="99" x2="{cx + gap}" y2="99" stroke="{t["border"]}" stroke-width="2.5"/>'
-                f'<line class="flow" x1="{cx}" y1="99" x2="{cx + gap}" y2="99" stroke="{t["primary"]}" stroke-width="2.5" stroke-dasharray="6 6"/>'
-                f'<polygon points="{cx + gap},99 {cx + gap - 8},94 {cx + gap - 8},104" fill="{t["primary"]}"/>'
+        is_hub = (i == 1 and d_count == 3)
+        stroke_op = "0.75" if is_hub else "0.52"
+        deploy_boxes.append(
+            f'<rect x="{x}" y="42" width="{d_bw}" height="154" rx="14" fill="{t["card_bg"]}" stroke="{col}" stroke-opacity="{stroke_op}" stroke-width="1.5"/>'
+            f'<rect x="{x + 18}" y="42" width="76" height="3" rx="1.5" fill="{col}"/>'
+            f'<text x="{x + 14}" y="64" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.5">{html.escape(tag)}</text>'
+            f'<circle class="ap{i}" cx="{x + d_bw - 16}" cy="60" r="3.5" fill="{col}"/>'
+            f'<text x="{x + 14}" y="88" fill="{t["text_main"]}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15.5" font-weight="800">{html.escape(title)}</text>'
+            f'<line x1="{x + 14}" y1="96" x2="{x + d_bw - 14}" y2="96" stroke="{t["border"]}" stroke-width="1"/>'
+            + lines_svg
+        )
+
+    # Коннекторы между 3 серверами
+    deploy_conns = ""
+    if d_count == 3:
+        # Левый (Бот) ⇄ Центр (Панель): сверху API ->, снизу <- SSL
+        g1 = 22 + d_bw
+        deploy_conns += (
+            f'<line x1="{g1}" y1="108" x2="{g1 + d_gap}" y2="108" stroke="{t["border"]}" stroke-width="2"/>'
+            f'<line class="flow" x1="{g1}" y1="108" x2="{g1 + d_gap}" y2="108" stroke="{t["green"]}" stroke-width="2" stroke-dasharray="5 5"/>'
+            f'<polygon points="{g1 + d_gap},108 {g1 + d_gap - 7},104 {g1 + d_gap - 7},112" fill="{t["green"]}"/>'
+            f'<line x1="{g1}" y1="128" x2="{g1 + d_gap}" y2="128" stroke="{t["border"]}" stroke-width="2"/>'
+            f'<line class="flowRev" x1="{g1}" y1="128" x2="{g1 + d_gap}" y2="128" stroke="{t["primary"]}" stroke-width="2" stroke-dasharray="5 5"/>'
+            f'<polygon points="{g1},128 {g1 + 7},124 {g1 + 7},132" fill="{t["primary"]}"/>'
+        )
+        # Центр (Панель) → Правый (Ноды): SSL + :2222
+        g2 = 22 + 2 * d_bw + d_gap
+        deploy_conns += (
+            f'<line x1="{g2}" y1="108" x2="{g2 + d_gap}" y2="108" stroke="{t["border"]}" stroke-width="2"/>'
+            f'<line class="flow" x1="{g2}" y1="108" x2="{g2 + d_gap}" y2="108" stroke="{t["primary"]}" stroke-width="2" stroke-dasharray="5 5"/>'
+            f'<polygon points="{g2 + d_gap},108 {g2 + d_gap - 7},104 {g2 + d_gap - 7},112" fill="{t["primary"]}"/>'
+            f'<line x1="{g2}" y1="128" x2="{g2 + d_gap}" y2="128" stroke="{t["border"]}" stroke-width="2"/>'
+            f'<line class="flow" x1="{g2}" y1="128" x2="{g2 + d_gap}" y2="128" stroke="{t["secondary"]}" stroke-width="2" stroke-dasharray="5 5"/>'
+            f'<polygon points="{g2 + d_gap},128 {g2 + d_gap - 7},124 {g2 + d_gap - 7},132" fill="{t["secondary"]}"/>'
+        )
+
+    # --- Уровень 2: 4 этапа клиентского подключения и трафика ---
+    f_count = max(1, min(4, len(flow_raw)))
+    f_gap = 24
+    f_bw = (856 - (f_count - 1) * f_gap) // f_count
+    flow_boxes = []
+    flow_conns = ""
+    f_palette = [t["primary"], t["green"], t["secondary"], t["accent"]]
+
+    for i, n in enumerate(flow_raw[:4]):
+        x = 22 + i * (f_bw + f_gap)
+        c_key = str(n.get("color") or "").strip()
+        col = t.get(c_key, c_key) if c_key else f_palette[i % 4]
+        tag = str(n.get(f"tag_{lang}") or n.get("tag") or f"0{i + 1}")
+        title = str(n.get(f"title_{lang}") or n.get("title") or "Step")
+        sub1 = str(n.get(f"sub1_{lang}") or n.get("sub1") or "")
+        sub2 = str(n.get(f"sub2_{lang}") or n.get("sub2") or "")
+        flow_boxes.append(
+            f'<rect x="{x}" y="272" width="{f_bw}" height="114" rx="13" fill="{t["card_bg"]}" stroke="{col}" stroke-opacity="0.52" stroke-width="1.4"/>'
+            f'<rect x="{x + 14}" y="272" width="52" height="2.6" rx="1.3" fill="{col}"/>'
+            f'<text x="{x + 12}" y="293" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="10" font-weight="800" letter-spacing="0.5">{html.escape(tag)}</text>'
+            f'<circle class="ap{i}" cx="{x + f_bw - 14}" cy="289" r="3" fill="{col}"/>'
+            f'<text x="{x + 12}" y="317" fill="{t["text_main"]}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14.5" font-weight="800">{html.escape(title)}</text>'
+            f'<text x="{x + 12}" y="344" fill="{t["text_sub"]}" font-family="Consolas, monospace" font-size="10.8">{html.escape(sub1[:28])}</text>'
+            f'<text x="{x + 12}" y="365" fill="{t["text_body"]}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11">{html.escape(sub2[:28])}</text>'
+        )
+        if i < f_count - 1:
+            cx = x + f_bw
+            flow_conns += (
+                f'<line x1="{cx}" y1="329" x2="{cx + f_gap}" y2="329" stroke="{t["border"]}" stroke-width="2.2"/>'
+                f'<line class="flow" x1="{cx}" y1="329" x2="{cx + f_gap}" y2="329" stroke="{t["primary"]}" stroke-width="2.2" stroke-dasharray="5 5"/>'
+                f'<polygon points="{cx + f_gap},329 {cx + f_gap - 7},324.5 {cx + f_gap - 7},333.5" fill="{t["primary"]}"/>'
             )
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="212" viewBox="0 0 900 212" fill="none">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="426" viewBox="0 0 900 426" fill="none">
   <style>
-    @keyframes dashFlow {{ to {{ stroke-dashoffset: -24; }} }}
+    @keyframes dashFlow {{ to {{ stroke-dashoffset: -20; }} }}
+    @keyframes dashFlowRev {{ to {{ stroke-dashoffset: 20; }} }}
     @keyframes aPulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.3; }} }}
-    .flow {{ animation: dashFlow 1.1s linear infinite; }}
+    @keyframes aScan {{ 0% {{ transform: translateX(-220px); opacity: 0; }} 20% {{ opacity: 0.9; }} 80% {{ opacity: 0.9; }} 100% {{ transform: translateX(900px); opacity: 0; }} }}
+    .flow {{ animation: dashFlow 1.0s linear infinite; }}
+    .flowRev {{ animation: dashFlowRev 1.0s linear infinite; }}
+    .ascan {{ animation: aScan 5.2s linear infinite; }}
     .ap0 {{ animation: aPulse 2.0s ease-in-out infinite; }}
     .ap1 {{ animation: aPulse 2.0s ease-in-out infinite 0.5s; }}
     .ap2 {{ animation: aPulse 2.0s ease-in-out infinite 1.0s; }}
@@ -1035,16 +1123,41 @@ def generate_architecture_svg(arch_cfg: dict, t: dict, lang: str, mode: str):
     <pattern id="archGrid" width="28" height="28" patternUnits="userSpaceOnUse">
       <path d="M 28 0 L 0 0 0 28" fill="none" stroke="{t['border']}" stroke-width="0.7" stroke-opacity="{t['grid_op']}"/>
     </pattern>
-    <clipPath id="aClip"><rect width="900" height="212" rx="16"/></clipPath>
+    <radialGradient id="aGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(450 90) scale(420 180)">
+      <stop offset="0%" stop-color="{t['primary']}" stop-opacity="{t['glow_op']}"/><stop offset="100%" stop-color="{t['primary']}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="aScanG" x1="0" y1="0" x2="220" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{t['primary']}" stop-opacity="0"/><stop offset="50%" stop-color="{t['primary']}" stop-opacity="1"/><stop offset="100%" stop-color="{t['accent']}" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="aClip"><rect width="900" height="426" rx="16"/></clipPath>
   </defs>
   <g clip-path="url(#aClip)">
-    <rect width="900" height="212" fill="{t['bg1']}"/>
-    <rect width="900" height="212" fill="url(#archGrid)"/>
+    <rect width="900" height="426" fill="{t['bg1']}"/>
+    <rect width="900" height="426" fill="url(#archGrid)"/>
+    <rect width="900" height="426" fill="url(#aGlow)"/>
+    <rect class="ascan" x="0" y="0" width="220" height="2.5" fill="url(#aScanG)"/>
   </g>
-  <rect x="0.75" y="0.75" width="898.5" height="210.5" rx="15.25" stroke="{t['border']}" stroke-width="1.5"/>
-  {connectors}
-  {"".join(boxes)}
-  <text x="450" y="191" text-anchor="middle" fill="{t['text_muted']}" font-family="Segoe UI, Consolas, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">{html.escape(foot)}</text>
+  <rect x="0.75" y="0.75" width="898.5" height="424.5" rx="15.25" stroke="{t['border']}" stroke-width="1.5"/>
+
+  <!-- Заголовок Этапа 1 -->
+  <text x="22" y="27" fill="{t['primary']}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.7">{html.escape(stage1_lbl)}</text>
+  <text x="878" y="27" text-anchor="end" fill="{t['text_muted']}" font-family="Segoe UI, Consolas, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.5">{html.escape(stage1_badge)}</text>
+
+  {deploy_conns}
+  {"".join(deploy_boxes)}
+
+  <!-- Шина связки серверов -->
+  <rect x="22" y="208" width="856" height="28" rx="14" fill="{t['sub_bg']}" stroke="{t['border']}" stroke-width="1.2"/>
+  <text x="450" y="226" text-anchor="middle" fill="{t['primary']}" font-family="Segoe UI, Consolas, sans-serif" font-size="11" font-weight="700" letter-spacing="0.4">{html.escape(mesh_lbl)}</text>
+
+  <!-- Заголовок Этапа 2 -->
+  <text x="22" y="259" fill="{t['green']}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.7">{html.escape(stage2_lbl)}</text>
+
+  {flow_conns}
+  {"".join(flow_boxes)}
+
+  <!-- Нижняя строка эксплуатации -->
+  <text x="450" y="409" text-anchor="middle" fill="{t['text_muted']}" font-family="Segoe UI, Consolas, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.7">{html.escape(foot)}</text>
 </svg>'''
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(svg)
