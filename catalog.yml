@@ -143,13 +143,9 @@ tech_stack:
   - "Remnawave"
   - "Xray"
 
-# Доли языков с учётом приватного ядра (если очистить — считаются только публичные репы)
-core_languages:
-  Go: 36
-  Python: 26
-  TypeScript: 18
-  Shell: 14
-  JavaScript: 6
+# Автоматический подсчёт по байтам кода (публичные + приватные репы).
+# Если захотите задать вручную — просто впишите пары "Go: 40" вместо "auto".
+core_languages: auto
 
 # Настройка показа приватных реп в терминале (если добавите PRIVATE_STATS_TOKEN)
 activity_settings:
@@ -184,7 +180,7 @@ own_projects:
 # 2. ПРИВАТНОЕ ЯДРО ЭКОСИСТЕМЫ
 # ------------------------------------------------------------------------------
 shop_private:
-  - name: "DonMatteo Bot+Cabinet (Bedolaga)"
+  - name: "Bot+Cabinet (forks Bedolaga)"
     match: ["cabinet", "portal", "web"]
     scope_ru: "Веб / Бот • TS + Python"
     scope_en: "Web / Bot • TS + Python"
