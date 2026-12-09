@@ -186,8 +186,41 @@ I18N = {
 }
 
 
+def get_actions_run_url() -> str:
+    server = (os.getenv("GITHUB_SERVER_URL") or "https://github.com").rstrip("/")
+    repo = os.getenv("GITHUB_REPOSITORY") or ""
+    run_id = os.getenv("GITHUB_RUN_ID") or ""
+    if repo and run_id:
+        return f"{server}/{repo}/actions/runs/{run_id}"
+    return f"{server}/{repo}/actions" if repo else ""
+
+
+def build_gh_alert_card(badge_line: str, reason: str, details: list, run_url: str = "") -> str:
+    repo_full = os.getenv("GITHUB_REPOSITORY") or f"{OWNER}/{OWNER}"
+    ref_name = os.getenv("GITHUB_REF_NAME") or "main"
+    run_num = os.getenv("GITHUB_RUN_NUMBER") or ""
+    now_msk = datetime.now(timezone(timedelta(hours=3))).strftime("%d.%m.%Y %H:%M МСК")
+
+    run_part = f" • запуск <code>#{html.escape(run_num)}</code>" if run_num else ""
+    bullets = "\n".join(f"• {d}" for d in details)
+    link_line = (
+        f'\n🔗 <a href="{html.escape(run_url)}">Открыть запуск #{html.escape(run_num or "Actions")} в GitHub</a>'
+        if run_url else ""
+    )
+
+    return (
+        f"🐙 <b>GITHUB • DONMATTEO ECO SYSTEM</b>\n"
+        f"<code>{html.escape(repo_full)}</code> • ветка <code>{html.escape(ref_name)}</code>{run_part}\n"
+        f"━━━━━━━━━━━━━━━\n"
+        f"{badge_line}\n"
+        f"<b>Причина:</b> {reason}\n\n"
+        f"{bullets}\n"
+        f"• <b>Время:</b> <code>{now_msk}</code>"
+        f"{link_line}"
+    )
+
+
 def send_tg_alert(message_html: str):
-    """Отправляет уведомление админу в Telegram, если заданы TG_ALERT_TOKEN и TG_ALERT_CHAT_ID."""
     if not TG_ALERT_TOKEN or not TG_ALERT_CHAT_ID:
         return
     try:
@@ -242,12 +275,17 @@ def load_catalog_safe(path: str = "catalog.yml") -> dict:
         loc = f"строка {mark.line + 1}, столбец {mark.column + 1}" if mark else "неизвестное место"
         detail = getattr(e, "problem", None) or str(e)
         print(f"[error] Invalid catalog.yml ({loc}): {detail}")
-        send_tg_alert(
-            f"⚠️ <b>Ошибка синтаксиса в catalog.yml</b>\n"
-            f"Место: <code>{html.escape(loc)}</code>\n"
-            f"Детали: <code>{html.escape(str(detail)[:300])}</code>\n"
-            f"Профиль оставлен в прежнем рабочем состоянии."
+        msg = build_gh_alert_card(
+            badge_line="⚠️ <b>Сбой парсинга конфигурации (<code>catalog.yml</code>)</b>",
+            reason="Нарушен синтаксис YAML при редактировании файла.",
+            details=[
+                f"<b>Позиция:</b> <code>{html.escape(loc)}</code>",
+                f"<b>Ошибка:</b> <code>{html.escape(str(detail)[:280])}</code>",
+                "<b>Последствия:</b> Сборка остановлена до исправления файла; <code>README.md</code>, SVG и история аптайма не тронуты.",
+            ],
+            run_url=get_actions_run_url(),
         )
+        send_tg_alert(msg)
         sys.exit(1)
 
 
@@ -437,7 +475,6 @@ def fetch_language_bytes(repos: dict, priv_repos: list) -> dict:
 
 
 def apply_auto_discover(cfg: dict, repos: dict) -> list:
-    """Автоматически добавляет новые публичные не-форки в own_projects, если включён discovery.auto_discover."""
     own = list(cfg.get("own_projects") or [])
     disc = cfg.get("discovery") or {}
     if not disc.get("auto_discover", False):
@@ -726,7 +763,6 @@ def fetch_activity_log(repos: dict, priv_log_entries: list, cfg: dict, limit: in
 
 
 def probe_url(url: str):
-    """Проверяет доступность URL (HEAD -> GET) с повторной попыткой при сбое."""
     for attempt in range(2):
         ok, ms = False, 0
         t0 = time.perf_counter()
@@ -769,7 +805,6 @@ def check_services_and_history(checks_cfg: list, hist_path: str = "assets/uptime
     results = []
     now_utc = datetime.now(timezone.utc)
     now_iso = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
-    now_msk = (now_utc + timedelta(hours=3)).strftime("%d.%m %H:%M МСК")
 
     for idx, item in enumerate(checks_cfg[:4]):
         url = item.get("url", "")
@@ -782,27 +817,37 @@ def check_services_and_history(checks_cfg: list, hist_path: str = "assets/uptime
             bars = []
         prev_ok = bars[-1].get("ok", True) if bars else True
 
-        if prev_ok and not ok:
-            send_tg_alert(
-                f"🔴 <b>Сервис недоступен</b>\n"
-                f"Сервис: <b>{html.escape(name_ru)}</b>\n"
-                f"URL: {html.escape(url)}\n"
-                f"Время: {now_msk}"
-            )
-        elif not prev_ok and ok:
-            send_tg_alert(
-                f"🟢 <b>Сервис восстановлен</b>\n"
-                f"Сервис: <b>{html.escape(name_ru)}</b>\n"
-                f"URL: {html.escape(url)}\n"
-                f"Пинг: <code>{ms} мс</code> • {now_msk}"
-            )
-
         bars.append({"ok": ok, "ms": ms, "ts": now_iso})
         bars = bars[-24:]
         history[sid] = bars
 
         ok_cnt = sum(1 for b in bars if b.get("ok"))
         uptime_pct = round((ok_cnt / len(bars)) * 100, 1) if bars else 100.0
+
+        if prev_ok and not ok:
+            msg = build_gh_alert_card(
+                badge_line="🔴 <b>Мониторинг: сервис недоступен</b>",
+                reason="Не получен успешный ответ после основной и повторной проверки хоста.",
+                details=[
+                    f"<b>Сервис:</b> <b>{html.escape(name_ru)}</b>",
+                    f"<b>URL:</b> {html.escape(url)}",
+                    f"<b>Аптайм (24 замера):</b> <code>{uptime_pct}%</code>",
+                ],
+                run_url=get_actions_run_url(),
+            )
+            send_tg_alert(msg)
+        elif not prev_ok and ok:
+            msg = build_gh_alert_card(
+                badge_line="🟢 <b>Мониторинг: сервис восстановлен</b>",
+                reason="Хост снова отвечает штатно после предыдущего сбоя.",
+                details=[
+                    f"<b>Сервис:</b> <b>{html.escape(name_ru)}</b>",
+                    f"<b>URL:</b> {html.escape(url)}",
+                    f"<b>Отклик:</b> <code>{ms} мс</code> • <b>Аптайм:</b> <code>{uptime_pct}%</code>",
+                ],
+                run_url=get_actions_run_url(),
+            )
+            send_tg_alert(msg)
 
         results.append({
             "id": sid,
@@ -1217,7 +1262,7 @@ def generate_architecture_svg(arch_cfg: dict, t: dict, lang: str, mode: str):
     stage1_badge = str(cfg.get(f"stage1_badge_{lang}") or "SSL: CERTWARDEN / CERTBOT / OWN")
     mesh_lbl = str(cfg.get(f"mesh_{lang}") or ("МОДУЛЬНОСТЬ: каждый агент автономен  •  Опционально: CertWarden SSL от панели или Certbot / свои SSL" if lang == "ru" else "MODULARITY: every agent runs standalone  •  Optional: Panel CertWarden SSL or Certbot / own SSL"))
     stage2_lbl = str(cfg.get(f"stage2_{lang}") or ("УРОВЕНЬ 2 • КАК ПОДКЛЮЧАЕТСЯ КЛИЕНТ И ИДЁТ ТРАФИК" if lang == "ru" else "LAYER 2 • CLIENT CONNECTION & TRAFFIC FLOW"))
-    foot = str(cfg.get(f"footer_{lang}") or cfg.get("footer") or ("ЭКСПЛУАТАЦИЯ: ФОНОВЫЕ ОБНОВЛЕНИЯ (--UPDATE / --JOB)  •  NA-STATUS / NA-TOP  •  SELF-HEAL" if lang == "ru" else "OPERATIONS: BACKGROUND UPDATES (--UPDATE / --JOB)  •  NA-STATUS / NA-TOP  •  SELF-HEAL"))
+    foot = str(cfg.get(f"footer_{lang}") or cfg.get("footer") or ("ЭКСПЛУАТАЦИЯ: ФОНОВЫЕ ОБНОВЛЕНИЯ (--UPDATE / --JOB)  •  NA-STATUS / NA-TOP  •  SELF-HEAL" if lang == "ru" else "OPS: BACKGROUND UPDATES (--UPDATE / --JOB)  •  NA-STATUS / NA-TOP  •  SELF-HEAL"))
 
     deploy_boxes = []
     d_count = min(3, len(deploy_raw))
@@ -2295,11 +2340,16 @@ def main():
     if priv_err in (401, 403):
         last_alert = float(cache.get("last_token_alert_ts") or 0)
         if time.time() - last_alert >= 86400:
-            send_tg_alert(
-                f"🔑 <b>Проблема с PRIVATE_STATS_TOKEN (HTTP {priv_err})</b>\n"
-                f"Токен истёк или потерял права на приватные репозитории.\n"
-                f"Статистика и лента временно подставляются из кэша — обновите секрет в GitHub."
+            msg = build_gh_alert_card(
+                badge_line="🔑 <b>GitHub API: ошибка доступа к приватному ядру</b>",
+                reason=f"Токен <code>PRIVATE_STATS_TOKEN</code> не прошёл авторизацию (<code>HTTP {priv_err}</code>).",
+                details=[
+                    "<b>Статус данных:</b> Используется кэш (<code>assets/cache.json</code>), профиль продолжает обновляться.",
+                    "<b>Действие:</b> Проверьте срок действия токена и право <code>Metadata: Read-only</code> на приватные репозитории.",
+                ],
+                run_url=get_actions_run_url(),
             )
+            send_tg_alert(msg)
             cache["last_token_alert_ts"] = int(time.time())
 
     if priv_repos:
