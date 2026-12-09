@@ -9,6 +9,60 @@ on:
   schedule:
     - cron: "0 */6 * * *"
   workflow_dispatch:
+    inputs:
+      theme:
+        description: "🎨 Тема оформления"
+        type: choice
+        default: "keep"
+        options:
+          - "keep"
+          - "cyber"
+          - "emerald"
+          - "crimson"
+      announcement_mode:
+        description: "📢 Режим баннера новостей"
+        type: choice
+        default: "keep"
+        options:
+          - "keep"
+          - "auto"
+          - "manual"
+      announcement_text_ru:
+        description: "📢 Текст баннера (RU, оставить пустым чтобы не менять)"
+        type: string
+        default: ""
+      announcement_text_en:
+        description: "📢 Текст баннера (EN, оставить пустым чтобы не менять)"
+        type: string
+        default: ""
+      announcement_expires:
+        description: "⏳ Срок действия баннера (YYYY-MM-DD или 'clear')"
+        type: string
+        default: ""
+      roadmap_item:
+        description: "🗺️ Обновить карточку Дорожной карты (номер по порядку)"
+        type: choice
+        default: "none"
+        options:
+          - "none"
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+      roadmap_status:
+        description: "🗺️ Новый статус выбранной карточки Дорожной карты"
+        type: choice
+        default: "keep"
+        options:
+          - "keep"
+          - "В ПЛАНАХ / UPCOMING"
+          - "В РАЗРАБОТКЕ / IN PROGRESS"
+          - "ТЕСТИРОВАНИЕ / TESTING"
+          - "ГОТОВО / DONE"
+      roadmap_progress:
+        description: "🗺️ Прогресс карточки (0-100 или 'clear' чтобы скрыть шкалу)"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -24,20 +78,109 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 2
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - run: pip install pyyaml
+      - run: pip install pyyaml ruamel.yaml
+
+      - name: Apply mobile control panel changes
+        if: github.event_name == 'workflow_dispatch'
+        id: panel
+        env:
+          IN_THEME: ${{ inputs.theme }}
+          IN_ANN_MODE: ${{ inputs.announcement_mode }}
+          IN_ANN_RU: ${{ inputs.announcement_text_ru }}
+          IN_ANN_EN: ${{ inputs.announcement_text_en }}
+          IN_ANN_EXP: ${{ inputs.announcement_expires }}
+          IN_RM_ITEM: ${{ inputs.roadmap_item }}
+          IN_RM_STATUS: ${{ inputs.roadmap_status }}
+          IN_RM_PROG: ${{ inputs.roadmap_progress }}
+        run: |
+          python - << 'EOF'
+          import os
+          from ruamel.yaml import YAML
+
+          yaml = YAML()
+          yaml.preserve_quotes = True
+          yaml.width = 4096
+
+          with open("catalog.yml", "r", encoding="utf-8") as f:
+              data = yaml.load(f)
+
+          changed = False
+
+          theme = os.getenv("IN_THEME", "keep").strip()
+          if theme and theme != "keep":
+              data["theme"] = theme
+              changed = True
+
+          ann = data.get("announcement")
+          if isinstance(ann, dict):
+              ann_mode = os.getenv("IN_ANN_MODE", "keep").strip()
+              ann_ru = os.getenv("IN_ANN_RU", "").strip()
+              ann_en = os.getenv("IN_ANN_EN", "").strip()
+              ann_exp = os.getenv("IN_ANN_EXP", "").strip()
+
+              if ann_mode and ann_mode != "keep":
+                  ann["mode"] = ann_mode
+                  changed = True
+              if ann_ru:
+                  ann["text_ru"] = ann_ru
+                  if ann_mode == "keep":
+                      ann["mode"] = "manual"
+                  changed = True
+              if ann_en:
+                  ann["text_en"] = ann_en
+                  if ann_mode == "keep":
+                      ann["mode"] = "manual"
+                  changed = True
+              if ann_exp:
+                  ann["expires"] = "" if ann_exp.lower() == "clear" else ann_exp
+                  changed = True
+
+          rm_item = os.getenv("IN_RM_ITEM", "none").strip()
+          rm_list = data.get("roadmap")
+          if rm_item.isdigit() and isinstance(rm_list, list):
+              idx = int(rm_item) - 1
+              if 0 <= idx < len(rm_list):
+                  card = rm_list[idx]
+                  rm_status = os.getenv("IN_RM_STATUS", "keep").strip()
+                  if rm_status and rm_status != "keep" and " / " in rm_status:
+                      st_ru, st_en = rm_status.split(" / ", 1)
+                      card["status_ru"] = st_ru.strip()
+                      card["status_en"] = st_en.strip()
+                      changed = True
+                  rm_prog = os.getenv("IN_RM_PROG", "").strip()
+                  if rm_prog:
+                      if rm_prog.lower() == "clear":
+                          card.pop("progress", None)
+                          changed = True
+                      elif rm_prog.isdigit():
+                          card["progress"] = max(0, min(100, int(rm_prog)))
+                          changed = True
+
+          if changed:
+              with open("catalog.yml", "w", encoding="utf-8") as f:
+                  yaml.dump(data, f)
+              print("[panel] catalog.yml updated via control panel")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"config_changed={'true' if changed else 'false'}\n")
+          EOF
 
       - name: Resolve snake palettes (dark & light) from catalog.yml
         id: palette
         run: |
           python - << 'EOF'
           import os, yaml
-          with open("catalog.yml", "r", encoding="utf-8") as f:
-              theme = (yaml.safe_load(f) or {}).get("theme", "cyber")
+          try:
+              with open("catalog.yml", "r", encoding="utf-8") as f:
+                  theme = (yaml.safe_load(f) or {}).get("theme", "cyber")
+          except Exception:
+              theme = "cyber"
           palettes = {
               "cyber": (
                   "#38bdf8", "#161b22,#1e3a8a,#2563eb,#38bdf8,#818cf8",
@@ -64,6 +207,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PRIVATE_STATS_TOKEN: ${{ secrets.PRIVATE_STATS_TOKEN }}
+          TG_ALERT_TOKEN: ${{ secrets.TG_ALERT_TOKEN }}
+          TG_ALERT_CHAT_ID: ${{ secrets.TG_ALERT_CHAT_ID }}
         run: python .github/scripts/update_readme.py
 
       - name: Generate Contribution Snakes (Dark & Light)
@@ -75,13 +220,44 @@ jobs:
             assets/snake_dark.svg?palette=github-dark&color_snake=${{ steps.palette.outputs.snake_dark }}&color_dots=${{ steps.palette.outputs.dots_dark }}
             assets/snake_light.svg?palette=github-light&color_snake=${{ steps.palette.outputs.snake_light }}&color_dots=${{ steps.palette.outputs.dots_light }}
 
-      - name: Commit updated portal
+      - name: Commit updated portal (clean Git history)
+        env:
+          CONFIG_CHANGED: ${{ steps.panel.outputs.config_changed || 'false' }}
         run: |
-             git config user.name "github-actions[bot]"
-             git config user.email "github-actions[bot]@users.noreply.github.com"
-             git add -A README.md assets/
-             if ! git diff --cached --quiet; then
-               git commit -m "chore: update DonMatteo Eco System portal & stats"
-               git pull --rebase -X theirs origin main
-               git push
-             fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          if [ "$CONFIG_CHANGED" = "true" ]; then
+            git add -A catalog.yml README.md assets/
+          else
+            git add -A README.md assets/
+          fi
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+
+          BOT_MSG="chore: update DonMatteo Eco System portal & stats"
+          LAST_AUTHOR=$(git log -1 --pretty=format:'%an')
+          LAST_MSG=$(git log -1 --pretty=format:'%s')
+
+          git fetch origin main --depth=2
+          LOCAL_SHA=$(git rev-parse HEAD)
+          REMOTE_SHA=$(git rev-parse origin/main)
+
+          if [ "$CONFIG_CHANGED" != "true" ] && [ "$LAST_AUTHOR" = "github-actions[bot]" ] && [ "$LAST_MSG" = "$BOT_MSG" ] && [ "$LOCAL_SHA" = "$REMOTE_SHA" ]; then
+            git commit --amend -m "$BOT_MSG"
+            if ! git push --force-with-lease origin main; then
+              git pull --rebase -X theirs origin main
+              git push origin main
+            fi
+          else
+            if [ "$CONFIG_CHANGED" = "true" ]; then
+              git commit -m "chore(config): update portal via control panel"
+            else
+              git commit -m "$BOT_MSG"
+            fi
+            git pull --rebase -X theirs origin main
+            git push origin main
+          fi
