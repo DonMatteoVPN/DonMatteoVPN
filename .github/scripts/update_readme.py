@@ -313,20 +313,16 @@ def generate_private_card(idx: int, item: dict, t: dict, lang: str) -> str:
   <rect x="0.75" y="0.75" width="438.5" height="160.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
   <rect x="0" y="24" width="3.5" height="114" rx="1.75" fill="{col}"/>
 
-  <!-- Top Row: Scope & Access Pill (no overlap on any screen) -->
   <text x="20" y="31" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">{scope}</text>
   <rect x="292" y="16" width="130" height="21" rx="10.5" fill="{col}" fill-opacity="0.14" stroke="{col}" stroke-opacity="0.45" stroke-width="1"/>
   <circle class="pdot" cx="304" cy="26.5" r="3" fill="{col}"/>
   <text x="362" y="30" text-anchor="middle" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="9.5" font-weight="700">{access}</text>
 
-  <!-- Full-width Title -->
   <text x="20" y="62" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="800">{name}</text>
 
-  <!-- Description -->
   <text x="20" y="92" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">{l1}</text>
   <text x="20" y="111" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">{l2}</text>
 
-  <!-- Bottom CTA -->
   <text x="420" y="144" text-anchor="end" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700" opacity="0.9">{cta}</text>
 </svg>'''
     with open(out_path, "w", encoding="utf-8") as f:
@@ -460,7 +456,7 @@ def build_top_buttons(links: dict, display: dict, t: dict, lang: str) -> str:
         ("📦", links.get(f"repos_label_{lang}", "Все репозитории"), links.get("repos_url", "#"), "7c3aed"),
     ])
     badges = [
-        f"[![{label}](https://img.shields.io/badge/{emoji}_{encode_badge_part(label)}-{color}?style=for-the-badge)]({url})"
+        f'<a href="{html.escape(url)}"><img src="https://img.shields.io/badge/{emoji}_{encode_badge_part(label)}-{color}?style=for-the-badge" alt="{html.escape(label)}" /></a>'
         for emoji, label, url, color in items
     ]
     return '<div align="center">\n\n' + "\n".join(badges) + "\n\n</div>"
@@ -482,8 +478,9 @@ def build_nav(display: dict, lang: str) -> str:
     return '<br>\n\n<div align="center">\n\n' + " &nbsp;•&nbsp; ".join(nav_items) + "\n\n</div>"
 
 
-def divider_block() -> str:
-    return '<br>\n<div align="center"><img src="./assets/divider.svg" width="100%" alt="" /></div>\n'
+def divider_block(lang: str) -> str:
+    _, top_anchor = I18N[lang]["nav_cards"]
+    return f'<br>\n<div align="center"><a href="{top_anchor}"><img src="./assets/divider.svg" width="100%" alt="" /></a></div>\n'
 
 
 def build_showcase_cards(links: dict, counts: dict, t: dict, lang: str) -> str:
@@ -511,8 +508,7 @@ def build_showcase_cards(links: dict, counts: dict, t: dict, lang: str) -> str:
     _, anc_priv = txt["nav_private"]
     _, anc_fork = txt["nav_forks"]
 
-    # Без <br> и с фиксированной шириной 405px: 2 карточки рядом на ПК и автоматический перенос в 1 колонку на телефоне
-    return f"""{divider_block()}
+    return f"""{divider_block(lang)}
 {txt['sec_cards']}
 
 <div align="center">
@@ -523,7 +519,14 @@ def build_showcase_cards(links: dict, counts: dict, t: dict, lang: str) -> str:
 </div>"""
 
 
-def build_repo_section(sec_key, emoji, items, repos, auto_archive_bucket, lang, is_fork=False, keep_archived=False):
+def resolve_repo_url(slug: str, links: dict) -> str:
+    # Ни одна ссылка не должна вести в репозиторий DonMatteoVPN/DonMatteoVPN
+    if slug.lower() == OWNER.lower():
+        return links.get("cabinet_url", "https://reshala-app-portal.ru/")
+    return f"https://github.com/{OWNER}/{slug}"
+
+
+def build_repo_section(sec_key, emoji, items, repos, links, auto_archive_bucket, lang, is_fork=False, keep_archived=False):
     txt = I18N[lang]
     title, subtitle = txt[sec_key]
     rows = [
@@ -549,22 +552,25 @@ def build_repo_section(sec_key, emoji, items, repos, auto_archive_bucket, lang, 
             if not keep_archived:
                 continue
 
+        repo_url = html.escape(resolve_repo_url(slug, links))
         desc = item.get(f"desc_{lang}") or item.get("desc") or meta.get("description") or "—"
         metrics = f"`★ {meta.get('stargazers_count', 0)}` `🍴 {meta.get('forks_count', 0)}`"
-        commit_badge = f"![Commit](https://img.shields.io/github/last-commit/{OWNER}/{slug}?style=flat-square&label=&color=1e293b)"
+        commit_img = f"https://img.shields.io/github/last-commit/{OWNER}/{slug}?style=flat-square&label=&color=1e293b"
+        commit_badge = f'<a href="{repo_url}"><img src="{commit_img}" alt="Updated" /></a>'
 
         if is_archived:
-            badge = f"![Archived](https://img.shields.io/badge/{encode_badge_part(txt['badge_archived'])}-475569?style=flat-square)"
+            badge_img = f"https://img.shields.io/badge/{encode_badge_part(txt['badge_archived'])}-475569?style=flat-square"
         elif is_fork:
-            badge = f"![Fork](https://img.shields.io/badge/{encode_badge_part(txt['badge_fork'])}-3b82f6?style=flat-square)"
+            badge_img = f"https://img.shields.io/badge/{encode_badge_part(txt['badge_fork'])}-3b82f6?style=flat-square"
         else:
-            badge = f"![Active](https://img.shields.io/badge/{encode_badge_part(txt['badge_active'])}-059669?style=flat-square)"
+            badge_img = f"https://img.shields.io/badge/{encode_badge_part(txt['badge_active'])}-059669?style=flat-square"
+        badge = f'<a href="{repo_url}"><img src="{badge_img}" alt="Status" /></a>'
 
-        proj_cell = f"**[{slug}](https://github.com/{OWNER}/{slug})**<br><sub>{meta_line}</sub>"
+        proj_cell = f"**[{slug}]({repo_url})**<br><sub>{meta_line}</sub>"
         metrics_cell = f"{metrics}<br>{commit_badge}"
         rows.append(f"| {proj_cell} | {desc} | {metrics_cell} | {badge} |")
 
-    return f"""{divider_block()}
+    return f"""{divider_block(lang)}
 ### {emoji} {title}
 
 > {subtitle}
@@ -582,7 +588,7 @@ def build_shop_private_section(items, links: dict, t: dict, lang: str):
         target_url = html.escape(item.get("url") or default_url)
         cards_html.append(f'  <a href="{target_url}"><img src="./assets/{fname}" width="405" alt="{html.escape(item["name"])}" /></a>')
 
-    return f"""{divider_block()}
+    return f"""{divider_block(lang)}
 ### ⚡ {title}
 
 > {subtitle}
@@ -592,7 +598,7 @@ def build_shop_private_section(items, links: dict, t: dict, lang: str):
 </div>"""
 
 
-def build_archive_section(items, repos, lang: str):
+def build_archive_section(items, repos, links: dict, lang: str):
     txt = I18N[lang]
     rows = [
         f"| {txt['th_project']} | {txt['th_note']} | {txt['th_metrics']} | {txt['th_status']} |",
@@ -605,14 +611,16 @@ def build_archive_section(items, repos, lang: str):
             continue
         seen.add(slug.lower())
         meta = repos.get(slug.lower(), {})
+        repo_url = html.escape(resolve_repo_url(slug, links))
         scope = item.get(f"scope_{lang}") or item.get("scope", "Legacy")
         note = item.get(f"note_{lang}") or item.get("note") or meta.get("description") or "—"
         metrics = f"`★ {meta.get('stargazers_count', 0)}` `🍴 {meta.get('forks_count', 0)}`"
-        badge = f"![Archive](https://img.shields.io/badge/{encode_badge_part(txt['badge_archived'])}-475569?style=flat-square)"
-        proj_cell = f"**[{slug}](https://github.com/{OWNER}/{slug})**<br><sub>{scope}</sub>"
+        badge_img = f"https://img.shields.io/badge/{encode_badge_part(txt['badge_archived'])}-475569?style=flat-square"
+        badge = f'<a href="{repo_url}"><img src="{badge_img}" alt="Archive" /></a>'
+        proj_cell = f"**[{slug}]({repo_url})**<br><sub>{scope}</sub>"
         rows.append(f"| {proj_cell} | {note} | {metrics} | {badge} |")
 
-    return f"""{divider_block()}
+    return f"""{divider_block(lang)}
 {txt['sec_archive']}
 
 <details>
@@ -626,21 +634,23 @@ def build_archive_section(items, repos, lang: str):
 
 def build_telemetry_section(tech_stack: str, lang: str):
     txt = I18N[lang]
-    return f"""{divider_block()}
+    _, tel_anchor = txt["nav_telemetry"]
+    # Все картинки телеметрии обёрнуты в якорь на этот же блок — клик никогда не откроет репозиторий
+    return f"""{divider_block(lang)}
 {txt['sec_telemetry']}
 
 <div align="center">
 
-<img src="./assets/stats_{lang}.svg" width="405" alt="Stats" />
-<img src="./assets/langs_{lang}.svg" width="405" alt="Languages" />
+<a href="{tel_anchor}"><img src="./assets/stats_{lang}.svg" width="405" alt="Stats" /></a>
+<a href="{tel_anchor}"><img src="./assets/langs_{lang}.svg" width="405" alt="Languages" /></a>
 
 <br><br>
 
-<img src="./assets/snake.svg" width="100%" alt="Contribution Snake" />
+<a href="{tel_anchor}"><img src="./assets/snake.svg" width="100%" alt="Contribution Snake" /></a>
 
 <br><br>
 
-<img src="https://skillicons.dev/icons?i={tech_stack}&theme=dark" alt="Tech Stack" />
+<a href="{tel_anchor}"><img src="https://skillicons.dev/icons?i={tech_stack}&theme=dark" alt="Tech Stack" /></a>
 
 </div>"""
 
@@ -648,6 +658,7 @@ def build_telemetry_section(tech_stack: str, lang: str):
 def render_page(cfg, profile, repos, counts, t, lang: str) -> str:
     display = cfg.get("display", {})
     links = cfg.get("links", {})
+    cabinet_url = html.escape(links.get("cabinet_url", "https://reshala-app-portal.ru/"))
     tech_stack = cfg.get("tech_stack", "go,python,ts,js,bash,linux,docker,nginx,html,css,git,github")
 
     generate_hero_svg(cfg.get("hero", {}), counts, t, lang)
@@ -657,7 +668,7 @@ def render_page(cfg, profile, repos, counts, t, lang: str) -> str:
 
     auto_archived = []
     parts = [
-        f'\n<div align="center">\n  <img src="./assets/hero_{lang}.svg" width="100%" alt="DonMatteo Eco System" />\n</div>\n',
+        f'\n<div align="center">\n  <a href="{cabinet_url}"><img src="./assets/hero_{lang}.svg" width="100%" alt="DonMatteo Eco System" /></a>\n</div>\n',
     ]
 
     if display.get("top_buttons", True):
@@ -668,17 +679,17 @@ def render_page(cfg, profile, repos, counts, t, lang: str) -> str:
     if display.get("showcase_cards", True):
         parts.append(build_showcase_cards(links, counts, t, lang))
     if display.get("own_projects", True) and cfg.get("own_projects"):
-        parts.append(build_repo_section("sec_own", "🚀", cfg["own_projects"], repos, auto_archived, lang, is_fork=False, keep_archived=True))
+        parts.append(build_repo_section("sec_own", "🚀", cfg["own_projects"], repos, links, auto_archived, lang, is_fork=False, keep_archived=True))
     if display.get("shop_private", True) and cfg.get("shop_private"):
         parts.append(build_shop_private_section(cfg["shop_private"], links, t, lang))
     if display.get("forks", True) and cfg.get("forks"):
-        parts.append(build_repo_section("sec_forks", "🍴", cfg["forks"], repos, auto_archived, lang, is_fork=True, keep_archived=False))
+        parts.append(build_repo_section("sec_forks", "🍴", cfg["forks"], repos, links, auto_archived, lang, is_fork=True, keep_archived=False))
     if display.get("archive", True):
-        parts.append(build_archive_section(list(cfg.get("archive", [])) + auto_archived, repos, lang))
+        parts.append(build_archive_section(list(cfg.get("archive", [])) + auto_archived, repos, links, lang))
     if display.get("telemetry", True):
         parts.append(build_telemetry_section(tech_stack, lang))
 
-    parts.append(f'\n<br>\n\n<div align="center">\n  <img src="./assets/footer_{lang}.svg" width="100%" alt="Footer" />\n</div>\n')
+    parts.append(f'\n<br>\n\n<div align="center">\n  <a href="{cabinet_url}"><img src="./assets/footer_{lang}.svg" width="100%" alt="Footer" /></a>\n</div>\n')
     return "\n\n".join(parts)
 
 
@@ -702,15 +713,21 @@ def main():
     ru_content = render_page(cfg, profile, repos, counts, t, "ru")
     en_content = render_page(cfg, profile, repos, counts, t, "en")
 
-    full_readme = f"""<details>
-<summary><b>🇬🇧 English version (click to expand / открыть на английском)</b></summary>
+    full_readme = f"""<details open>
+<summary><b>🇷🇺 Русская версия (нажмите, чтобы свернуть)</b></summary>
+<br>
+
+{ru_content}
+
+</details>
+
+<details>
+<summary><b>🇬🇧 English version (click to expand)</b></summary>
 <br>
 
 {en_content}
 
-</details>
-
-{ru_content}"""
+</details>"""
 
     with open("README.md", "w", encoding="utf-8") as f:
         f.write(full_readme)
