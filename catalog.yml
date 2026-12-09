@@ -79,6 +79,7 @@ display:
   architecture: true      # Двухуровневая анимированная схема архитектуры
   own_projects: true      # Свои публичные проекты (SVG-карточки)
   shop_private: true      # Приватное ядро (SVG-карточки с живыми датами)
+  roadmap: true           # Дорожная карта и планы разработок
   faq: true               # Быстрый старт и FAQ
   forks: true             # Доработанные форки (SVG-карточки)
   archive: true           # Архив (свёрнутые SVG-карточки)
@@ -305,6 +306,42 @@ shop_private:
     url: "https://reshala-app-portal.ru"
     desc_ru: "Приватные скрипты автоматизации под Remnawave и сетевой сканер серверов"
     desc_en: "Private Remnawave automation scripts and server network scanner"
+
+# ------------------------------------------------------------------------------
+# ДОРОЖНАЯ КАРТА И ПЛАНЫ РАЗРАБОТКИ
+# Цвета: primary | green | secondary | accent
+# Поле progress (0-100) опционально: если указать — рисуется шкала, если убрать — подпись eta
+# ------------------------------------------------------------------------------
+roadmap:
+  - title_ru: "Шейпер-система в donmatteo-node"
+    title_en: "Traffic Shaper in donmatteo-node"
+    scope_ru: "donmatteo-node • ТРАФИК"
+    scope_en: "donmatteo-node • TRAFFIC"
+    status_ru: "В РАЗРАБОТКЕ"
+    status_en: "IN PROGRESS"
+    eta_ru: "Ближайший релиз"
+    eta_en: "Next Release"
+    color: "primary"
+    url: "https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga"
+    cta_ru: "БАЗОВАЯ ИДЕЯ ↗"
+    cta_en: "REFERENCE ↗"
+    desc_ru: "Внедрение шейпер-системы по аналогии с Reshala-Remnawave-Bedolaga прямо в автоустановщик VPN-нод для умного контроля полосы"
+    desc_en: "Integrating the traffic shaper system inspired by Reshala-Remnawave-Bedolaga directly into the VPN node auto-installer"
+
+  - title_ru: "Обновление и продление в 1 клик"
+    title_en: "1-Click Updates & Renewals"
+    scope_ru: "DONMATTEO-SHOP • ЦЕНТР УПРАВЛЕНИЯ"
+    scope_en: "DONMATTEO-SHOP • CONTROL HUB"
+    status_ru: "В ПЛАНАХ"
+    status_en: "UPCOMING"
+    eta_ru: "Личный кабинет Shop"
+    eta_en: "DonMatteo-Shop Portal"
+    color: "green"
+    url: "https://reshala-app-portal.ru/"
+    cta_ru: "DONMATTEO-SHOP ↗"
+    cta_en: "DONMATTEO-SHOP ↗"
+    desc_ru: "Централизация управления из личного кабинета DonMatteo-Shop: обновление агентов и продление лицензий без ручной загрузки файлов на серверы"
+    desc_en: "Centralized control from DonMatteo-Shop portal: update agents and renew licenses in 1 click without manually uploading files to each server"
 
 # ------------------------------------------------------------------------------
 # БЫСТРЫЙ СТАРТ И FAQ
