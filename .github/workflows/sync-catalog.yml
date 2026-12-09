@@ -68,10 +68,9 @@ jobs:
 
       - name: Generate Contribution Snakes (Dark & Light)
         uses: Platane/snk/svg-only@v3
-        env:
-          GITHUB_TOKEN: ${{ secrets.PRIVATE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
         with:
           github_user_name: DonMatteoVPN
+          github_token: ${{ secrets.PRIVATE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
           outputs: |
             assets/snake_dark.svg?palette=github-dark&color_snake=${{ steps.palette.outputs.snake_dark }}&color_dots=${{ steps.palette.outputs.dots_dark }}
             assets/snake_light.svg?palette=github-light&color_snake=${{ steps.palette.outputs.snake_light }}&color_dots=${{ steps.palette.outputs.dots_light }}
