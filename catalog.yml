@@ -1,17 +1,10 @@
 # ==============================================================================
 #                 DONMATTEO ECO SYSTEM — ЦЕНТР УПРАВЛЕНИЯ ПРОФИЛЕМ
 # ==============================================================================
-# 📖 БЫСТРАЯ ШПАРГАЛКА ПО РЕДАКТИРОВАНИЮ:
-#
 # 1. СОХРАНЕНИЕ: отредактируйте файл на GitHub (✏️) и нажмите "Commit changes".
-#    Через ~30 секунд Action пересоберёт README.md, все SVG и перекрасит змейку.
-# 2. ТЕМА (`theme`):
-#    - "cyber"   — неоново-синий / фиолетовый (Cyberpunk)
-#    - "emerald" — изумрудно-зелёный (вайб Minecraft / Matrix)
-#    - "crimson" — неоново-красный / оранжевый
+#    Через ~30 секунд Action пересоберёт README.md, все SVG (dark + light) и змейку.
+# 2. ТЕМА (`theme`): "cyber" (синий/фиолет), "emerald" (изумруд), "crimson" (красный).
 # 3. БЛОКИ (`display`): `true` — показать, `false` — скрыть.
-# 4. НОВОСТИ (`announcement`): поставьте `enabled: false`, чтобы убрать плашку.
-# 5. ПРОЕКТЫ: добавляйте с отступом 2 пробела; чтобы скрыть — ставьте `#` в начале строк.
 # ==============================================================================
 
 theme: "cyber"
@@ -24,10 +17,10 @@ hero:
   status_en: "ECOSYSTEM ONLINE"
 
 # ------------------------------------------------------------------------------
-# БАННЕР НОВОСТЕЙ / РЕЛИЗОВ (появляется прямо под шапкой)
+# БАННЕР НОВОСТЕЙ / РЕЛИЗОВ
 # ------------------------------------------------------------------------------
 announcement:
-  enabled: true           # <--- true = показывать баннер, false = скрыть
+  enabled: true
   badge_ru: "НОВОСТИ"
   badge_en: "UPDATE"
   text_ru: "Обновлены автоустановщики Remnawave-панели, нод и бота + кабинета Bedolaga"
@@ -37,14 +30,16 @@ announcement:
   url: "https://t.me/reshala_prod"
 
 # ------------------------------------------------------------------------------
-# ЖИВОЙ МОНИТОР СТАТУСА СЕРВИСОВ (проверяются каждые 6 часов)
+# ЖИВОЙ МОНИТОР СТАТУСА + ИСТОРИЯ АПТАЙМА (24 проверки)
 # ------------------------------------------------------------------------------
 status_checks:
-  - name_ru: "Портал"
-    name_en: "Portal"
+  - id: "portal"
+    name_ru: "Портал (Личный кабинет)"
+    name_en: "Client Portal"
     url: "https://reshala-app-portal.ru/"
-  - name_ru: "Веб-VPN"
-    name_en: "Web VPN"
+  - id: "webvpn"
+    name_ru: "Веб-кабинет VPN"
+    name_en: "VPN Web Cabinet"
     url: "https://webcabinet.donmatteo.monster"
 
 # ------------------------------------------------------------------------------
@@ -72,22 +67,59 @@ links:
   repos_label_en: "All Repositories"
 
 # ------------------------------------------------------------------------------
-# ВИДИМОСТЬ БЛОКОВ (true = показывать, false = скрыть)
+# ВИДИМОСТЬ БЛОКОВ
 # ------------------------------------------------------------------------------
 display:
-  live_status: true       # Живой монитор доступности и пинга сервисов
+  live_status: true       # Монитор статуса + 24 полоски аптайма
   top_buttons: true       # Верхние неоновые кнопки
-  show_web_vpn: false     # <--- Вкл/выкл кнопку "Веб-кабинет VPN"
+  show_web_vpn: false     # Вкл/выкл кнопку "Веб-кабинет VPN"
   showcase_cards: true    # 4 карточки направлений
-  architecture: true      # Анимированная схема архитектуры экосистемы
-  own_projects: true      # Свои публичные проекты
+  architecture: true      # Анимированная схема архитектуры
+  own_projects: true      # Свои публичные проекты (SVG-карточки)
   shop_private: true      # Приватное ядро (SVG-карточки)
-  forks: true             # Доработанные форки
-  archive: true           # Архив (свёрнутый список)
-  terminal_log: true      # Мини-терминал с лентой последних событий
-  telemetry: true         # Статистика, языки, змейка и стек
+  faq: true               # Быстрый старт и FAQ
+  forks: true             # Доработанные форки (SVG-карточки)
+  archive: true           # Архив (свёрнутые SVG-карточки)
+  terminal_log: true      # Мини-терминал с лентой активности
+  telemetry: true         # Статистика, языки, змейка и локальный стек
 
-tech_stack: "go,python,ts,js,bash,linux,docker,nginx,postgres,redis,html,css,git,github"
+# Локальный SVG-виджет технологий (без внешних сервисов)
+tech_stack:
+  - "Go"
+  - "Python"
+  - "TypeScript"
+  - "JavaScript"
+  - "Bash"
+  - "Linux"
+  - "Docker"
+  - "Nginx"
+  - "PostgreSQL"
+  - "Redis"
+  - "Remnawave"
+  - "Xray"
+
+# Доли языков с учётом приватного ядра (если очистить — считаются только публичные репы)
+core_languages:
+  Go: 36
+  Python: 26
+  TypeScript: 18
+  Shell: 14
+  JavaScript: 6
+
+# Настройка показа приватных реп в терминале (если добавите PRIVATE_STATS_TOKEN)
+activity_settings:
+  show_private_names: false   # false = показывать как "private-core", true = реальное имя репы
+
+# Ручные записи об обновлениях приватного ядра в терминале (можно очистить или дополнять)
+manual_log:
+  - date: "09.12"
+    repo: "DonMatteo-Panel"
+    msg_ru: "Обновлён автоустановщик Remnawave-панели под продакшен"
+    msg_en: "Updated production Remnawave panel auto-installer"
+  - date: "05.12"
+    repo: "Bedolaga-Fork"
+    msg_ru: "Оптимизирован веб-кабинет и бот автовыдачи подписок"
+    msg_en: "Optimized web cabinet & automated subscription bot"
 
 # ------------------------------------------------------------------------------
 # 1. СОБСТВЕННЫЕ ПУБЛИЧНЫЕ ПРОЕКТЫ
@@ -104,7 +136,7 @@ own_projects:
     desc_en: "Custom automation toolkit by Reshala (development shifted to auto-installers for Remnawave panel, nodes, and Bedolaga bot + web cabinet)"
 
 # ------------------------------------------------------------------------------
-# 2. ПРИВАТНОЕ ЯДРО ЭКОСИСТЕМЫ (кликабельные SVG-карточки)
+# 2. ПРИВАТНОЕ ЯДРО ЭКОСИСТЕМЫ
 # ------------------------------------------------------------------------------
 shop_private:
   - name: "DonMatteo Bot+Cabinet (Bedolaga)"
@@ -147,6 +179,23 @@ shop_private:
     url: "https://reshala-app-portal.ru"
     desc_ru: "Приватные скрипты автоматизации под Remnawave и сетевой сканер серверов"
     desc_en: "Private Remnawave automation scripts and server network scanner"
+
+# ------------------------------------------------------------------------------
+# БЫСТРЫЙ СТАРТ И FAQ
+# ------------------------------------------------------------------------------
+faq:
+  - q_ru: "🚀 Как получить доступ к автоустановщикам и приватному ядру?"
+    q_en: "🚀 How do I get access to the auto-installers and private core?"
+    a_ru: "Все коммерческие продукты, лицензии и актуальные сборки доступны в **[Личном кабинете](https://reshala-app-portal.ru/)** и **[Telegram-Магазине](https://t.me/DonMatteoEcoSystem_bot)**."
+    a_en: "All commercial modules, licenses, and latest builds are available via the **[Client Portal](https://reshala-app-portal.ru/)** and **[Telegram Shop](https://t.me/DonMatteoEcoSystem_bot)**."
+  - q_ru: "⚡ Чем приватное ядро отличается от старого публичного репозитория?"
+    q_en: "⚡ How does the private core differ from the legacy public repo?"
+    a_ru: "Старый `Reshala-Remnawave-Bedolaga` переведён в архив. Вся актуальная разработка разделена на независимые продакшен-модули на Go/Shell/TS: отдельный автоустановщик панели, деплой VPN-нод и глубоко переработанный форк бота + кабинета Bedolaga."
+    a_en: "The legacy `Reshala-Remnawave-Bedolaga` repo is archived. Active development is split into independent Go/Shell/TS production modules: dedicated panel installer, VPN node deployer, and a rebuilt Bedolaga bot + web cabinet."
+  - q_ru: "💬 Куда обращаться за поддержкой, обновлениями и по вопросам сотрудничества?"
+    q_en: "💬 Where can I get support, release news, or discuss partnerships?"
+    a_ru: "Все свежие релизы, обсуждения и связь с командой находятся в официальной **[Группе Telegram](https://t.me/reshala_prod)**."
+    a_en: "All release announcements, discussions, and direct team contact live in the official **[Telegram Group](https://t.me/reshala_prod)**."
 
 # ------------------------------------------------------------------------------
 # 3. ДОРАБОТАННЫЕ ФОРКИ
