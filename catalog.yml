@@ -156,15 +156,15 @@ activity_settings:
   show_private_names: false   # false = показывать как "private-core", true = реальное имя репы
 
 # Ручные записи об обновлениях приватного ядра в терминале (можно очистить или дополнять)
-manual_log:
-  - date: "09.12"
-    repo: "DonMatteo-Panel"
-    msg_ru: "Обновлён автоустановщик Remnawave-панели под продакшен"
-    msg_en: "Updated production Remnawave panel auto-installer"
-  - date: "05.12"
-    repo: "Bedolaga-Fork"
-    msg_ru: "Оптимизирован веб-кабинет и бот автовыдачи подписок"
-    msg_en: "Optimized web cabinet & automated subscription bot"
+manual_log: []
+  #- date: "09.12"
+  #  repo: "DonMatteo-Panel"
+  #  msg_ru: "Обновлён автоустановщик Remnawave-панели под продакшен"
+  #  msg_en: "Updated production Remnawave panel auto-installer"
+  #- date: "05.12"
+  #  repo: "Bedolaga-Fork"
+  #  msg_ru: "Оптимизирован веб-кабинет и бот автовыдачи подписок"
+  #  msg_en: "Optimized web cabinet & automated subscription bot"
 
 # ------------------------------------------------------------------------------
 # 1. СОБСТВЕННЫЕ ПУБЛИЧНЫЕ ПРОЕКТЫ
