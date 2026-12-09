@@ -244,9 +244,9 @@ manual_log: []
 own_projects:
   - repo: DonMatteoVPN
     tags: ["Экосистема", "Портал"]
-    stack: "Python / YAML"
-    desc_ru: "Центральный GitHub-портал DonMatteo Eco System с автогенерацией анимированных SVG, каталога и телеметрии"
-    desc_en: "Centralized DonMatteo Eco System GitHub portal with automated SVG generation, catalog sync, and telemetry"
+    stack: "Портал"
+    desc_ru: "Официальный портал DonMatteo Eco System: навигация по проектам, архитектуре, автоустановщикам и живому статусу сервисов"
+    desc_en: "Official DonMatteo Eco System portal: navigation across projects, architecture, auto-installers, and live service status"
   - repo: Reshala-Remnawave-Bedolaga
     tags: ["Remnawave", "Инфраструктура"]
     desc_ru: "Авторский инструмент автоматизации от Решалы (развитие перенесено в автоустановщики Remnawave-панели, нод и бота+кабинета Bedolaga)"
