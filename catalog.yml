@@ -11,8 +11,8 @@ theme: "cyber"
 
 hero:
   title: "DonMatteo Eco System"
-  subtitle_ru: "Ядро на Go и Python  •  VPN-инфраструктура  •  Remnawave  •  Автоустановщики"
-  subtitle_en: "Go & Python Core  •  VPN Infrastructure  •  Remnawave  •  Auto-Installers"
+  subtitle_ru: "Go-агенты развёртывания  •  Remnawave  •  VPN-ноды Hardened  •  Бот + Кабинет"
+  subtitle_en: "Go Deployment Agents  •  Remnawave  •  Hardened VPN Nodes  •  Bot + Cabinet"
   status_ru: "ЭКОСИСТЕМА ОНЛАЙН"
   status_en: "ECOSYSTEM ONLINE"
 
@@ -23,8 +23,8 @@ announcement:
   enabled: true
   badge_ru: "НОВОСТИ"
   badge_en: "UPDATE"
-  text_ru: "Обновлены автоустановщики Remnawave-панели, нод и бота + кабинета (оригинал и форки в .env)"
-  text_en: "Updated auto-installers for Remnawave panel, nodes & Bedolaga bot + cabinet (any fork via .env)"
+  text_ru: "Обновлены автоустановщики: PG 18, ядро cdnfix для CDN, Psiphon-страны и CertWarden"
+  text_en: "Updated installers: PG 18 auto-migration, cdnfix core, Psiphon locations & CertWarden"
   cta_ru: "ПОДРОБНЕЕ ↗"
   cta_en: "DETAILS ↗"
   url: "https://t.me/reshala_prod"
@@ -74,7 +74,7 @@ display:
   top_buttons: true       # Верхние неоновые кнопки
   show_web_vpn: false     # Вкл/выкл кнопку "Веб-кабинет VPN"
   showcase_cards: true    # 4 карточки направлений
-  architecture: true      # Анимированная схема архитектуры
+  architecture: true      # Двухуровневая анимированная схема архитектуры
   own_projects: true      # Свои публичные проекты (SVG-карточки)
   shop_private: true      # Приватное ядро (SVG-карточки с живыми датами)
   faq: true               # Быстрый старт и FAQ
@@ -85,49 +85,115 @@ display:
   cta: true               # Финальный CTA-баннер перед футером
 
 # ------------------------------------------------------------------------------
-# АРХИТЕКТУРА ЭКОСИСТЕМЫ (от 2 до 4 блоков слева направо)
-# Цвета: primary | green | secondary | accent (или свой #hex)
+# ДВУХУРОВНЕВАЯ АРХИТЕКТУРА ЭКОСИСТЕМЫ
+# Уровень 1: 3 сервера (Бот ⇄ Панель-центр → Ноды)
+# Уровень 2: 4 этапа пути клиента и трафика
 # ------------------------------------------------------------------------------
 architecture:
-  footer_ru: "ПОЛНЫЙ ЦИКЛ АВТОМАТИЗАЦИИ: ОТ ЧИСТОГО СЕРВЕРА ДО ГОТОВОГО ПРОДАКШЕНА"
-  footer_en: "END-TO-END AUTOMATION: FROM FRESH SERVER TO PRODUCTION DEPLOYMENT"
-  nodes:
-    - tag_ru: "01 • КЛИЕНТЫ"
-      tag_en: "01 • CLIENTS"
-      title_ru: "Пользователи"
-      title_en: "End Users"
-      sub1_ru: "iOS • Android • ПК"
-      sub1_en: "iOS • Android • PC"
-      sub2_ru: "Подписка в 1 клик"
-      sub2_en: "1-Click Import"
-      color: "primary"
-    - tag_ru: "02 • ВИТРИНА"
-      tag_en: "02 • FRONTEND"
-      title_ru: "Бот и Кабинет"
-      title_en: "Bot & Web Portal"
-      sub1_ru: "Оригинал / форк (.env)"
-      sub1_en: "Original / Fork (.env)"
-      sub2_ru: "Автодеплой и тюнинг"
-      sub2_en: "Auto-Deploy & Tuning"
+  stage1_ru: "ЭТАП 1 • УСТАНОВКА И СВЯЗКА СЕРВЕРОВ (BASH INSTALL.SH + LICENSE.KEY)"
+  stage1_en: "STAGE 1 • SERVER DEPLOYMENT & MESH (BASH INSTALL.SH + LICENSE.KEY)"
+  stage1_badge_ru: "GO-АГЕНТЫ • DOCKER • NFTABLES"
+  stage1_badge_en: "GO AGENTS • DOCKER • NFTABLES"
+
+  # 3 серверных узла: Левый (Бот) ⇄ Центр (Панель) → Правый (Ноды)
+  deploy_nodes:
+    - tag_ru: "ШАГ 3 • donmatteo-bot"
+      tag_en: "STEP 3 • donmatteo-bot"
+      title_ru: "Бот и Веб-кабинет"
+      title_en: "Bot & Web Cabinet"
       color: "green"
-    - tag_ru: "03 • ЯДРО"
-      tag_en: "03 • CORE"
-      title_ru: "Панель Remnawave"
-      title_en: "Remnawave Panel"
-      sub1_ru: "Go + Shell Deploy"
-      sub1_en: "Go + Shell Deploy"
-      sub2_ru: "API • Лимиты • Учёт"
-      sub2_en: "API • Quotas • Sync"
+      lines_ru:
+        - "• bash install.sh + license.key"
+        - "• Bedolaga: оригинал / форк (.env)"
+        - "• PostgreSQL 18 + Psiphon (ИИ)"
+        - "• UFW/nftables + CertWarden SSL"
+      lines_en:
+        - "• bash install.sh + license.key"
+        - "• Bedolaga: original / fork (.env)"
+        - "• PostgreSQL 18 + Psiphon (AI)"
+        - "• UFW/nftables + CertWarden SSL"
+
+    - tag_ru: "ШАГ 1 • donmatteo-panel"
+      tag_en: "STEP 1 • donmatteo-panel"
+      title_ru: "Панель и SSL-центр"
+      title_en: "Panel & SSL Center"
+      color: "primary"
+      lines_ru:
+        - "• bash install.sh + license.key"
+        - "• Remnawave + SSO TinyAuth"
+        - "• CertWarden Wildcard SSL"
+        - "• Sub-страница и TG Mini-App"
+      lines_en:
+        - "• bash install.sh + license.key"
+        - "• Remnawave + SSO TinyAuth"
+        - "• CertWarden Wildcard SSL"
+        - "• Sub Page & TG Mini-App"
+
+    - tag_ru: "ШАГ 2 • donmatteo-node"
+      tag_en: "STEP 2 • donmatteo-node"
+      title_ru: "Кластер VPN-нод"
+      title_en: "VPN Node Fleet"
       color: "secondary"
-    - tag_ru: "04 • СЕТЬ"
-      tag_en: "04 • NETWORK"
-      title_ru: "VPN-Ноды"
-      title_en: "VPN Nodes"
-      sub1_ru: "VLESS • Reality • XHTTP"
-      sub1_en: "VLESS • Reality • XHTTP"
-      sub2_ru: "RU / EU / US кластер"
-      sub2_en: "RU / EU / US Cluster"
+      lines_ru:
+        - "• bash install.sh + license.key"
+        - "• Xray (cdnfix) + сайт selfsteal"
+        - "• L3-L7 nftables + Self-Heal"
+        - "• Psiphon / WARP + доп. страны"
+      lines_en:
+        - "• bash install.sh + license.key"
+        - "• Xray (cdnfix) + selfsteal stub"
+        - "• L3-L7 nftables + Self-Heal"
+        - "• Psiphon / WARP + Countries"
+
+  mesh_ru: "СВЯЗКА СЕРВЕРОВ:   Panel ⇄ Bot (API + CertWarden SSL)    •    Panel → Node (Порт 2222 IP-Lock + SSL)"
+  mesh_en: "SERVER MESH:   Panel ⇄ Bot (API + CertWarden SSL)    •    Panel → Node (Port 2222 IP-Lock + SSL)"
+
+  stage2_ru: "ЭТАП 2 • КАК ПОДКЛЮЧАЕТСЯ КЛИЕНТ И ИДЁТ ТРАФИК"
+  stage2_en: "STAGE 2 • CLIENT CONNECTION & TRAFFIC FLOW"
+
+  flow_nodes:
+    - tag_ru: "01 • ПОДПИСКА"
+      tag_en: "01 • SUBSCRIPTION"
+      title_ru: "Клиент и Бот"
+      title_en: "Client & Bot"
+      sub1_ru: "Оплата в боте / кабинете"
+      sub1_en: "Checkout in Bot / Portal"
+      sub2_ru: "Импорт в 1 клик (Happ/Xray)"
+      sub2_en: "1-Click Import (Happ/Xray)"
+      color: "primary"
+
+    - tag_ru: "02 • ТРАНСПОРТ"
+      tag_en: "02 • TRANSPORT"
+      title_ru: "Вход в сеть"
+      title_en: "Network Entry"
+      sub1_ru: "Reality • Hysteria2 • XHTTP"
+      sub1_en: "Reality • Hysteria2 • XHTTP"
+      sub2_ru: "Yandex / Selectel CDN"
+      sub2_en: "Yandex / Selectel CDN"
+      color: "green"
+
+    - tag_ru: "03 • ЗАЩИТА НОДЫ"
+      tag_en: "03 • HARDENING"
+      title_ru: "Фильтрация"
+      title_en: "Node Shield"
+      sub1_ru: "nftables + Anti-Scanner"
+      sub1_en: "nftables + Anti-Scanner"
+      sub2_ru: "selfsteal • ядро cdnfix"
+      sub2_en: "selfsteal • cdnfix core"
+      color: "secondary"
+
+    - tag_ru: "04 • ВЫХОД"
+      tag_en: "04 • EGRESS"
+      title_ru: "Маршрутизация"
+      title_en: "Smart Routing"
+      sub1_ru: "Прямой выход с ноды"
+      sub1_en: "Direct Node Egress"
+      sub2_ru: "Psiphon (AI/страны) • WARP"
+      sub2_en: "Psiphon (AI/Geo) • WARP"
       color: "accent"
+
+  footer_ru: "ЭКСПЛУАТАЦИЯ: ФОНОВЫЕ ОБНОВЛЕНИЯ (--UPDATE / --JOB)  •  МОНИТОРИНГ: NA-STATUS / NA-TOP  •  САМОВОССТАНОВЛЕНИЕ"
+  footer_en: "OPERATIONS: BACKGROUND UPDATES (--UPDATE / --JOB)  •  MONITORING: NA-STATUS / NA-TOP  •  AUTO SELF-HEAL"
 
 # ------------------------------------------------------------------------------
 # ФИНАЛЬНЫЙ БАННЕР ПЕРЕД ФУТЕРОМ
@@ -138,12 +204,12 @@ cta:
   title_ru: "Готовые автоустановщики под продакшен"
   title_en: "Production-Ready Server Auto-Installers"
   points_ru:
-    - "Полная настройка серверов"
-    - "Оригинал и любые форки (.env)"
+    - "Panel + Nodes + Bot на Go-агентах"
+    - "Оригинал и любые форки в .env"
     - "Поддержка в Shop (сайт и бот)"
   points_en:
-    - "Full Server Provisioning"
-    - "Original & Any Fork (.env)"
+    - "Panel + Nodes + Bot Go Agents"
+    - "Original & Any Fork via .env"
     - "Support in Shop (Web & Bot)"
   btn_ru: "ОТКРЫТЬ SHOP ↗"
   btn_en: "OPEN SHOP ↗"
@@ -204,31 +270,31 @@ shop_private:
     desc_en: "Personal fork of Bedolaga web cabinet and bot rebuilt from the ground up — strictly internal, not sold or distributed"
   - name: "DonMatteo Panel Remnawave"
     match: ["panel"]
-    scope_ru: "VPN / Панель Remnawave • Go + Shell"
-    scope_en: "VPN / Panel Remnawave • Go + Shell"
+    scope_ru: "Панель • Go + Shell"
+    scope_en: "Panel • Go + Shell"
     access_ru: "АВТОУСТАНОВЩИК"
     access_en: "AUTO-INSTALLER"
     url: "https://reshala-app-portal.ru"
-    desc_ru: "Собственная разработка полной автоматической установки и настройки всего сервера для продакшена Remnawave"
-    desc_en: "In-house fully automated installation and complete production server setup for Remnawave panel"
+    desc_ru: "Go-агент деплоя Remnawave: SSO TinyAuth, центр Wildcard SSL CertWarden для всех серверов, Sub-страница, Mini-App и защита nftables"
+    desc_en: "Go deployment agent for Remnawave: TinyAuth SSO, central CertWarden Wildcard SSL for all servers, Sub page, Mini-App & nftables"
   - name: "DonMatteo Node Remnawave"
     match: ["node"]
-    scope_ru: "Инфраструктура • Go + Shell"
-    scope_en: "Infrastructure • Go + Shell"
+    scope_ru: "VPN-Ноды • Go + Shell"
+    scope_en: "VPN Nodes • Go + Shell"
     access_ru: "АВТОУСТАНОВЩИК"
     access_en: "AUTO-INSTALLER"
     url: "https://reshala-app-portal.ru"
-    desc_ru: "Автоматическое развёртывание, обслуживание VPN-нод и полная настройка серверов под продакшен"
-    desc_en: "Automated deployment and maintenance of VPN nodes with full production server configuration"
+    desc_ru: "Защищённый деплой нод: L3-L7 nftables, авто-заглушка selfsteal, Yandex/Selectel CDN, ядро cdnfix, Psiphon/WARP, доп. страны и Self-Heal"
+    desc_en: "Hardened node deployer: L3-L7 nftables, selfsteal stub site, Yandex/Selectel CDN, cdnfix core, Psiphon/WARP, extra countries & Self-Heal"
   - name: "DonMatteo Bot Bedolaga"
     match: ["bedolaga", "bot"]
-    scope_ru: "Веб / Бот • Go + Shell"
-    scope_en: "Web / Bot • Go + Shell"
+    scope_ru: "Бот + Кабинет • Go + Shell"
+    scope_en: "Bot + Cabinet • Go + Shell"
     access_ru: "АВТОУСТАНОВЩИК"
     access_en: "AUTO-INSTALLER"
     url: "https://reshala-app-portal.ru"
-    desc_ru: "Автоустановщик бота и кабинета с полной настройкой сервера: поддерживает оригинал и любой форк через указание репозитория и ветки в .env"
-    desc_en: "Production auto-installer for Bedolaga bot & web cabinet: deploys original or any custom/3rd-party fork by setting repo & branch in .env"
+    desc_ru: "Автоустановщик бота и кабинета под продакшен: оригинал или свой форк (репо + ветка в .env), автомиграция PG 18, Psiphon для ИИ и nftables"
+    desc_en: "Production bot & cabinet installer: original or custom fork (repo + branch in .env), PG 18 auto-migration, Psiphon AI proxy & nftables"
   - name: "MyRemnawave & Skaner"
     match: ["myremnawave", "skaner", "scanner"]
     scope_ru: "Remnawave • Shell + Python"
@@ -243,22 +309,22 @@ shop_private:
 # БЫСТРЫЙ СТАРТ И FAQ
 # ------------------------------------------------------------------------------
 faq:
-  - q_ru: "🚀 Что именно доступно в DonMatteo-Shop и как получить доступ?"
-    q_en: "🚀 What is available in DonMatteo-Shop and how do I get access?"
-    a_ru: "В **[DonMatteo-Shop](https://reshala-app-portal.ru/)** и **[Telegram-Магазине](https://t.me/DonMatteoEcoSystem_bot)** доступны продакшен-автоустановщики с полной настройкой серверов: **панель Remnawave**, **VPN-ноды** и **автоустановщик бота + веб-кабинета Bedolaga**."
-    a_en: "**[DonMatteo-Shop](https://reshala-app-portal.ru/)** and the **[Telegram Shop](https://t.me/DonMatteoEcoSystem_bot)** provide production auto-installers with complete server provisioning: **Remnawave Panel**, **VPN Nodes**, and the **Bedolaga Bot + Web Cabinet Installer**."
+  - q_ru: "🚀 В каком порядке разворачивается экосистема и как всё связывается?"
+    q_en: "🚀 What is the deployment order and how do servers connect?"
+    a_ru: "1) **Панель (`donmatteo-panel`)** ставится первой: поднимает Remnawave, SSO TinyAuth и центр сертификатов **CertWarden** (Wildcard SSL через Cloudflare), который командой `--certwarden-env` выдаёт готовые конфиги SSL для остальных серверов.<br>2) **Ноды (`donmatteo-node`)** подхватывают SSL от панели, закрывают порт `2222` только на `PANEL_IP`, поднимают Xray (`cdnfix`), заглушку `selfsteal` и при желании Psiphon/WARP и доп. страны.<br>3) **Бот и кабинет (`donmatteo-bot`)** получают SSL и API-токен панели — после этого клиенты сразу оформляют подписки и импортируют их в 1 клик."
+    a_en: "1) **Panel (`donmatteo-panel`)** goes first: deploys Remnawave, TinyAuth SSO, and **CertWarden** Wildcard SSL (Cloudflare), printing ready SSL blocks via `--certwarden-env` for other servers.<br>2) **Nodes (`donmatteo-node`)** pull SSL from the panel, lock port `2222` to `PANEL_IP`, start Xray (`cdnfix`), `selfsteal` stub site, and optional Psiphon/WARP & country locations.<br>3) **Bot & Cabinet (`donmatteo-bot`)** connect via SSL + Panel API token — clients can immediately purchase and import subscriptions in 1 click."
   - q_ru: "🔧 Продаётся ли ваш личный форк бота и кабинета Bedolaga?"
     q_en: "🔧 Do you sell or distribute your personal fork of Bedolaga bot & cabinet?"
-    a_ru: "**Нет.** Наш личный форк `Bot+Cabinet (forks Bedolaga)` используется исключительно внутри экосистемы и **не продаётся и не распространяется**. Вместо этого мы предлагаем автоустановщик с полной настройкой сервера под продакшен, который умеет разворачивать **как оригинальный Bedolaga, так и ваш собственный или любой сторонний форк** — достаточно указать нужный репозиторий и ветку в конфигураторе `.env`."
-    a_en: "**No.** Our personal `Bot+Cabinet (forks Bedolaga)` fork is strictly internal and **not sold or distributed**. Instead, we offer a full production auto-installer that deploys **either the original Bedolaga or your own / any third-party fork** simply by specifying the repository URL and branch in the `.env` configurator."
-  - q_ru: "⚡ Чем актуальные автоустановщики отличаются от старого Reshala-Remnawave-Bedolaga?"
-    q_en: "⚡ How do the current auto-installers differ from legacy Reshala-Remnawave-Bedolaga?"
-    a_ru: "Старый публичный скрипт `Reshala-Remnawave-Bedolaga` переведён в архив. Вся актуальная разработка разделена на независимые продакшен-инструменты на Go/Shell для каждого узла: отдельный деплой панели, нод и связки бота с веб-кабинетом."
-    a_en: "The legacy `Reshala-Remnawave-Bedolaga` repo is archived. Active development is split into independent Go/Shell production tools for each component: dedicated panel, VPN node, and bot + web cabinet installers."
-  - q_ru: "💬 Где осуществляется техническая поддержка и где следить за обновлениями?"
-    q_en: "💬 Where do I get technical support and follow updates?"
-    a_ru: "Вся техническая поддержка осуществляется **напрямую в DonMatteo-Shop** — как на **[сайте](https://reshala-app-portal.ru/)**, так и в **[Telegram-боте](https://t.me/DonMatteoEcoSystem_bot)**. Анонсы обновлений и новости сообщества публикуются в **[Группе Telegram](https://t.me/reshala_prod)**."
-    a_en: "All technical support is handled **directly inside DonMatteo-Shop** — both on the **[website](https://reshala-app-portal.ru/)** and inside the **[Telegram Bot](https://t.me/DonMatteoEcoSystem_bot)**. Release news and announcements are posted in our **[Telegram Group](https://t.me/reshala_prod)**."
+    a_ru: "**Нет.** Личный форк `Bot+Cabinet (forks Bedolaga)` используется только внутри и **не продаётся и не распространяется**. В **[DonMatteo-Shop](https://reshala-app-portal.ru/)** доступны продакшен-автоустановщики: `donmatteo-bot` умеет разворачивать **как оригинальный Bedolaga, так и ваш или любой сторонний форк** (включая приватные по GitHub PAT) — достаточно указать `BOT_REPO_URL` / `CABINET_REPO_URL` и ветку в `.env`."
+    a_en: "**No.** Our personal `Bot+Cabinet (forks Bedolaga)` fork is strictly internal and **not sold or distributed**. **[DonMatteo-Shop](https://reshala-app-portal.ru/)** provides production auto-installers: `donmatteo-bot` deploys **either original Bedolaga or your own / any 3rd-party fork** (including private repos via GitHub PAT) by setting `BOT_REPO_URL` / `CABINET_REPO_URL` and branch in `.env`."
+  - q_ru: "🔑 Как работают лицензии (`license.key`), переустановка ОС и обновления?"
+    q_en: "🔑 How do licenses (`license.key`), OS reinstalls, and updates work?"
+    a_ru: "Каждый агент работает с подписанным `license.key` в `/opt/remnawave/`. Переустановка ОС на том же сервере разрешена без ограничений, а смена IP входит в тариф. Обновления (`--update`) и перезапуски (`--restart`) идут в фоновой службе (обрыв SSH их не прерывает, прогресс — `--job`), есть встроенный мониторинг `na-status` / `na-top` и автомиграция базы бота на **PostgreSQL 18** с откатом."
+    a_en: "Each agent uses a signed `license.key` in `/opt/remnawave/`. OS reinstalls on the same server are unlimited, and IP replacement is included in the plan. Updates (`--update`) and restarts (`--restart`) run in a background service (SSH drops won't interrupt them; track via `--job`), with built-in `na-status` / `na-top` monitoring and automatic **PostgreSQL 18** migration with rollback."
+  - q_ru: "💬 Где купить автоустановщики, получить поддержку и следить за новостями?"
+    q_en: "💬 Where do I purchase installers, get support, and follow updates?"
+    a_ru: "Лицензии и вся техническая поддержка осуществляются **напрямую в DonMatteo-Shop** — как на **[сайте](https://reshala-app-portal.ru/)**, так и в **[Telegram-боте](https://t.me/DonMatteoEcoSystem_bot)**. Новости релизов и обсуждения — в **[Группе Telegram](https://t.me/reshala_prod)**."
+    a_en: "Licenses and all technical support are handled **directly inside DonMatteo-Shop** — both on the **[website](https://reshala-app-portal.ru/)** and in the **[Telegram Bot](https://t.me/DonMatteoEcoSystem_bot)**. Release announcements live in our **[Telegram Group](https://t.me/reshala_prod)**."
 
 # ------------------------------------------------------------------------------
 # 3. ДОРАБОТАННЫЕ ФОРКИ
