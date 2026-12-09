@@ -24,7 +24,7 @@
 
 <div align="center">
 
-[**`🧩 Направления`**](#-направления-экосистемы) &nbsp;•&nbsp; [**`🔗 Архитектура`**](#-архитектура-экосистемы) &nbsp;•&nbsp; [**`🚀 Проекты`**](#-свои-публичные-проекты) &nbsp;•&nbsp; [**`⚡ Ядро`**](#-приватное-ядро-экосистемы) &nbsp;•&nbsp; [**`🗺️ Планы`**](#-дорожная-карта-и-планы) &nbsp;•&nbsp; [**`❓ FAQ`**](#-быстрый-старт-и-faq) &nbsp;•&nbsp; [**`🍴 Форки`**](#-доработанные-форки) &nbsp;•&nbsp; [**`📦 Архив`**](#-архив-и-неподдерживаемые-проекты) &nbsp;•&nbsp; [**`💻 Лог`**](#-лента-активности) &nbsp;•&nbsp; [**`📊 Статистика`**](#-статистика-и-стек)
+[**`🧩 Направления`**](#-направления-экосистемы) &nbsp;•&nbsp; [**`🔗 Архитектура`**](#-архитектура-экосистемы) &nbsp;•&nbsp; [**`🚀 Проекты`**](#-свои-публичные-проекты) &nbsp;•&nbsp; [**`⚡ Ядро`**](#-приватное-ядро-экосистемы) &nbsp;•&nbsp; [**`🗺️ Планы`**](#roadmap-ru) &nbsp;•&nbsp; [**`❓ FAQ`**](#-быстрый-старт-и-faq) &nbsp;•&nbsp; [**`🍴 Форки`**](#-доработанные-форки) &nbsp;•&nbsp; [**`📦 Архив`**](#-архив-и-неподдерживаемые-проекты) &nbsp;•&nbsp; [**`💻 Лог`**](#-лента-активности) &nbsp;•&nbsp; [**`📊 Статистика`**](#-статистика-и-стек)
 
 </div>
 
@@ -78,6 +78,8 @@
 
 <br>
 <div align="center"><a href="#-направления-экосистемы"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
+
+<a name="roadmap-ru"></a>
 
 ### 🗺️ Дорожная карта и планы
 
@@ -215,7 +217,7 @@
 
 <div align="center">
 
-[**`🧩 Ecosystem`**](#-ecosystem-overview) &nbsp;•&nbsp; [**`🔗 Architecture`**](#-ecosystem-architecture) &nbsp;•&nbsp; [**`🚀 Projects`**](#-own-public-projects) &nbsp;•&nbsp; [**`⚡ Core`**](#-private-ecosystem-core) &nbsp;•&nbsp; [**`🗺️ Roadmap`**](#-roadmap--upcoming-plans) &nbsp;•&nbsp; [**`❓ FAQ`**](#-quick-start--faq) &nbsp;•&nbsp; [**`🍴 Forks`**](#-customized-forks) &nbsp;•&nbsp; [**`📦 Archive`**](#-archive--deprecated) &nbsp;•&nbsp; [**`💻 Log`**](#-activity-log) &nbsp;•&nbsp; [**`📊 Telemetry`**](#-telemetry--tech-stack)
+[**`🧩 Ecosystem`**](#-ecosystem-overview) &nbsp;•&nbsp; [**`🔗 Architecture`**](#-ecosystem-architecture) &nbsp;•&nbsp; [**`🚀 Projects`**](#-own-public-projects) &nbsp;•&nbsp; [**`⚡ Core`**](#-private-ecosystem-core) &nbsp;•&nbsp; [**`🗺️ Roadmap`**](#roadmap-en) &nbsp;•&nbsp; [**`❓ FAQ`**](#-quick-start--faq) &nbsp;•&nbsp; [**`🍴 Forks`**](#-customized-forks) &nbsp;•&nbsp; [**`📦 Archive`**](#-archive--deprecated) &nbsp;•&nbsp; [**`💻 Log`**](#-activity-log) &nbsp;•&nbsp; [**`📊 Telemetry`**](#-telemetry--tech-stack)
 
 </div>
 
@@ -269,6 +271,8 @@
 
 <br>
 <div align="center"><a href="#-ecosystem-overview"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
+
+<a name="roadmap-en"></a>
 
 ### 🗺️ Roadmap & Upcoming Plans
 
