@@ -1,5 +1,5 @@
 <details open>
-<summary><b>🇷🇺 Русская версия (нажмите, чтобы свернуть)</b></summary>
+<summary><picture><source srcset="./assets/lang_ru.svg" /><img src="./assets/lang_ru.svg" width="94%" align="absmiddle" alt="Русская версия" /></picture></summary>
 <br>
 
 
@@ -121,8 +121,10 @@
 
 </details>
 
+<br>
+
 <details>
-<summary><b>🇬🇧 English version (click to expand)</b></summary>
+<summary><picture><source srcset="./assets/lang_en.svg" /><img src="./assets/lang_en.svg" width="94%" align="absmiddle" alt="English version" /></picture></summary>
 <br>
 
 
