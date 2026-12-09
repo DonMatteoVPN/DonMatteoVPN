@@ -7,42 +7,30 @@
   </style>
   <defs>
     <radialGradient id="lg_en" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(700 10) rotate(160) scale(340 120)">
-      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.26"/>
-      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.26"/><stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="ls_en" x1="0" y1="0" x2="180" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#818cf8" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#818cf8" stop-opacity="1"/>
-      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0"/><stop offset="50%" stop-color="#818cf8" stop-opacity="1"/><stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="barClip_en"><rect width="760" height="58" rx="14"/></clipPath>
     <clipPath id="flagClip_en"><rect x="22" y="16" width="38" height="26" rx="4"/></clipPath>
   </defs>
-
   <g clip-path="url(#barClip_en)">
     <rect width="760" height="58" fill="#0b1120"/>
     <rect width="760" height="58" fill="url(#lg_en)"/>
     <rect class="lscan" x="0" y="0" width="180" height="2.5" fill="url(#ls_en)"/>
   </g>
-
   <rect x="0.75" y="0.75" width="758.5" height="56.5" rx="13.25" stroke="#818cf8" stroke-opacity="0.45" stroke-width="1.5"/>
   <rect x="0" y="12" width="4" height="34" rx="2" fill="#818cf8"/>
-
-  <!-- Векторный флаг -->
   <g clip-path="url(#flagClip_en)">
       <rect x="22" y="16" width="38" height="26" fill="#012169"/>
       <path d="M22 16 L60 42 M60 16 L22 42" stroke="#ffffff" stroke-width="5.2"/>
       <path d="M22 16 L60 42 M60 16 L22 42" stroke="#c8102e" stroke-width="2.2"/>
       <path d="M41 16 V42 M22 29 H60" stroke="#ffffff" stroke-width="7.5"/>
-      <path d="M41 16 V42 M22 29 H60" stroke="#c8102e" stroke-width="4.2"/>
-  </g>
+      <path d="M41 16 V42 M22 29 H60" stroke="#c8102e" stroke-width="4.2"/></g>
   <rect x="22.5" y="16.5" width="37" height="25" rx="3.5" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1"/>
-
-  <!-- Текст -->
   <text x="76" y="35" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18.5" font-weight="800" letter-spacing="0.4">ENGLISH VERSION</text>
   <text x="266" y="34.5" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5">•  Full English profile</text>
-
-  <!-- Правая кнопка-индикатор -->
   <rect x="530" y="14" width="210" height="30" rx="15" fill="#818cf8" fill-opacity="0.16" stroke="#818cf8" stroke-opacity="0.55" stroke-width="1.2"/>
   <circle class="lpulse" cx="547" cy="29" r="3.5" fill="#818cf8"/>
   <text x="642" y="33" text-anchor="middle" fill="#818cf8" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.4">CLICK TO EXPAND ▾</text>

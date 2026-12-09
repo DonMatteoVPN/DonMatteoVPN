@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="24" viewBox="0 0 90 24" fill="none">
+  <rect width="90" height="24" rx="12" fill="#64748b" fill-opacity="0.16"/>
+  <rect x="0.75" y="0.75" width="88.5" height="22.5" rx="11.25" stroke="#64748b" stroke-opacity="0.55" stroke-width="1.2"/>
+  <circle cx="14" cy="12" r="3" fill="#64748b"/>
+  <text x="51" y="15.5" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Consolas, sans-serif" font-size="10" font-weight="800" letter-spacing="0.5">АРХИВ</text>
+</svg>

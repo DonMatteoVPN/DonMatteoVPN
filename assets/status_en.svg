@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="50" viewBox="0 0 900 50" fill="none">
+  <style>
+    @keyframes spPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .sp { animation: spPulse 2s ease-in-out infinite; }
+  </style>
+  <rect width="900" height="50" rx="12" fill="#0b1120"/>
+  <rect x="0.75" y="0.75" width="898.5" height="48.5" rx="11.25" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="0" y="11" width="3.5" height="28" rx="1.75" fill="#10b981"/>
+  <text x="18" y="29.5" fill="#38bdf8" font-family="Segoe UI, Consolas, sans-serif" font-size="12" font-weight="800" letter-spacing="0.8">LIVE SERVICE STATUS</text>
+  <rect x="205" y="11" width="210" height="28" rx="14" fill="#ef4444" fill-opacity="0.10" stroke="#ef4444" stroke-opacity="0.4" stroke-width="1"/><circle class="sp" cx="221" cy="25" r="4" fill="#ef4444"/><text x="233" y="29.5" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="700">Portal</text><text x="401" y="29.5" text-anchor="end" fill="#ef4444" font-family="Consolas, monospace" font-size="12" font-weight="700">Offline</text><rect x="430" y="11" width="210" height="28" rx="14" fill="#10b981" fill-opacity="0.10" stroke="#10b981" stroke-opacity="0.4" stroke-width="1"/><circle class="sp" cx="446" cy="25" r="4" fill="#10b981"/><text x="458" y="29.5" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="700">Web VPN</text><text x="626" y="29.5" text-anchor="end" fill="#10b981" font-family="Consolas, monospace" font-size="12" font-weight="700">392 ms</text>
+  <text x="882" y="29.5" text-anchor="end" fill="#64748b" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5">Checked: Dec 09, 10:53 UTC+3</text>
+</svg>
