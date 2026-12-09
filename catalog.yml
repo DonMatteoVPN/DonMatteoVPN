@@ -11,8 +11,8 @@ theme: "cyber"
 
 hero:
   title: "DonMatteo Eco System"
-  subtitle_ru: "Ядро на Go и Python  •  VPN-инфраструктура  •  Remnawave  •  Telegram-Магазин"
-  subtitle_en: "Go & Python Core  •  VPN Infrastructure  •  Remnawave  •  Telegram Shop"
+  subtitle_ru: "Ядро на Go и Python  •  VPN-инфраструктура  •  Remnawave  •  Автоустановщики"
+  subtitle_en: "Go & Python Core  •  VPN Infrastructure  •  Remnawave  •  Auto-Installers"
   status_ru: "ЭКОСИСТЕМА ОНЛАЙН"
   status_en: "ECOSYSTEM ONLINE"
 
@@ -23,19 +23,19 @@ announcement:
   enabled: true
   badge_ru: "НОВОСТИ"
   badge_en: "UPDATE"
-  text_ru: "Обновлены автоустановщики Remnawave-панели, нод и бота + кабинета Bedolaga"
-  text_en: "Updated auto-installers for Remnawave panel, VPN nodes & Bedolaga bot + cabinet"
+  text_ru: "Обновлены автоустановщики Remnawave-панели, нод и бота + кабинета (оригинал и форки в .env)"
+  text_en: "Updated auto-installers for Remnawave panel, nodes & Bedolaga bot + cabinet (any fork via .env)"
   cta_ru: "ПОДРОБНЕЕ ↗"
   cta_en: "DETAILS ↗"
   url: "https://t.me/reshala_prod"
 
 # ------------------------------------------------------------------------------
-# ЖИВОЙ МОНИТОР СТАТУСА + ИСТОРИЯ АПТАЙМА (24 проверки)
+# ЖИВОЙ МОНИТОР СТАТУСА + ИСТОРИЯ АПТАЙМА (24 проверки, адаптивные карточки)
 # ------------------------------------------------------------------------------
 status_checks:
   - id: "portal"
     name_ru: "Портал (DonMatteo-Shop)"
-    name_en: "Client Portal"
+    name_en: "DonMatteo-Shop"
     url: "https://reshala-app-portal.ru/"
   - id: "webvpn"
     name_ru: "Веб-кабинет VPN"
@@ -70,26 +70,27 @@ links:
 # ВИДИМОСТЬ БЛОКОВ
 # ------------------------------------------------------------------------------
 display:
-  live_status: true       # Монитор статуса + 24 полоски аптайма
+  live_status: true       # Адаптивные карточки аптайма (24 полоски)
   top_buttons: true       # Верхние неоновые кнопки
   show_web_vpn: false     # Вкл/выкл кнопку "Веб-кабинет VPN"
   showcase_cards: true    # 4 карточки направлений
   architecture: true      # Анимированная схема архитектуры
   own_projects: true      # Свои публичные проекты (SVG-карточки)
-  shop_private: true      # Приватное ядро (SVG-карточки)
+  shop_private: true      # Приватное ядро (SVG-карточки с живыми датами)
   faq: true               # Быстрый старт и FAQ
   forks: true             # Доработанные форки (SVG-карточки)
   archive: true           # Архив (свёрнутые SVG-карточки)
   terminal_log: true      # Мини-терминал с лентой активности
-  telemetry: true         # Статистика, языки, змейка и локальный стек
+  telemetry: true         # Статистика (GraphQL + Streak), языки, змейка и стек
+  cta: true               # Финальный CTA-баннер перед футером
 
 # ------------------------------------------------------------------------------
 # АРХИТЕКТУРА ЭКОСИСТЕМЫ (от 2 до 4 блоков слева направо)
 # Цвета: primary | green | secondary | accent (или свой #hex)
 # ------------------------------------------------------------------------------
 architecture:
-  footer_ru: "ПОЛНЫЙ ЦИКЛ АВТОМАТИЗАЦИИ: ОТ УСТАНОВКИ СЕРВЕРА ДО ВЫДАЧИ ДОСТУПА"
-  footer_en: "END-TO-END AUTOMATION: FROM SERVER DEPLOYMENT TO CLIENT ACCESS"
+  footer_ru: "ПОЛНЫЙ ЦИКЛ АВТОМАТИЗАЦИИ: ОТ ЧИСТОГО СЕРВЕРА ДО ГОТОВОГО ПРОДАКШЕНА"
+  footer_en: "END-TO-END AUTOMATION: FROM FRESH SERVER TO PRODUCTION DEPLOYMENT"
   nodes:
     - tag_ru: "01 • КЛИЕНТЫ"
       tag_en: "01 • CLIENTS"
@@ -104,10 +105,10 @@ architecture:
       tag_en: "02 • FRONTEND"
       title_ru: "Бот и Кабинет"
       title_en: "Bot & Web Portal"
-      sub1_ru: "Bedolaga Fork (TS/Py)"
-      sub1_en: "Bedolaga Fork (TS/Py)"
-      sub2_ru: "Оплаты • Тарифы"
-      sub2_en: "Billing • Plans"
+      sub1_ru: "Оригинал / форк (.env)"
+      sub1_en: "Original / Fork (.env)"
+      sub2_ru: "Автодеплой и тюнинг"
+      sub2_en: "Auto-Deploy & Tuning"
       color: "green"
     - tag_ru: "03 • ЯДРО"
       tag_en: "03 • CORE"
@@ -128,6 +129,26 @@ architecture:
       sub2_en: "RU / EU / US Cluster"
       color: "accent"
 
+# ------------------------------------------------------------------------------
+# ФИНАЛЬНЫЙ БАННЕР ПЕРЕД ФУТЕРОМ
+# ------------------------------------------------------------------------------
+cta:
+  badge_ru: "DONMATTEO-SHOP • ЛИЦЕНЗИИ И ПОДДЕРЖКА"
+  badge_en: "DONMATTEO-SHOP • LICENSES & SUPPORT"
+  title_ru: "Готовые автоустановщики под продакшен"
+  title_en: "Production-Ready Server Auto-Installers"
+  points_ru:
+    - "Полная настройка серверов"
+    - "Оригинал и любые форки (.env)"
+    - "Поддержка в Shop (сайт и бот)"
+  points_en:
+    - "Full Server Provisioning"
+    - "Original & Any Fork (.env)"
+    - "Support in Shop (Web & Bot)"
+  btn_ru: "ОТКРЫТЬ SHOP ↗"
+  btn_en: "OPEN SHOP ↗"
+  url: "https://reshala-app-portal.ru/"
+
 # Локальный SVG-виджет технологий (без внешних сервисов)
 tech_stack:
   - "Go"
@@ -143,24 +164,13 @@ tech_stack:
   - "Remnawave"
   - "Xray"
 
-# Автоматический подсчёт по байтам кода (публичные + приватные репы).
-# Если захотите задать вручную — просто впишите пары "Go: 40" вместо "auto".
+# Автоматический подсчёт по байтам кода (публичные + приватные репы)
 core_languages: auto
 
-# Настройка показа приватных реп в терминале (если добавите PRIVATE_STATS_TOKEN)
 activity_settings:
-  show_private_names: false   # false = показывать как "private-core", true = реальное имя репы
+  show_private_names: false
 
-# Ручные записи об обновлениях приватного ядра в терминале (можно очистить или дополнять)
 manual_log: []
-  #- date: "09.12"
-  #  repo: "DonMatteo-Panel"
-  #  msg_ru: "Обновлён автоустановщик Remnawave-панели под продакшен"
-  #  msg_en: "Updated production Remnawave panel auto-installer"
-  #- date: "05.12"
-  #  repo: "Bedolaga-Fork"
-  #  msg_ru: "Оптимизирован веб-кабинет и бот автовыдачи подписок"
-  #  msg_en: "Optimized web cabinet & automated subscription bot"
 
 # ------------------------------------------------------------------------------
 # 1. СОБСТВЕННЫЕ ПУБЛИЧНЫЕ ПРОЕКТЫ
@@ -184,17 +194,20 @@ shop_private:
     match: ["cabinet", "portal", "web"]
     scope_ru: "Веб / Бот • TS + Python"
     scope_en: "Web / Bot • TS + Python"
-    access_ru: "КОММЕРЧЕСКИЙ"
-    access_en: "COMMERCIAL"
-    url: "https://reshala-app-portal.ru"
-    desc_ru: "Личный форк веб-кабинета и бота Bedolaga с глубокой переработкой — практически переписан с нуля"
-    desc_en: "Personal fork of Bedolaga web dashboard and bot with extensive modifications, rebuilt from the ground up"
+    access_ru: "ВНУТРЕННИЙ ФОРК"
+    access_en: "INTERNAL ONLY"
+    cta_ru: "НЕ ПРОДАЁТСЯ • FAQ ↓"
+    cta_en: "NOT FOR SALE • FAQ ↓"
+    url_ru: "#-быстрый-старт-и-faq"
+    url_en: "#-quick-start--faq"
+    desc_ru: "Личный форк веб-кабинета и бота Bedolaga с глубокой переработкой — используется только внутри, не продаётся и не распространяется"
+    desc_en: "Personal fork of Bedolaga web cabinet and bot rebuilt from the ground up — strictly internal, not sold or distributed"
   - name: "DonMatteo Panel Remnawave"
     match: ["panel"]
     scope_ru: "VPN / Панель Remnawave • Go + Shell"
     scope_en: "VPN / Panel Remnawave • Go + Shell"
-    access_ru: "ПРИВАТНОЕ ЯДРО"
-    access_en: "PRIVATE CORE"
+    access_ru: "АВТОУСТАНОВЩИК"
+    access_en: "AUTO-INSTALLER"
     url: "https://reshala-app-portal.ru"
     desc_ru: "Собственная разработка полной автоматической установки и настройки всего сервера для продакшена Remnawave"
     desc_en: "In-house fully automated installation and complete production server setup for Remnawave panel"
@@ -202,8 +215,8 @@ shop_private:
     match: ["node"]
     scope_ru: "Инфраструктура • Go + Shell"
     scope_en: "Infrastructure • Go + Shell"
-    access_ru: "ПРИВАТНОЕ ЯДРО"
-    access_en: "PRIVATE CORE"
+    access_ru: "АВТОУСТАНОВЩИК"
+    access_en: "AUTO-INSTALLER"
     url: "https://reshala-app-portal.ru"
     desc_ru: "Автоматическое развёртывание, обслуживание VPN-нод и полная настройка серверов под продакшен"
     desc_en: "Automated deployment and maintenance of VPN nodes with full production server configuration"
@@ -211,11 +224,11 @@ shop_private:
     match: ["bedolaga", "bot"]
     scope_ru: "Веб / Бот • Go + Shell"
     scope_en: "Web / Bot • Go + Shell"
-    access_ru: "ПРИВАТНОЕ ЯДРО"
-    access_en: "PRIVATE CORE"
+    access_ru: "АВТОУСТАНОВЩИК"
+    access_en: "AUTO-INSTALLER"
     url: "https://reshala-app-portal.ru"
-    desc_ru: "Полностью автоматическая установка и настройка бота, веб-кабинета Bedolaga и всей серверной части"
-    desc_en: "Fully automated installation and configuration of Bedolaga bot, web cabinet, and server infrastructure"
+    desc_ru: "Автоустановщик бота и кабинета с полной настройкой сервера: поддерживает оригинал и любой форк через указание репозитория и ветки в .env"
+    desc_en: "Production auto-installer for Bedolaga bot & web cabinet: deploys original or any custom/3rd-party fork by setting repo & branch in .env"
   - name: "MyRemnawave & Skaner"
     match: ["myremnawave", "skaner", "scanner"]
     scope_ru: "Remnawave • Shell + Python"
@@ -230,18 +243,22 @@ shop_private:
 # БЫСТРЫЙ СТАРТ И FAQ
 # ------------------------------------------------------------------------------
 faq:
-  - q_ru: "🚀 Как получить доступ к автоустановщикам и приватному ядру?"
-    q_en: "🚀 How do I get access to the auto-installers and private core?"
-    a_ru: "Все коммерческие продукты, лицензии и актуальные сборки доступны в **[Личном кабинете](https://reshala-app-portal.ru/)** и **[Telegram-Магазине](https://t.me/DonMatteoEcoSystem_bot)**."
-    a_en: "All commercial modules, licenses, and latest builds are available via the **[Client Portal](https://reshala-app-portal.ru/)** and **[Telegram Shop](https://t.me/DonMatteoEcoSystem_bot)**."
-  - q_ru: "⚡ Чем приватное ядро отличается от старого публичного репозитория?"
-    q_en: "⚡ How does the private core differ from the legacy public repo?"
-    a_ru: "Старый `Reshala-Remnawave-Bedolaga` переведён в архив. Вся актуальная разработка разделена на независимые продакшен-модули на Go/Shell/TS: отдельный автоустановщик панели, деплой VPN-нод и глубоко переработанный форк бота + кабинета Bedolaga."
-    a_en: "The legacy `Reshala-Remnawave-Bedolaga` repo is archived. Active development is split into independent Go/Shell/TS production modules: dedicated panel installer, VPN node deployer, and a rebuilt Bedolaga bot + web cabinet."
-  - q_ru: "💬 Куда обращаться за поддержкой, обновлениями и по вопросам сотрудничества?"
-    q_en: "💬 Where can I get support, release news, or discuss partnerships?"
-    a_ru: "Все свежие релизы, обсуждения и связь с командой находятся в официальной **[Группе Telegram](https://t.me/reshala_prod)**."
-    a_en: "All release announcements, discussions, and direct team contact live in the official **[Telegram Group](https://t.me/reshala_prod)**."
+  - q_ru: "🚀 Что именно доступно в DonMatteo-Shop и как получить доступ?"
+    q_en: "🚀 What is available in DonMatteo-Shop and how do I get access?"
+    a_ru: "В **[DonMatteo-Shop](https://reshala-app-portal.ru/)** и **[Telegram-Магазине](https://t.me/DonMatteoEcoSystem_bot)** доступны продакшен-автоустановщики с полной настройкой серверов: **панель Remnawave**, **VPN-ноды** и **автоустановщик бота + веб-кабинета Bedolaga**."
+    a_en: "**[DonMatteo-Shop](https://reshala-app-portal.ru/)** and the **[Telegram Shop](https://t.me/DonMatteoEcoSystem_bot)** provide production auto-installers with complete server provisioning: **Remnawave Panel**, **VPN Nodes**, and the **Bedolaga Bot + Web Cabinet Installer**."
+  - q_ru: "🔧 Продаётся ли ваш личный форк бота и кабинета Bedolaga?"
+    q_en: "🔧 Do you sell or distribute your personal fork of Bedolaga bot & cabinet?"
+    a_ru: "**Нет.** Наш личный форк `Bot+Cabinet (forks Bedolaga)` используется исключительно внутри экосистемы и **не продаётся и не распространяется**. Вместо этого мы предлагаем автоустановщик с полной настройкой сервера под продакшен, который умеет разворачивать **как оригинальный Bedolaga, так и ваш собственный или любой сторонний форк** — достаточно указать нужный репозиторий и ветку в конфигураторе `.env`."
+    a_en: "**No.** Our personal `Bot+Cabinet (forks Bedolaga)` fork is strictly internal and **not sold or distributed**. Instead, we offer a full production auto-installer that deploys **either the original Bedolaga or your own / any third-party fork** simply by specifying the repository URL and branch in the `.env` configurator."
+  - q_ru: "⚡ Чем актуальные автоустановщики отличаются от старого Reshala-Remnawave-Bedolaga?"
+    q_en: "⚡ How do the current auto-installers differ from legacy Reshala-Remnawave-Bedolaga?"
+    a_ru: "Старый публичный скрипт `Reshala-Remnawave-Bedolaga` переведён в архив. Вся актуальная разработка разделена на независимые продакшен-инструменты на Go/Shell для каждого узла: отдельный деплой панели, нод и связки бота с веб-кабинетом."
+    a_en: "The legacy `Reshala-Remnawave-Bedolaga` repo is archived. Active development is split into independent Go/Shell production tools for each component: dedicated panel, VPN node, and bot + web cabinet installers."
+  - q_ru: "💬 Где осуществляется техническая поддержка и где следить за обновлениями?"
+    q_en: "💬 Where do I get technical support and follow updates?"
+    a_ru: "Вся техническая поддержка осуществляется **напрямую в DonMatteo-Shop** — как на **[сайте](https://reshala-app-portal.ru/)**, так и в **[Telegram-боте](https://t.me/DonMatteoEcoSystem_bot)**. Анонсы обновлений и новости сообщества публикуются в **[Группе Telegram](https://t.me/reshala_prod)**."
+    a_en: "All technical support is handled **directly inside DonMatteo-Shop** — both on the **[website](https://reshala-app-portal.ru/)** and inside the **[Telegram Bot](https://t.me/DonMatteoEcoSystem_bot)**. Release news and announcements are posted in our **[Telegram Group](https://t.me/reshala_prod)**."
 
 # ------------------------------------------------------------------------------
 # 3. ДОРАБОТАННЫЕ ФОРКИ
