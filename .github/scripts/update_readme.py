@@ -1639,13 +1639,16 @@ def generate_roadmap_card(idx: int, item: dict, t: dict, lang: str, mode: str) -
 
     progress = item.get("progress")
     bottom_left_svg = ""
-    if isinstance(progress, (int, float)) and 0 < progress <= 100:
+    if isinstance(progress, (int, float)) and not isinstance(progress, bool) and 0 <= progress <= 100:
         pct = int(round(progress))
-        fill_w = max(6, round(124 * (pct / 100)))
+        bar_fill = (
+            f'<rect x="20" y="149" width="{max(6, round(146 * (pct / 100)))}" height="8" rx="4" fill="{col}"/>'
+            if pct > 0 else ""
+        )
         bottom_left_svg = (
-            f'<rect x="20" y="149" width="124" height="7" rx="3.5" fill="{t["border"]}"/>'
-            f'<rect x="20" y="149" width="{fill_w}" height="7" rx="3.5" fill="{col}"/>'
-            f'<text x="152" y="156.5" fill="{col}" font-family="Consolas, monospace" font-size="11.5" font-weight="700">{pct}%</text>'
+            f'<rect x="20" y="149" width="146" height="8" rx="4" fill="{t["border"]}"/>'
+            f'{bar_fill}'
+            f'<text x="174" y="157" fill="{col}" font-family="Consolas, monospace" font-size="11.5" font-weight="700">{pct}%</text>'
         )
     else:
         eta = item.get(f"eta_{lang}") or item.get("eta") or ""
