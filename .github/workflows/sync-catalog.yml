@@ -28,29 +28,23 @@ on:
           - "auto"
           - "manual"
       announcement_text_ru:
-        description: "📢 Текст баннера (RU, оставить пустым чтобы не менять)"
+        description: "📢 Текст баннера (RU, пусто — не менять)"
         type: string
         default: ""
       announcement_text_en:
-        description: "📢 Текст баннера (EN, оставить пустым чтобы не менять)"
+        description: "📢 Текст баннера (EN, пусто — не менять)"
         type: string
         default: ""
       announcement_expires:
-        description: "⏳ Срок действия баннера (YYYY-MM-DD или 'clear')"
+        description: "⏳ Срок баннера (YYYY-MM-DD или 'clear')"
         type: string
         default: ""
-      roadmap_item:
-        description: "🗺️ Обновить карточку Дорожной карты (номер по порядку)"
-        type: choice
-        default: "none"
-        options:
-          - "none"
-          - "1"
-          - "2"
-          - "3"
-          - "4"
-      roadmap_status:
-        description: "🗺️ Новый статус выбранной карточки Дорожной карты"
+      roadmap_1_progress:
+        description: "🗺️ План 1 (Шейпер): прогресс 0-100 или 'clear'"
+        type: string
+        default: ""
+      roadmap_1_status:
+        description: "🗺️ План 1 (Шейпер): статус"
         type: choice
         default: "keep"
         options:
@@ -59,8 +53,22 @@ on:
           - "В РАЗРАБОТКЕ / IN PROGRESS"
           - "ТЕСТИРОВАНИЕ / TESTING"
           - "ГОТОВО / DONE"
-      roadmap_progress:
-        description: "🗺️ Прогресс карточки (0-100 или 'clear' чтобы скрыть шкалу)"
+      roadmap_2_progress:
+        description: "🗺️ План 2 (Shop 1-клик): прогресс 0-100 или 'clear'"
+        type: string
+        default: ""
+      roadmap_2_status:
+        description: "🗺️ План 2 (Shop 1-клик): статус"
+        type: choice
+        default: "keep"
+        options:
+          - "keep"
+          - "В ПЛАНАХ / UPCOMING"
+          - "В РАЗРАБОТКЕ / IN PROGRESS"
+          - "ТЕСТИРОВАНИЕ / TESTING"
+          - "ГОТОВО / DONE"
+      roadmap_extra:
+        description: "🗺️ Прогресс др. планов (напр. 3=50, 4=clear)"
         type: string
         default: ""
 
@@ -95,9 +103,11 @@ jobs:
           IN_ANN_RU: ${{ inputs.announcement_text_ru }}
           IN_ANN_EN: ${{ inputs.announcement_text_en }}
           IN_ANN_EXP: ${{ inputs.announcement_expires }}
-          IN_RM_ITEM: ${{ inputs.roadmap_item }}
-          IN_RM_STATUS: ${{ inputs.roadmap_status }}
-          IN_RM_PROG: ${{ inputs.roadmap_progress }}
+          IN_RM1_PROG: ${{ inputs.roadmap_1_progress }}
+          IN_RM1_STATUS: ${{ inputs.roadmap_1_status }}
+          IN_RM2_PROG: ${{ inputs.roadmap_2_progress }}
+          IN_RM2_STATUS: ${{ inputs.roadmap_2_status }}
+          IN_RM_EXTRA: ${{ inputs.roadmap_extra }}
         run: |
           python - << 'EOF'
           import os
@@ -111,11 +121,13 @@ jobs:
               data = yaml.load(f)
 
           changed = False
+          applied = []
 
           theme = os.getenv("IN_THEME", "keep").strip()
           if theme and theme != "keep":
               data["theme"] = theme
               changed = True
+              applied.append(f"theme={theme}")
 
           ann = data.get("announcement")
           if isinstance(ann, dict):
@@ -127,45 +139,65 @@ jobs:
               if ann_mode and ann_mode != "keep":
                   ann["mode"] = ann_mode
                   changed = True
+                  applied.append(f"ann.mode={ann_mode}")
               if ann_ru:
                   ann["text_ru"] = ann_ru
                   if ann_mode == "keep":
                       ann["mode"] = "manual"
                   changed = True
+                  applied.append("ann.text_ru")
               if ann_en:
                   ann["text_en"] = ann_en
                   if ann_mode == "keep":
                       ann["mode"] = "manual"
                   changed = True
+                  applied.append("ann.text_en")
               if ann_exp:
                   ann["expires"] = "" if ann_exp.lower() == "clear" else ann_exp
                   changed = True
+                  applied.append(f"ann.expires={ann['expires']}")
 
-          rm_item = os.getenv("IN_RM_ITEM", "none").strip()
-          rm_list = data.get("roadmap")
-          if rm_item.isdigit() and isinstance(rm_list, list):
-              idx = int(rm_item) - 1
-              if 0 <= idx < len(rm_list):
-                  card = rm_list[idx]
-                  rm_status = os.getenv("IN_RM_STATUS", "keep").strip()
-                  if rm_status and rm_status != "keep" and " / " in rm_status:
-                      st_ru, st_en = rm_status.split(" / ", 1)
-                      card["status_ru"] = st_ru.strip()
-                      card["status_en"] = st_en.strip()
+          def update_roadmap_card(rm_list, idx, prog_val, status_val):
+              nonlocal changed
+              if not isinstance(rm_list, list) or not (0 <= idx < len(rm_list)):
+                  return
+              card = rm_list[idx]
+              if status_val and status_val != "keep" and " / " in status_val:
+                  st_ru, st_en = status_val.split(" / ", 1)
+                  card["status_ru"] = st_ru.strip()
+                  card["status_en"] = st_en.strip()
+                  changed = True
+                  applied.append(f"plan[{idx+1}].status={st_ru.strip()}")
+              p = (prog_val or "").strip().rstrip("%")
+              if p:
+                  if p.lower() == "clear":
+                      card.pop("progress", None)
                       changed = True
-                  rm_prog = os.getenv("IN_RM_PROG", "").strip()
-                  if rm_prog:
-                      if rm_prog.lower() == "clear":
-                          card.pop("progress", None)
-                          changed = True
-                      elif rm_prog.isdigit():
-                          card["progress"] = max(0, min(100, int(rm_prog)))
-                          changed = True
+                      applied.append(f"plan[{idx+1}].progress=clear")
+                  elif p.isdigit():
+                      val = max(0, min(100, int(p)))
+                      card["progress"] = val
+                      changed = True
+                      applied.append(f"plan[{idx+1}].progress={val}%")
+
+          rm_list = data.get("roadmap")
+          update_roadmap_card(rm_list, 0, os.getenv("IN_RM1_PROG", ""), os.getenv("IN_RM1_STATUS", "keep"))
+          update_roadmap_card(rm_list, 1, os.getenv("IN_RM2_PROG", ""), os.getenv("IN_RM2_STATUS", "keep"))
+
+          extra = os.getenv("IN_RM_EXTRA", "").strip()
+          if extra and isinstance(rm_list, list):
+              for part in extra.split(","):
+                  if "=" in part:
+                      k, v = part.split("=", 1)
+                      if k.strip().isdigit():
+                          update_roadmap_card(rm_list, int(k.strip()) - 1, v.strip(), "keep")
 
           if changed:
               with open("catalog.yml", "w", encoding="utf-8") as f:
                   yaml.dump(data, f)
-              print("[panel] catalog.yml updated via control panel")
+              print(f"[panel] catalog.yml updated: {', '.join(applied)}")
+          else:
+              print("[panel] no input changes requested")
 
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               out.write(f"config_changed={'true' if changed else 'false'}\n")
