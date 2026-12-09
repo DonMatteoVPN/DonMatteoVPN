@@ -100,6 +100,7 @@ I18N = {
         "nav_arch": ("🔗 Архитектура", "#-архитектура-экосистемы"),
         "nav_own": ("🚀 Проекты", "#-свои-публичные-проекты"),
         "nav_private": ("⚡ Ядро", "#-приватное-ядро-экосистемы"),
+        "nav_roadmap": ("🗺️ Планы", "#-дорожная-карта-и-планы"),
         "nav_faq": ("❓ FAQ", "#-быстрый-старт-и-faq"),
         "nav_forks": ("🍴 Форки", "#-доработанные-форки"),
         "nav_archive": ("📦 Архив", "#-архив-и-неподдерживаемые-проекты"),
@@ -109,6 +110,8 @@ I18N = {
         "sec_arch": "### 🔗 Архитектура экосистемы",
         "sec_own": ("Свои публичные проекты", "Авторские открытые репозитории (архивные помечаются автоматически, сортировка по активности и ★):"),
         "sec_private": ("Приватное ядро экосистемы", "Автоустановщики серверов под продакшен и закрытые модули экосистемы DonMatteo:"),
+        "sec_roadmap": ("Дорожная карта и планы", "Ближайшие обновления экосистемы DonMatteo — развитие нод и централизация управления:"),
+        "roadmap_cta": "ПОДРОБНЕЕ ↗",
         "sec_faq": "### ❓ Быстрый старт и FAQ",
         "sec_forks": ("Доработанные форки", "Только те форки, в которые вносились изменения (сортировка по активности и ★):"),
         "sec_archive": "### 📦 Архив и неподдерживаемые проекты",
@@ -139,6 +142,7 @@ I18N = {
         "nav_arch": ("🔗 Architecture", "#-ecosystem-architecture"),
         "nav_own": ("🚀 Projects", "#-own-public-projects"),
         "nav_private": ("⚡ Core", "#-private-ecosystem-core"),
+        "nav_roadmap": ("🗺️ Roadmap", "#-roadmap--upcoming-plans"),
         "nav_faq": ("❓ FAQ", "#-quick-start--faq"),
         "nav_forks": ("🍴 Forks", "#-customized-forks"),
         "nav_archive": ("📦 Archive", "#-archive--deprecated"),
@@ -148,6 +152,8 @@ I18N = {
         "sec_arch": "### 🔗 Ecosystem Architecture",
         "sec_own": ("Own Public Projects", "Original public repositories (archived ones are tagged automatically, sorted by activity & ★):"),
         "sec_private": ("Private Ecosystem Core", "Production server auto-installers and closed-source DonMatteo ecosystem modules:"),
+        "sec_roadmap": ("Roadmap & Upcoming Plans", "Upcoming DonMatteo ecosystem upgrades — smarter VPN nodes and centralized 1-click control:"),
+        "roadmap_cta": "DETAILS ↗",
         "sec_faq": "### ❓ Quick Start & FAQ",
         "sec_forks": ("Customized Forks", "Only forks with real modifications (sorted by activity & ★):"),
         "sec_archive": "### 📦 Archive & Deprecated",
@@ -1473,6 +1479,80 @@ def generate_private_card(idx: int, item: dict, live_meta: dict, t: dict, lang: 
         f.write(svg)
     return base
 
+def generate_roadmap_card(idx: int, item: dict, t: dict, lang: str, mode: str) -> str:
+    base = f"roadmap_{idx}_{lang}"
+    out_path = f"assets/{base}_{mode}.svg"
+    palette = [t["primary"], t["green"], t["secondary"], t["accent"]]
+    c_key = str(item.get("color") or "").strip()
+    col = t.get(c_key, c_key) if c_key else palette[idx % len(palette)]
+    delay = round((idx % 4) * 0.6, 1)
+
+    title = html.escape(item.get(f"title_{lang}") or item.get("title") or "Milestone")
+    scope = html.escape(item.get(f"scope_{lang}") or item.get("scope") or "ROADMAP")
+    status = html.escape(item.get(f"status_{lang}") or item.get("status") or ("В ПЛАНАХ" if lang == "ru" else "PLANNED"))
+    cta = html.escape(item.get(f"cta_{lang}") or item.get("cta") or I18N[lang]["roadmap_cta"])
+
+    desc_raw = item.get(f"desc_{lang}") or item.get("desc") or ""
+    lines, fsize, lstep, y0 = wrap_card_desc(desc_raw)
+    desc_svg = "".join(
+        f'<text x="20" y="{y0 + i * lstep}" fill="{t["text_sub"]}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="{fsize}">{html.escape(ln)}</text>'
+        for i, ln in enumerate(lines)
+    )
+
+    progress = item.get("progress")
+    bottom_left_svg = ""
+    if isinstance(progress, (int, float)) and 0 < progress <= 100:
+        pct = int(round(progress))
+        fill_w = max(6, round(124 * (pct / 100)))
+        bottom_left_svg = (
+            f'<rect x="20" y="149" width="124" height="7" rx="3.5" fill="{t["border"]}"/>'
+            f'<rect x="20" y="149" width="{fill_w}" height="7" rx="3.5" fill="{col}"/>'
+            f'<text x="152" y="156.5" fill="{col}" font-family="Consolas, monospace" font-size="11.5" font-weight="700">{pct}%</text>'
+        )
+    else:
+        eta = item.get(f"eta_{lang}") or item.get("eta") or ""
+        if eta:
+            bottom_left_svg = (
+                f'<circle cx="24" cy="153" r="3.2" fill="{col}" opacity="0.85"/>'
+                f'<text x="35" y="157" fill="{t["text_muted"]}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">{html.escape(str(eta))}</text>'
+            )
+
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="440" height="176" viewBox="0 0 440 176" fill="none">
+  <style>
+    @keyframes rmPulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+    @keyframes rmScan {{ 0% {{ transform: translateX(-120px); opacity: 0; }} 20% {{ opacity: 0.85; }} 80% {{ opacity: 0.85; }} 100% {{ transform: translateX(440px); opacity: 0; }} }}
+    .rmdot {{ animation: rmPulse 2.0s ease-in-out infinite {delay}s; }}
+    .rmscan {{ animation: rmScan 5.0s linear infinite {delay}s; }}
+  </style>
+  <defs>
+    <radialGradient id="rmg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(410 15) rotate(135) scale(210 145)">
+      <stop offset="0%" stop-color="{col}" stop-opacity="{t['glow_op']}"/><stop offset="100%" stop-color="{col}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rmsg" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{col}" stop-opacity="0"/><stop offset="50%" stop-color="{col}" stop-opacity="1"/><stop offset="100%" stop-color="{col}" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="rmClip"><rect width="440" height="176" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#rmClip)">
+    <rect width="440" height="176" fill="{t['card_bg']}"/>
+    <rect width="440" height="176" fill="url(#rmg)"/>
+    <rect class="rmscan" x="0" y="0" width="120" height="2" fill="url(#rmsg)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="438.5" height="174.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
+  <rect x="0" y="24" width="3.5" height="128" rx="1.75" fill="{col}"/>
+  <text x="20" y="31" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="11" font-weight="700">{scope}</text>
+  <rect x="292" y="16" width="130" height="21" rx="10.5" fill="{col}" fill-opacity="0.14" stroke="{col}" stroke-opacity="0.45" stroke-width="1"/>
+  <circle class="rmdot" cx="304" cy="26.5" r="3" fill="{col}"/>
+  <text x="362" y="30" text-anchor="middle" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="9.5" font-weight="800">{status}</text>
+  <text x="20" y="61" fill="{t['text_main']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17.5" font-weight="800">{title}</text>
+  {desc_svg}
+  {bottom_left_svg}
+  <text x="420" y="157" text-anchor="end" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">{cta}</text>
+</svg>'''
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(svg)
+    return base
+
 
 def generate_tech_stack_svg(tech_cfg, t: dict, lang: str, mode: str):
     out_path = f"assets/stack_{lang}_{mode}.svg"
@@ -1733,6 +1813,7 @@ def build_nav(display: dict, lang: str) -> str:
     for key, nav_key in [
         ("showcase_cards", "nav_cards"), ("architecture", "nav_arch"),
         ("own_projects", "nav_own"), ("shop_private", "nav_private"),
+        ("roadmap", "nav_roadmap"),
         ("faq", "nav_faq"), ("forks", "nav_forks"),
         ("archive", "nav_archive"), ("terminal_log", "nav_term"),
         ("telemetry", "nav_telemetry"),
@@ -1849,6 +1930,28 @@ def build_shop_private_section(items, priv_card_meta: dict, links: dict, theme_p
 {chr(10).join(cards_html)}
 </div>"""
 
+def build_roadmap_section(items: list, links: dict, theme_pair: dict, lang: str) -> str:
+    if not items:
+        return ""
+    txt = I18N[lang]
+    title, subtitle = txt["sec_roadmap"]
+    default_url = links.get("cabinet_url", "https://reshala-app-portal.ru/")
+    cards_html = []
+    for idx, item in enumerate(items):
+        for mode in ("dark", "light"):
+            base = generate_roadmap_card(idx, item, theme_pair[mode], lang, mode)
+        target_url = html.escape(item.get(f"url_{lang}") or item.get("url") or default_url)
+        alt_txt = item.get(f"title_{lang}") or item.get("title") or "Roadmap"
+        cards_html.append(f'  <a href="{target_url}">{picture_tag(base, "405", alt_txt)}</a>')
+
+    return f"""{divider_block(lang)}
+### 🗺️ {title}
+
+> {subtitle}
+
+<div align="center">
+{chr(10).join(cards_html)}
+</div>"""
 
 def build_faq_section(faq_items: list, lang: str) -> str:
     if not faq_items:
@@ -1988,6 +2091,11 @@ def render_page(cfg, profile, repos, priv_count, priv_card_meta, contrib_stats, 
 
     if display.get("shop_private", True) and cfg.get("shop_private"):
         parts.append(build_shop_private_section(cfg["shop_private"], priv_card_meta, links, theme_pair, lang))
+
+    if display.get("roadmap", True) and cfg.get("roadmap"):
+        sec_rm = build_roadmap_section(cfg["roadmap"], links, theme_pair, lang)
+        if sec_rm:
+            parts.append(sec_rm)
 
     if display.get("faq", True) and cfg.get("faq"):
         sec_faq = build_faq_section(cfg["faq"], lang)
