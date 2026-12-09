@@ -842,6 +842,47 @@ def generate_hero_svg(hero_cfg: dict, counts: dict, t: dict, lang: str, mode: st
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(svg)
 
+def resolve_announcement(ann_cfg: dict, log_entries: list) -> dict:
+    res = dict(ann_cfg or {})
+    if str(res.get("mode", "manual")).lower() != "auto" or not log_entries:
+        return res
+
+    excludes = [str(x).strip().lower() for x in (res.get("exclude") or []) if str(x).strip()]
+    candidates = [
+        e for e in log_entries
+        if not any(ex in (e.get("repo") or "").lower() for ex in excludes)
+    ] or list(log_entries)
+
+    top = candidates[0]
+    date_str = top.get("date") or ""
+    b_raw = str(top.get("badge_ru") or "").strip()
+    is_release = bool(b_raw) and any(ch.isdigit() for ch in b_raw) and not b_raw.startswith(("+", "★"))
+
+    same_day = [e for e in candidates if e.get("date") == date_str]
+
+    if is_release:
+        res["badge_ru"] = b_raw[:10]
+        res["badge_en"] = b_raw[:10]
+        res["text_ru"] = f"{top['repo']}: {top['msg_ru']} ({date_str})"
+        res["text_en"] = f"{top['repo']}: {top['msg_en']} ({date_str})"
+    elif len(same_day) >= 2:
+        short_names = []
+        for e in same_day[:3]:
+            nm = e["repo"].split(" (")[0].strip()
+            if nm not in short_names:
+                short_names.append(nm)
+        names_str = ", ".join(short_names)
+        res["badge_ru"] = f"UPD {date_str}" if date_str else "АПДЕЙТ"
+        res["badge_en"] = f"UPD {date_str}" if date_str else "UPDATE"
+        res["text_ru"] = f"Обновлены {names_str}: {top['msg_ru']}"
+        res["text_en"] = f"Updated {names_str}: {top['msg_en']}"
+    else:
+        res["badge_ru"] = f"UPD {date_str}" if date_str else "АПДЕЙТ"
+        res["badge_en"] = f"UPD {date_str}" if date_str else "UPDATE"
+        res["text_ru"] = f"{top['repo']} — {top['msg_ru']}"
+        res["text_en"] = f"{top['repo']} — {top['msg_en']}"
+
+    return res
 
 def generate_announcement_svg(ann_cfg: dict, t: dict, lang: str, mode: str):
     out_path = f"assets/news_{lang}_{mode}.svg"
@@ -1907,9 +1948,10 @@ def render_page(cfg, profile, repos, priv_count, priv_card_meta, contrib_stats, 
     ]
 
     if ann_cfg.get("enabled", False):
+        eff_ann = resolve_announcement(ann_cfg, log_entries)
         for mode in ("dark", "light"):
-            generate_announcement_svg(ann_cfg, theme_pair[mode], lang, mode)
-        ann_url = html.escape(ann_cfg.get("url") or cabinet_url)
+            generate_announcement_svg(eff_ann, theme_pair[mode], lang, mode)
+        ann_url = html.escape(eff_ann.get("url") or cabinet_url)
         parts.append(f'<div align="center">\n  <a href="{ann_url}">{picture_tag(f"news_{lang}", "100%", "Announcement")}</a>\n</div>')
 
     if display.get("live_status", True) and status_res:
@@ -2000,7 +2042,8 @@ def main():
     auto_langs = fetch_language_bytes(repos, priv_repos)
     priv_card_meta, priv_log_entries = collect_private_telemetry(priv_repos, cfg)
     status_res = check_services_and_history(cfg.get("status_checks", [])) if cfg.get("display", {}).get("live_status", True) else []
-    log_entries = fetch_activity_log(repos, priv_log_entries, cfg, limit=5) if cfg.get("display", {}).get("terminal_log", True) else []
+    need_log = cfg.get("display", {}).get("terminal_log", True) or (cfg.get("announcement") or {}).get("enabled", False)
+    log_entries = fetch_activity_log(repos, priv_log_entries, cfg, limit=5) if need_log else []
 
     counts = {
         "own": len(cfg.get("own_projects", [])),
