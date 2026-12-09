@@ -22,6 +22,7 @@ hero:
 announcement:
   enabled: true
   mode: "auto"
+  expires: ""                   # Дата автовозврата в auto (YYYY-MM-DD по МСК), если mode: "manual"
   exclude: ["forks Bedolaga"]   # Не выносить внутренний форк в верхний баннер
   badge_ru: "НОВОСТИ"
   badge_en: "UPDATE"
@@ -239,6 +240,16 @@ activity_settings:
   show_private_names: false
 
 manual_log: []
+
+# ------------------------------------------------------------------------------
+# 0. АВТОПОДХВАТ НОВЫХ ПУБЛИЧНЫХ РЕПОЗИТОРИЕВ
+# ------------------------------------------------------------------------------
+discovery:
+  auto_discover: true
+  ignore_repos:
+    - "Claude-Guardian"
+    - "avito-watch"
+    - "censorcheck"
 
 # ------------------------------------------------------------------------------
 # 1. СОБСТВЕННЫЕ ПУБЛИЧНЫЕ ПРОЕКТЫ
