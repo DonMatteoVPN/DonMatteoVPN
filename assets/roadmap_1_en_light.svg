@@ -27,6 +27,6 @@
   <text x="362" y="30" text-anchor="middle" fill="#059669" font-family="Segoe UI, Consolas, sans-serif" font-size="9.5" font-weight="800">UPCOMING</text>
   <text x="20" y="61" fill="#0f172a" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17.5" font-weight="800">1-Click Updates &amp; Renewals</text>
   <text x="20" y="88" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">Centralized control from DonMatteo-Shop portal:</text><text x="20" y="105" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">update agents and renew licenses in 1 click</text><text x="20" y="122" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">without manually uploading files to each server</text>
-  <circle cx="24" cy="153" r="3.2" fill="#059669" opacity="0.85"/><text x="35" y="157" fill="#64748b" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">DonMatteo-Shop Portal</text>
+  <rect x="20" y="149" width="146" height="8" rx="4" fill="#cbd5e1"/><text x="174" y="157" fill="#059669" font-family="Consolas, monospace" font-size="11.5" font-weight="700">0%</text>
   <text x="420" y="157" text-anchor="end" fill="#059669" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">DONMATTEO-SHOP ↗</text>
 </svg>
