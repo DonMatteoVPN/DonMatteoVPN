@@ -1,0 +1,115 @@
+{
+  "priv_count": 6,
+  "priv_card_meta": {
+    "donmatteo-bot (bedolaga)": {
+      "iso_ts": "2026-12-07T21:05:20Z",
+      "date_short": "07.12",
+      "release_tag": "v2.5.48",
+      "is_fresh": true
+    },
+    "bot+cabinet (forks bedolaga)": {
+      "iso_ts": "2026-10-22T16:16:18Z",
+      "date_short": "22.10",
+      "release_tag": "cab-1.82.1-premail-stable",
+      "is_fresh": false
+    },
+    "donmatteo-panel (remnawave)": {
+      "iso_ts": "2026-12-04T09:29:20Z",
+      "date_short": "04.12",
+      "release_tag": "v2.3.35",
+      "is_fresh": true
+    },
+    "donmatteo-node (remnawave)": {
+      "iso_ts": "2026-12-04T09:22:35Z",
+      "date_short": "04.12",
+      "release_tag": "v2.5.47",
+      "is_fresh": true
+    }
+  },
+  "priv_log_entries": [
+    {
+      "ts": "2026-12-07T21:05:20Z",
+      "date": "07.12",
+      "repo": "donmatteo-bot (Bedolaga)",
+      "lang": "Go",
+      "is_private": true,
+      "msg_ru": "исправления и повышение стабильности",
+      "msg_en": "bugfixes & stability improvements",
+      "badge_ru": "v2.5.48",
+      "badge_en": "v2.5.48"
+    },
+    {
+      "ts": "2026-10-22T16:16:18Z",
+      "date": "22.10",
+      "repo": "Bot+Cabinet (forks Bedolaga)",
+      "lang": "TypeScript",
+      "is_private": true,
+      "msg_ru": "развитие внутреннего форка бота и кабинета",
+      "msg_en": "internal bot & web cabinet upgrades",
+      "badge_ru": "cab-1.82.1-",
+      "badge_en": "cab-1.82.1-"
+    },
+    {
+      "ts": "2026-10-27T20:52:20Z",
+      "date": "27.10",
+      "repo": "donmatteo-bot (Bedolaga)",
+      "lang": "Python",
+      "is_private": true,
+      "msg_ru": "исправления и повышение стабильности",
+      "msg_en": "bugfixes & stability improvements",
+      "badge_ru": "bot-5.2.1-p",
+      "badge_en": "bot-5.2.1-p"
+    },
+    {
+      "ts": "2026-12-04T09:29:20Z",
+      "date": "04.12",
+      "repo": "donmatteo-panel (Remnawave)",
+      "lang": "Go",
+      "is_private": true,
+      "msg_ru": "новые функции и доработка ядра",
+      "msg_en": "new features & core enhancements",
+      "badge_ru": "v2.3.35",
+      "badge_en": "v2.3.35"
+    },
+    {
+      "ts": "2026-12-04T09:22:35Z",
+      "date": "04.12",
+      "repo": "donmatteo-node (Remnawave)",
+      "lang": "Shell",
+      "is_private": true,
+      "msg_ru": "новые функции и доработка ядра",
+      "msg_en": "new features & core enhancements",
+      "badge_ru": "v2.5.47",
+      "badge_en": "v2.5.47"
+    },
+    {
+      "ts": "2026-05-11T19:29:32Z",
+      "date": "11.05",
+      "repo": "DonMatteo Private Core",
+      "lang": "Python",
+      "is_private": true,
+      "msg_ru": "исправления и повышение стабильности",
+      "msg_en": "bugfixes & stability improvements",
+      "badge_ru": "+8 комм.",
+      "badge_en": "+8 comm."
+    }
+  ],
+  "auto_langs": {
+    "Go": 1638557,
+    "Shell": 1744411,
+    "Python": 29611045,
+    "Dockerfile": 15631,
+    "TypeScript": 13161771,
+    "CSS": 55563,
+    "HTML": 404559,
+    "JavaScript": 24374,
+    "Makefile": 4330,
+    "Mako": 635,
+    "Standard ML": 302,
+    "C": 10558
+  },
+  "contrib_stats": {
+    "total_year": 590,
+    "streak": 2
+  }
+}
