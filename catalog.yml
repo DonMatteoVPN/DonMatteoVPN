@@ -1,30 +1,17 @@
 # ==============================================================================
 #                 DONMATTEO ECO SYSTEM — ЦЕНТР УПРАВЛЕНИЯ ПРОФИЛЕМ
 # ==============================================================================
-#
 # 📖 БЫСТРАЯ ШПАРГАЛКА ПО РЕДАКТИРОВАНИЮ:
 #
-# 1. КАК СОХРАНИТЬ ИЗМЕНЕНИЯ:
-#    Отредактируйте этот файл прямо на GitHub (кнопка ✏️) и нажмите "Commit changes".
-#    Через ~30 секунд GitHub Action сам пересоберёт README.md и все анимации.
-#
-# 2. КАК СМЕНИТЬ ЦВЕТОВУЮ ТЕМУ:
-#    Поменяйте значение `theme` ниже:
+# 1. СОХРАНЕНИЕ: отредактируйте файл на GitHub (✏️) и нажмите "Commit changes".
+#    Через ~30 секунд Action пересоберёт README.md, все SVG и перекрасит змейку.
+# 2. ТЕМА (`theme`):
 #    - "cyber"   — неоново-синий / фиолетовый (Cyberpunk)
 #    - "emerald" — изумрудно-зелёный (вайб Minecraft / Matrix)
 #    - "crimson" — неоново-красный / оранжевый
-#
-# 3. КАК ВКЛЮЧИТЬ ИЛИ ВЫКЛЮЧИТЬ ЦЕЛЫЙ РАЗДЕЛ:
-#    В блоке `display` поставьте `true` (показать) или `false` (скрыть).
-#    Пункт в верхнем меню исчезнет/появится автоматически.
-#
-# 4. КАК ДОБАВИТЬ НОВЫЙ ПРОЕКТ:
-#    Скопируйте любой блок, начинающийся с `- repo:` (или `- name:` для приватных),
-#    вставьте ниже с таким же отступом (2 пробела) и впишите свои данные.
-#
-# 5. КАК УБРАТЬ СТАРЫЙ ПРОЕКТ:
-#    Просто удалите его 3–4 строки (от `- repo:` до `desc:`).
-#    Если хотите временно скрыть — поставьте символ `#` в начале каждой его строки.
+# 3. БЛОКИ (`display`): `true` — показать, `false` — скрыть.
+# 4. НОВОСТИ (`announcement`): поставьте `enabled: false`, чтобы убрать плашку.
+# 5. ПРОЕКТЫ: добавляйте с отступом 2 пробела; чтобы скрыть — ставьте `#` в начале строк.
 # ==============================================================================
 
 theme: "cyber"
@@ -36,6 +23,33 @@ hero:
   status_ru: "ЭКОСИСТЕМА ОНЛАЙН"
   status_en: "ECOSYSTEM ONLINE"
 
+# ------------------------------------------------------------------------------
+# БАННЕР НОВОСТЕЙ / РЕЛИЗОВ (появляется прямо под шапкой)
+# ------------------------------------------------------------------------------
+announcement:
+  enabled: true           # <--- true = показывать баннер, false = скрыть
+  badge_ru: "НОВОСТИ"
+  badge_en: "UPDATE"
+  text_ru: "Обновлены автоустановщики Remnawave-панели, нод и бота + кабинета Bedolaga"
+  text_en: "Updated auto-installers for Remnawave panel, VPN nodes & Bedolaga bot + cabinet"
+  cta_ru: "ПОДРОБНЕЕ ↗"
+  cta_en: "DETAILS ↗"
+  url: "https://t.me/reshala_prod"
+
+# ------------------------------------------------------------------------------
+# ЖИВОЙ МОНИТОР СТАТУСА СЕРВИСОВ (проверяются каждые 6 часов)
+# ------------------------------------------------------------------------------
+status_checks:
+  - name_ru: "Портал"
+    name_en: "Portal"
+    url: "https://reshala-app-portal.ru/"
+  - name_ru: "Веб-VPN"
+    name_en: "Web VPN"
+    url: "https://webcabinet.donmatteo.monster"
+
+# ------------------------------------------------------------------------------
+# ССЫЛКИ ВЕРХНИХ КНОПОК И КАРТОЧЕК
+# ------------------------------------------------------------------------------
 links:
   cabinet_url: "https://reshala-app-portal.ru/"
   cabinet_label_ru: "Личный кабинет"
@@ -57,15 +71,21 @@ links:
   repos_label_ru: "Все репозитории"
   repos_label_en: "All Repositories"
 
+# ------------------------------------------------------------------------------
+# ВИДИМОСТЬ БЛОКОВ (true = показывать, false = скрыть)
+# ------------------------------------------------------------------------------
 display:
-  top_buttons: true
-  show_web_vpn: false     # <--- Вкл/выкл кнопку "Веб-кабинет VPN" (true / false)
-  showcase_cards: true
-  own_projects: true
-  shop_private: true
-  forks: true
-  archive: true
-  telemetry: true
+  live_status: true       # Живой монитор доступности и пинга сервисов
+  top_buttons: true       # Верхние неоновые кнопки
+  show_web_vpn: false     # <--- Вкл/выкл кнопку "Веб-кабинет VPN"
+  showcase_cards: true    # 4 карточки направлений
+  architecture: true      # Анимированная схема архитектуры экосистемы
+  own_projects: true      # Свои публичные проекты
+  shop_private: true      # Приватное ядро (SVG-карточки)
+  forks: true             # Доработанные форки
+  archive: true           # Архив (свёрнутый список)
+  terminal_log: true      # Мини-терминал с лентой последних событий
+  telemetry: true         # Статистика, языки, змейка и стек
 
 tech_stack: "go,python,ts,js,bash,linux,docker,nginx,postgres,redis,html,css,git,github"
 
@@ -82,47 +102,49 @@ own_projects:
     tags: ["Remnawave", "Инфраструктура"]
     desc_ru: "Авторский инструмент автоматизации от Решалы (развитие перенесено в автоустановщики Remnawave-панели, нод и бота+кабинета Bedolaga)"
     desc_en: "Custom automation toolkit by Reshala (development shifted to auto-installers for Remnawave panel, nodes, and Bedolaga bot + web cabinet)"
+
 # ------------------------------------------------------------------------------
 # 2. ПРИВАТНОЕ ЯДРО ЭКОСИСТЕМЫ (кликабельные SVG-карточки)
 # ------------------------------------------------------------------------------
 shop_private:
-  - name: "Bot+Cabinet (forks Bedolaga)"
+  - name: "DonMatteo Bot+Cabinet (Bedolaga)"
     scope_ru: "Веб / Бот • TS + Python"
     scope_en: "Web / Bot • TS + Python"
     access_ru: "КОММЕРЧЕСКИЙ"
     access_en: "COMMERCIAL"
     url: "https://reshala-app-portal.ru"
-    desc_ru: "Личный форк Веб кабинета и бота Bedolaga с множеством переработак (по сути практически переписан и переработан заново)"
-    desc_en: "A personal fork of the Bedolaga web dashboard and bot, featuring extensive modifications (essentially rewritten and overhauled from the ground up)."
+    desc_ru: "Личный форк веб-кабинета и бота Bedolaga с глубокой переработкой — практически переписан с нуля"
+    desc_en: "Personal fork of Bedolaga web dashboard and bot with extensive modifications, rebuilt from the ground up"
   - name: "DonMatteo Panel Remnawave"
     scope_ru: "VPN / Панель Remnawave • Go + Shell"
     scope_en: "VPN / Panel Remnawave • Go + Shell"
     access_ru: "ПРИВАТНОЕ ЯДРО"
     access_en: "PRIVATE CORE"
     url: "https://reshala-app-portal.ru"
-    desc_ru: "Собственная разработка полной автоматической установки и полной настройки всего сервера для продакшен работы Remnawave"
-    desc_en: "In-house development of a fully automated installation and complete configuration process for the entire Remnawave server, tailored for production use."
+    desc_ru: "Собственная разработка полной автоматической установки и настройки всего сервера для продакшена Remnawave"
+    desc_en: "In-house fully automated installation and complete production server setup for Remnawave panel"
   - name: "DonMatteo Node Remnawave"
     scope_ru: "Инфраструктура • Go + Shell"
     scope_en: "Infrastructure • Go + Shell"
     access_ru: "ПРИВАТНОЕ ЯДРО"
     access_en: "PRIVATE CORE"
     url: "https://reshala-app-portal.ru"
-    desc_ru: "Автоматическое развёртывание, настройка и обслуживание VPN-нод на серверах и полная автоматическая настройка под продакшен самих серверов"
-    desc_en: "Automated deployment, configuration, and maintenance of VPN nodes on servers, along with full automated setup of the servers themselves for production use."
+    desc_ru: "Автоматическое развёртывание, обслуживание VPN-нод и полная настройка серверов под продакшен"
+    desc_en: "Automated deployment and maintenance of VPN nodes with full production server configuration"
   - name: "DonMatteo Bot Bedolaga"
     scope_ru: "Веб / Бот • Go + Shell"
     scope_en: "Web / Bot • Go + Shell"
     access_ru: "ПРИВАТНОЕ ЯДРО"
     access_en: "PRIVATE CORE"
     url: "https://reshala-app-portal.ru"
-    desc_ru: "Полная полностью автоматическая установка и настройка бота + Веб кабинета Bedolaga, полная настройка серверной части."
-    desc_en: "Complete, fully automated installation and configuration of the Bedolaga bot and its web dashboard, including full setup of the server-side infrastructure."
+    desc_ru: "Полностью автоматическая установка и настройка бота, веб-кабинета Bedolaga и всей серверной части"
+    desc_en: "Fully automated installation and configuration of Bedolaga bot, web cabinet, and server infrastructure"
   - name: "MyRemnawave & Skaner"
     scope_ru: "Remnawave • Shell + Python"
     scope_en: "Remnawave • Shell + Python"
     access_ru: "ИНФРАСТРУКТУРА"
     access_en: "PRIVATE INFRA"
+    url: "https://reshala-app-portal.ru"
     desc_ru: "Приватные скрипты автоматизации под Remnawave и сетевой сканер серверов"
     desc_en: "Private Remnawave automation scripts and server network scanner"
 
