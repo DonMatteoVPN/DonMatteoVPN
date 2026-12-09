@@ -153,6 +153,45 @@ I18N = {
     },
 }
 
+
+def picture_tag(base_name: str, width: str, alt: str = "", align: str = "") -> str:
+    al = f' align="{align}"' if align else ""
+    return (
+        f'<picture>'
+        f'<source media="(prefers-color-scheme: light)" srcset="./assets/{base_name}_light.svg" />'
+        f'<source media="(prefers-color-scheme: dark)" srcset="./assets/{base_name}_dark.svg" />'
+        f'<img src="./assets/{base_name}_dark.svg" width="{width}"{al} alt="{html.escape(alt)}" />'
+        f'</picture>'
+    )
+
+
+def api_get(url: str, token_override: str = ""):
+    tok = token_override or TOKEN
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "DonMatteo-HUD-Portal"}
+    if tok:
+        headers["Authorization"] = f"Bearer {tok}"
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        return json.loads(resp.read().decode())
+
+
+def fetch_user_profile():
+    return api_get(f"https://api.github.com/users/{OWNER}")
+
+
+def fetch_repos():
+    repos = {}
+    page = 1
+    while True:
+        data = api_get(f"https://api.github.com/users/{OWNER}/repos?per_page=100&page={page}")
+        if not data:
+            break
+        for r in data:
+            repos[r["name"].lower()] = r
+        page += 1
+    return repos
+
+
 def resolve_private_display_name(raw_name: str, shop_private: list) -> str:
     raw_low = (raw_name or "").lower()
     if not raw_low:
@@ -196,7 +235,7 @@ def fetch_activity_log(repos: dict, cfg: dict, limit: int = 5):
     auto_entries = []
     print(f"[activity] PRIVATE_STATS_TOKEN set: {bool(PRIVATE_TOKEN)}")
 
-    # 1. Приватные события и свежие пуши (названия подменяются на имена из shop_private)
+    # 1. Приватные события и свежие пуши (названия берутся только из shop_private)
     if PRIVATE_TOKEN:
         try:
             events = api_get(f"https://api.github.com/users/{OWNER}/events?per_page=30", token_override=PRIVATE_TOKEN)
@@ -310,158 +349,6 @@ def fetch_activity_log(repos: dict, cfg: dict, limit: int = 5):
             if len(result) >= limit:
                 break
     return result[:limit]
-
-    # Фолбэк по публичным репам, если строк меньше limit
-    if len(result) < limit:
-        seen_repos = {e["repo"].lower() for e in result}
-        for r in sorted(repos.values(), key=lambda x: x.get("pushed_at") or "", reverse=True):
-            name = r["name"]
-            if name.lower() == OWNER.lower() or name.lower() in seen_repos:
-                continue
-            dt = (r.get("pushed_at") or "")[:10]
-            date_fmt = f"{dt[8:10]}.{dt[5:7]}" if len(dt) == 10 else "--.--"
-            lg = r.get("language") or "repo"
-            result.append({
-                "date": date_fmt, "repo": name,
-                "msg_ru": f"синхронизировано ({lg}) • ★ {r.get('stargazers_count', 0)}",
-                "msg_en": f"synced ({lg}) • ★ {r.get('stargazers_count', 0)}",
-            })
-            seen_repos.add(name.lower())
-            if len(result) >= limit:
-                break
-    return result[:limit]
-
-
-def picture_tag(base_name: str, width: str, alt: str = "", align: str = "") -> str:
-    al = f' align="{align}"' if align else ""
-    return (
-        f'<picture>'
-        f'<source media="(prefers-color-scheme: light)" srcset="./assets/{base_name}_light.svg" />'
-        f'<source media="(prefers-color-scheme: dark)" srcset="./assets/{base_name}_dark.svg" />'
-        f'<img src="./assets/{base_name}_dark.svg" width="{width}"{al} alt="{html.escape(alt)}" />'
-        f'</picture>'
-    )
-
-
-def api_get(url: str, token_override: str = ""):
-    tok = token_override or TOKEN
-    headers = {"Accept": "application/vnd.github+json", "User-Agent": "DonMatteo-HUD-Portal"}
-    if tok:
-        headers["Authorization"] = f"Bearer {tok}"
-    req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        return json.loads(resp.read().decode())
-
-
-def fetch_user_profile():
-    return api_get(f"https://api.github.com/users/{OWNER}")
-
-
-def fetch_repos():
-    repos = {}
-    page = 1
-    while True:
-        data = api_get(f"https://api.github.com/users/{OWNER}/repos?per_page=100&page={page}")
-        if not data:
-            break
-        for r in data:
-            repos[r["name"].lower()] = r
-        page += 1
-    return repos
-
-
-def fetch_activity_log(repos: dict, cfg: dict, limit: int = 5):
-    entries = []
-    # 1. Ручные записи релизов приватного ядра из catalog.yml
-    for m in cfg.get("manual_log", []) or []:
-        entries.append({
-            "date": str(m.get("date", "--.--")),
-            "repo": str(m.get("repo", "private-core")),
-            "msg_ru": str(m.get("msg_ru") or m.get("msg") or "обновление модуля"),
-            "msg_en": str(m.get("msg_en") or m.get("msg") or "module updated"),
-        })
-
-    # 2. Автоматические события из приватных реп (если задан секрет PRIVATE_STATS_TOKEN)
-    show_priv_names = bool((cfg.get("activity_settings") or {}).get("show_private_names", False))
-    if PRIVATE_TOKEN and len(entries) < limit:
-        try:
-            events = api_get(f"https://api.github.com/users/{OWNER}/events?per_page=30", token_override=PRIVATE_TOKEN)
-            for ev in events:
-                if ev.get("public", True):
-                    continue
-                dt = (ev.get("created_at") or "")[:10]
-                date_fmt = f"{dt[8:10]}.{dt[5:7]}" if len(dt) == 10 else "--.--"
-                raw_name = (ev.get("repo", {}).get("name", "")).split("/")[-1]
-                repo_label = raw_name if (show_priv_names and raw_name) else "private-core"
-                etype = ev.get("type", "")
-                if etype == "PushEvent":
-                    cnt = len((ev.get("payload") or {}).get("commits") or []) or 1
-                    entries.append({
-                        "date": date_fmt, "repo": repo_label,
-                        "msg_ru": f"обновлён приватный модуль ({cnt} комм.)",
-                        "msg_en": f"updated private module ({cnt} commits)",
-                    })
-                elif etype == "ReleaseEvent":
-                    entries.append({
-                        "date": date_fmt, "repo": repo_label,
-                        "msg_ru": "выпущен новый приватный релиз",
-                        "msg_en": "published new private release",
-                    })
-                if len(entries) >= limit:
-                    break
-        except Exception:
-            pass
-
-    # 3. Публичные события GitHub (исключая сам DonMatteoVPN)
-    if len(entries) < limit:
-        try:
-            events = api_get(f"https://api.github.com/users/{OWNER}/events/public?per_page=30")
-            for ev in events:
-                repo_full = ev.get("repo", {}).get("name", "")
-                repo_name = repo_full.split("/")[-1] if repo_full else OWNER
-                if repo_name.lower() == OWNER.lower():
-                    continue
-                dt = (ev.get("created_at") or "")[:10]
-                date_fmt = f"{dt[8:10]}.{dt[5:7]}" if len(dt) == 10 else "--.--"
-                etype = ev.get("type", "")
-                payload = ev.get("payload", {})
-                if etype == "PushEvent":
-                    commits = payload.get("commits") or []
-                    msg = commits[-1].get("message", "").splitlines()[0] if commits else "pushed new commits"
-                elif etype == "ReleaseEvent":
-                    tag = payload.get("release", {}).get("tag_name", "")
-                    msg = f"released {tag}".strip()
-                elif etype == "CreateEvent":
-                    msg = f"created {payload.get('ref_type', 'branch')} {payload.get('ref') or ''}".strip()
-                elif etype == "ForkEvent":
-                    msg = "forked repository"
-                else:
-                    continue
-                entries.append({"date": date_fmt, "repo": repo_name, "msg_ru": msg, "msg_en": msg})
-                if len(entries) >= limit:
-                    break
-        except Exception:
-            pass
-
-    # 4. Фолбэк по последним обновлённым публичным репозиториям
-    if len(entries) < limit:
-        seen = {e["repo"].lower() for e in entries}
-        for r in sorted(repos.values(), key=lambda x: x.get("pushed_at") or "", reverse=True):
-            name = r["name"]
-            if name.lower() == OWNER.lower() or name.lower() in seen:
-                continue
-            dt = (r.get("pushed_at") or "")[:10]
-            date_fmt = f"{dt[8:10]}.{dt[5:7]}" if len(dt) == 10 else "--.--"
-            lg = r.get("language") or "repo"
-            entries.append({
-                "date": date_fmt, "repo": name,
-                "msg_ru": f"синхронизировано ({lg}) • ★ {r.get('stargazers_count', 0)}",
-                "msg_en": f"synced ({lg}) • ★ {r.get('stargazers_count', 0)}",
-            })
-            seen.add(name.lower())
-            if len(entries) >= limit:
-                break
-    return entries[:limit]
 
 
 def check_services_and_history(checks_cfg: list, hist_path: str = "assets/uptime.json"):
@@ -760,7 +647,6 @@ def generate_live_status_svg(results: list, t: dict, lang: str, mode: str):
         right_txt = f"{ping_txt}  •  {r['uptime']}%"
         nm = html.escape(r[f"name_{lang}"])
 
-        # 24 вертикальные полоски (справа самые свежие, незаполненные слоты слева — приглушённые)
         bars_data = r.get("bars", [])
         total_slots = 24
         pad_slots = max(0, total_slots - len(bars_data))
@@ -1502,147 +1388,481 @@ def build_telemetry_section(lang: str):
 
 
 def render_page(cfg, profile, repos, counts, status_res, log_entries, theme_pair, lang: str) -> str:
-    txt = I18N[lang]
-    display = cfg.get("display", {})
-    links = cfg.get("links", {})
-    ann_cfg = cfg.get("announcement", {})
-    cabinet_url = html.escape(links.get("cabinet_url", "https://reshala-app-portal.ru/"))
-    repos_url = html.escape(links.get("repos_url", f"https://github.com/{OWNER}?tab=repositories"))
-    tech_stack = cfg.get("tech_stack", ["Go", "Python", "TypeScript", "Docker", "Nginx", "Remnawave"])
-    core_langs = cfg.get("core_languages") or {}
+    txt = I18N[langПричина нашлась сразу — в файле `update_readme.py` оказались **две функции `def fetch_activity_log`** подряд: новая версия вставилась вверху, но старая осталась ниже после `fetch_repos()` и в Python полностью перезаписала новую (плюс в конце новой продублировался кусок фолбэка)[cite: 12]. Из-за этого скрипт запускал старый код без логов `[activity]`, без опроса `/user/repos` и без подмены имён из `shop_private`.
 
-    for mode in ("dark", "light"):
-        t = theme_pair[mode]
-        generate_hero_svg(cfg.get("hero", {}), counts, t, lang, mode)
-        generate_stats_svg(profile, repos, t, lang, mode)
-        generate_langs_svg(repos, core_langs, t, lang, mode)
-        generate_tech_stack_svg(tech_stack, t, lang, mode)
-        generate_footer_svg(t, lang, mode)
+По остальным файлам всё проверил:
+* **`sync-catalog.yml`:** настроен верно — `ref: main`, `concurrency`, змейка с `PRIVATE_STATS_TOKEN` и авторазрешение конфликтов уже на месте[cite: 13].
+* **`catalog.yml`:** валидный YAML, `architecture`, `match` у приватных модулей и `manual_log: []` прописаны корректно[cite: 14].
+* **`README.en.md`:** этот старый файл больше не используется (английская версия уже вшита прямо в `README.md`) — его можно просто удалить из репозитория, чтобы не мешался[cite: 15, 16].
 
-    auto_archived = []
-    parts = [
-        f'<div align="center">\n  <a href="{cabinet_url}">{picture_tag(f"hero_{lang}", "100%", "DonMatteo Eco System")}</a>\n</div>',
-    ]
+---
 
-    if ann_cfg.get("enabled", False):
-        for mode in ("dark", "light"):
-            generate_announcement_svg(ann_cfg, theme_pair[mode], lang, mode)
-        ann_url = html.escape(ann_cfg.get("url") or cabinet_url)
-        parts.append(f'<div align="center">\n  <a href="{ann_url}">{picture_tag(f"news_{lang}", "100%", "Announcement")}</a>\n</div>')
+### Исправленный `.github/scripts/update_readme.py`
 
-    if display.get("live_status", True) and status_res:
-        for mode in ("dark", "light"):
-            generate_live_status_svg(status_res, theme_pair[mode], lang, mode)
-        parts.append(f'<div align="center">\n  <a href="{cabinet_url}">{picture_tag(f"status_{lang}", "100%", "Service Status")}</a>\n</div>')
+Замените файл целиком — дубль функции и лишние строки полностью убраны:
 
-    if display.get("top_buttons", True):
-        parts.append(build_top_buttons(links, display, theme_pair, lang))
+```python
+import os
+import glob
+import html
+import json
+import time
+import textwrap
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone, timedelta
+import yaml
 
-    nav = build_nav(display, lang)
-    if nav:
-        parts.append(nav)
+OWNER = os.getenv("GITHUB_REPOSITORY_OWNER", "DonMatteoVPN")
+TOKEN = os.getenv("GITHUB_TOKEN", "")
+PRIVATE_TOKEN = os.getenv("PRIVATE_STATS_TOKEN", "")
 
-    if display.get("showcase_cards", True):
-        parts.append(build_showcase_cards(links, counts, theme_pair, lang))
+THEMES = {
+    "cyber": {
+        "dark": {
+            "primary": "#38bdf8", "secondary": "#818cf8", "accent": "#c084fc",
+            "bg1": "#060913", "bg2": "#0f172a", "card_bg": "#0b1120", "sub_bg": "#0f172a",
+            "border": "#1e293b", "text_main": "#f8fafc", "text_body": "#cbd5e1",
+            "text_sub": "#94a3b8", "text_muted": "#64748b", "green": "#10b981", "red": "#ef4444",
+            "cube_top": "#38bdf8", "cube_left": "#0284c7", "cube_right": "#1e3a8a",
+            "grid_op": "0.65", "glow_op": "0.26",
+        },
+        "light": {
+            "primary": "#0284c7", "secondary": "#4f46e5", "accent": "#9333ea",
+            "bg1": "#f8fafc", "bg2": "#eef2ff", "card_bg": "#ffffff", "sub_bg": "#f1f5f9",
+            "border": "#cbd5e1", "text_main": "#0f172a", "text_body": "#334155",
+            "text_sub": "#475569", "text_muted": "#64748b", "green": "#059669", "red": "#dc2626",
+            "cube_top": "#38bdf8", "cube_left": "#0284c7", "cube_right": "#1d4ed8",
+            "grid_op": "0.45", "glow_op": "0.14",
+        },
+    },
+    "emerald": {
+        "dark": {
+            "primary": "#34d399", "secondary": "#10b981", "accent": "#a3e635",
+            "bg1": "#050d0a", "bg2": "#0b1f17", "card_bg": "#081510", "sub_bg": "#0d241b",
+            "border": "#143326", "text_main": "#f8fafc", "text_body": "#cbd5e1",
+            "text_sub": "#94a3b8", "text_muted": "#64748b", "green": "#10b981", "red": "#ef4444",
+            "cube_top": "#4ade80", "cube_left": "#16a34a", "cube_right": "#14532d",
+            "grid_op": "0.65", "glow_op": "0.26",
+        },
+        "light": {
+            "primary": "#059669", "secondary": "#047857", "accent": "#65a30d",
+            "bg1": "#f0fdf4", "bg2": "#ecfdf5", "card_bg": "#ffffff", "sub_bg": "#f0fdf4",
+            "border": "#bbf7d0", "text_main": "#064e3b", "text_body": "#1e3a2f",
+            "text_sub": "#3f6255", "text_muted": "#64748b", "green": "#059669", "red": "#dc2626",
+            "cube_top": "#34d399", "cube_left": "#059669", "cube_right": "#065f46",
+            "grid_op": "0.45", "glow_op": "0.14",
+        },
+    },
+    "crimson": {
+        "dark": {
+            "primary": "#fb7185", "secondary": "#f97316", "accent": "#facc15",
+            "bg1": "#11070a", "bg2": "#240d14", "card_bg": "#160a0e", "sub_bg": "#241017",
+            "border": "#3b1722", "text_main": "#f8fafc", "text_body": "#cbd5e1",
+            "text_sub": "#94a3b8", "text_muted": "#64748b", "green": "#10b981", "red": "#ef4444",
+            "cube_top": "#fb7185", "cube_left": "#e11d48", "cube_right": "#881337",
+            "grid_op": "0.65", "glow_op": "0.26",
+        },
+        "light": {
+            "primary": "#e11d48", "secondary": "#ea580c", "accent": "#d97706",
+            "bg1": "#fff1f2", "bg2": "#fff7ed", "card_bg": "#ffffff", "sub_bg": "#fff1f2",
+            "border": "#fecdd3", "text_main": "#4c0519", "text_body": "#4a1d28",
+            "text_sub": "#6b3744", "text_muted": "#64748b", "green": "#059669", "red": "#dc2626",
+            "cube_top": "#fb7185", "cube_left": "#e11d48", "cube_right": "#9f1239",
+            "grid_op": "0.45", "glow_op": "0.14",
+        },
+    },
+}
 
-    if display.get("architecture", True):
-        for mode in ("dark", "light"):
-            generate_architecture_svg(cfg.get("architecture", {}), theme_pair[mode], lang, mode)
-        parts.append(
-            f"{divider_block(lang)}\n{txt['sec_arch']}\n\n"
-            f'<div align="center">\n  <a href="{cabinet_url}">{picture_tag(f"arch_{lang}", "100%", "Architecture")}</a>\n</div>'
-        )
+LANG_COLORS = {
+    "Python": "#3572A5", "Shell": "#22c55e", "Bash": "#22c55e", "HTML": "#e34c26", "HTML5": "#e34c26",
+    "CSS": "#6366f1", "CSS3": "#6366f1", "JavaScript": "#eab308", "TypeScript": "#3178c6",
+    "Go": "#00ADD8", "Dockerfile": "#2496ed", "Docker": "#2496ed", "Nginx": "#009639",
+    "Linux": "#f59e0b", "PostgreSQL": "#336791", "Redis": "#dc382d", "Git": "#f05032",
+    "GitHub": "#8b5cf6", "Remnawave": "#38bdf8", "Xray": "#a855f7",
+}
 
-    if display.get("own_projects", True) and cfg.get("own_projects"):
-        sec = build_repo_cards_section("own", "sec_own", "🚀", cfg["own_projects"], repos, links, theme_pair, auto_archived, lang, is_fork=False, keep_archived=True)
-        if sec:
-            parts.append(sec)
+TECH_ALIASES = {
+    "go": "Go", "python": "Python", "py": "Python", "ts": "TypeScript", "typescript": "TypeScript",
+    "js": "JavaScript", "javascript": "JavaScript", "bash": "Bash", "shell": "Shell",
+    "linux": "Linux", "docker": "Docker", "nginx": "Nginx", "postgres": "PostgreSQL",
+    "postgresql": "PostgreSQL", "redis": "Redis", "html": "HTML5", "css": "CSS3",
+    "git": "Git", "github": "GitHub", "remnawave": "Remnawave", "xray": "Xray",
+}
 
-    if display.get("shop_private", True) and cfg.get("shop_private"):
-        parts.append(build_shop_private_section(cfg["shop_private"], links, theme_pair, lang))
-
-    if display.get("faq", True) and cfg.get("faq"):
-        sec_faq = build_faq_section(cfg["faq"], lang)
-        if sec_faq:
-            parts.append(sec_faq)
-
-    if display.get("forks", True) and cfg.get("forks"):
-        sec = build_repo_cards_section("fork", "sec_forks", "🍴", cfg["forks"], repos, links, theme_pair, auto_archived, lang, is_fork=True, keep_archived=False)
-        if sec:
-            parts.append(sec)
-
-    if display.get("archive", True):
-        sec_arch = build_archive_section(list(cfg.get("archive", [])) + auto_archived, repos, links, theme_pair, lang)
-        if sec_arch:
-            parts.append(sec_arch)
-
-    if display.get("terminal_log", True) and log_entries:
-        for mode in ("dark", "light"):
-            generate_terminal_svg(log_entries, theme_pair[mode], lang, mode)
-        parts.append(
-            f"{divider_block(lang)}\n{txt['sec_term']}\n\n"
-            f'<div align="center">\n  <a href="{repos_url}">{picture_tag(f"terminal_{lang}", "100%", "Activity Log")}</a>\n</div>'
-        )
-
-    if display.get("telemetry", True):
-        parts.append(build_telemetry_section(lang))
-
-    parts.append(f'<br>\n\n<div align="center">\n  <a href="{cabinet_url}">{picture_tag(f"footer_{lang}", "100%", "Footer")}</a>\n</div>\n')
-    return "\n\n".join(parts)
-
-
-def main():
-    os.makedirs("assets", exist_ok=True)
-    for old_svg in glob.glob("assets/*.svg"):
-        if os.path.basename(old_svg) not in ("snake.svg", "snake_dark.svg", "snake_light.svg"):
-            os.remove(old_svg)
-
-    with open("catalog.yml", "r", encoding="utf-8") as f:
-        cfg = yaml.safe_load(f) or {}
-
-    theme_pair = THEMES.get(cfg.get("theme", "cyber"), THEMES["cyber"])
-    profile = fetch_user_profile()
-    repos = fetch_repos()
-    status_res = check_services_and_history(cfg.get("status_checks", [])) if cfg.get("display", {}).get("live_status", True) else []
-    log_entries = fetch_activity_log(repos, cfg, limit=5) if cfg.get("display", {}).get("terminal_log", True) else []
-
-    counts = {
-        "own": len(cfg.get("own_projects", [])),
-        "private": len(cfg.get("shop_private", [])),
-        "forks": len(cfg.get("forks", [])),
-        "stars": sum(r.get("stargazers_count", 0) for r in repos.values()),
-    }
-
-    for mode in ("dark", "light"):
-        t = theme_pair[mode]
-        generate_divider_svg(t, mode)
-        generate_lang_bar_svg(t, "ru", mode)
-        generate_lang_bar_svg(t, "en", mode)
-
-    ru_content = render_page(cfg, profile, repos, counts, status_res, log_entries, theme_pair, "ru")
-    en_content = render_page(cfg, profile, repos, counts, status_res, log_entries, theme_pair, "en")
-
-    full_readme = f"""<details open>
-<summary>{picture_tag("lang_ru", "94%", "Русская версия", align="absmiddle")}</summary>
-<br>
-
-{ru_content}
-
-</details>
-
-<br>
-
-<details>
-<summary>{picture_tag("lang_en", "94%", "English version", align="absmiddle")}</summary>
-<br>
-
-{en_content}
-
-</details>"""
-
-    with open("README.md", "w", encoding="utf-8") as f:
-        f.write(full_readme)
+I18N = {
+    "ru": {
+        "nav_cards": ("🧩 Направления", "#-направления-экосистемы"),
+        "nav_arch": ("🔗 Архитектура", "#-архитектура-экосистемы"),
+        "nav_own": ("🚀 Проекты", "#-свои-публичные-проекты"),
+        "nav_private": ("⚡ Ядро", "#-приватное-ядро-экосистемы"),
+        "nav_faq": ("❓ FAQ", "#-быстрый-старт-и-faq"),
+        "nav_forks": ("🍴 Форки", "#-доработанные-форки"),
+        "nav_archive": ("📦 Архив", "#-архив-и-неподдерживаемые-проекты"),
+        "nav_term": ("💻 Лог", "#-лента-активности"),
+        "nav_telemetry": ("📊 Статистика", "#-статистика-и-стек"),
+        "sec_cards": "### 🧩 Направления экосистемы",
+        "sec_arch": "### 🔗 Архитектура экосистемы",
+        "sec_own": ("Свои публичные проекты", "Авторские открытые репозитории (архивные помечаются автоматически, сортировка по активности и ★):"),
+        "sec_private": ("Приватное ядро экосистемы", "Закрытые и коммерческие модули, работающие внутри магазина, бота, панели и серверов:"),
+        "sec_faq": "### ❓ Быстрый старт и FAQ",
+        "sec_forks": ("Доработанные форки", "Только те форки, в которые вносились изменения (сортировка по активности и ★):"),
+        "sec_archive": "### 📦 Архив и неподдерживаемые проекты",
+        "archive_summary": "🗂️ Развернуть список архивных и неподдерживаемых репозиториев",
+        "sec_term": "### 💻 Лента активности",
+        "sec_telemetry": "### 📊 Статистика и стек",
+        "badge_active": "АКТИВЕН", "badge_fork": "ФОРК", "badge_archived": "АРХИВ",
+        "open_cta": "ОТКРЫТЬ ↗",
+        "stats_title": "СТАТИСТИКА ПРОФИЛЯ",
+        "langs_title": "ОСНОВНЫЕ ЯЗЫКИ",
+        "langs_core_sub": "публичные + приватное ядро",
+        "langs_pub_sub": "по публичным репозиториям",
+        "stack_title": "ТЕХНОЛОГИЧЕСКИЙ СТЕК ЭКОСИСТЕМЫ",
+        "m_stars": "Всего звёзд (Stars)", "m_forks": "Всего форков (Forks)",
+        "m_repos": "Публичных репозиториев", "m_followers": "Подписчиков",
+        "footer_top": "DonMatteo Eco System  •  Центральный портал GitHub",
+        "footer_sub": "АВТООБНОВЛЕНИЕ ИЗ catalog.yml  •  GITHUB ACTIONS",
+    },
+    "en": {
+        "nav_cards": ("🧩 Ecosystem", "#-ecosystem-overview"),
+        "nav_arch": ("🔗 Architecture", "#-ecosystem-architecture"),
+        "nav_own": ("🚀 Projects", "#-own-public-projects"),
+        "nav_private": ("⚡ Core", "#-private-ecosystem-core"),
+        "nav_faq": ("❓ FAQ", "#-quick-start--faq"),
+        "nav_forks": ("🍴 Forks", "#-customized-forks"),
+        "nav_archive": ("📦 Archive", "#-archive--deprecated"),
+        "nav_term": ("💻 Log", "#-activity-log"),
+        "nav_telemetry": ("📊 Telemetry", "#-telemetry--tech-stack"),
+        "sec_cards": "### 🧩 Ecosystem Overview",
+        "sec_arch": "### 🔗 Ecosystem Architecture",
+        "sec_own": ("Own Public Projects", "Original public repositories (archived ones are tagged automatically, sorted by activity & ★):"),
+        "sec_private": ("Private Ecosystem Core", "Closed-source & commercial modules powering the shop, bot, panel, and VPN servers:"),
+        "sec_faq": "### ❓ Quick Start & FAQ",
+        "sec_forks": ("Customized Forks", "Only forks with real modifications (sorted by activity & ★):"),
+        "sec_archive": "### 📦 Archive & Deprecated",
+        "archive_summary": "🗂️ Expand archived and unmaintained repositories",
+        "sec_term": "### 💻 Activity Log",
+        "sec_telemetry": "### 📊 Telemetry & Tech Stack",
+        "badge_active": "ACTIVE", "badge_fork": "FORK", "badge_archived": "ARCHIVED",
+        "open_cta": "OPEN ↗",
+        "stats_title": "PROFILE TELEMETRY",
+        "langs_title": "TOP LANGUAGES",
+        "langs_core_sub": "public + private core",
+        "langs_pub_sub": "public repositories",
+        "stack_title": "ECOSYSTEM TECH STACK",
+        "m_stars": "Total Stars", "m_forks": "Total Forks",
+        "m_repos": "Public Repositories", "m_followers": "Followers",
+        "footer_top": "DonMatteo Eco System  •  Centralized GitHub Hub",
+        "footer_sub": "AUTO-SYNCED FROM catalog.yml  •  POWERED BY GITHUB ACTIONS",
+    },
+}
 
 
-if __name__ == "__main__":
-    main()
+def picture_tag(base_name: str, width: str, alt: str = "", align: str = "") -> str:
+    al = f' align="{align}"' if align else ""
+    return (
+        f'<picture>'
+        f'<source media="(prefers-color-scheme: light)" srcset="./assets/{base_name}_light.svg" />'
+        f'<source media="(prefers-color-scheme: dark)" srcset="./assets/{base_name}_dark.svg" />'
+        f'<img src="./assets/{base_name}_dark.svg" width="{width}"{al} alt="{html.escape(alt)}" />'
+        f'</picture>'
+    )
+
+
+def api_get(url: str, token_override: str = ""):
+    tok = token_override or TOKEN
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "DonMatteo-HUD-Portal"}
+    if tok:
+        headers["Authorization"] = f"Bearer {tok}"
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        return json.loads(resp.read().decode())
+
+
+def fetch_user_profile():
+    return api_get(f"[https://api.github.com/users/](https://api.github.com/users/){OWNER}")
+
+
+def fetch_repos():
+    repos = {}
+    page = 1
+    while True:
+        data = api_get(f"[https://api.github.com/users/](https://api.github.com/users/){OWNER}/repos?per_page=100&page={page}")
+        if not data:
+            break
+        for r in data:
+            repos[r["name"].lower()] = r
+        page += 1
+    return repos
+
+
+def resolve_private_display_name(raw_name: str, shop_private: list) -> str:
+    raw_low = (raw_name or "").lower()
+    if not raw_low:
+        return "DonMatteo Private Core"
+    best_name, best_score = None, 0
+    for item in shop_private or []:
+        disp = item.get("name") or ""
+        if not disp:
+            continue
+        score = 0
+        for kw in item.get("match") or []:
+            kw_low = str(kw).strip().lower()
+            if not kw_low:
+                continue
+            if kw_low == raw_low:
+                return disp
+            if kw_low in raw_low:
+                score += len(kw_low) * 2
+        if score == 0:
+            for w in disp.lower().replace("+", " ").replace("(", " ").replace(")", " ").split():
+                if len(w) >= 4 and w not in ("donmatteo", "forks", "remnawave") and w in raw_low:
+                    score += len(w)
+        if score > best_score:
+            best_score = score
+            best_name = disp
+    return best_name or "DonMatteo Private Core"
+
+
+def fetch_activity_log(repos: dict, cfg: dict, limit: int = 5):
+    shop_private = cfg.get("shop_private") or []
+    manual_entries = []
+    for m in cfg.get("manual_log") or []:
+        manual_entries.append({
+            "ts": "9999-99-99T00:00:00Z",
+            "date": str(m.get("date", "--.--")),
+            "repo": str(m.get("repo", "DonMatteo Private Core")),
+            "msg_ru": str(m.get("msg_ru") or m.get("msg") or "обновление модуля"),
+            "msg_en": str(m.get("msg_en") or m.get("msg") or "module updated"),
+        })
+
+    auto_entries = []
+    print(f"[activity] PRIVATE_STATS_TOKEN set: {bool(PRIVATE_TOKEN)}")
+
+    # 1. Приватные события и свежие пуши (названия подменяются на имена из shop_private)
+    if PRIVATE_TOKEN:
+        try:
+            events = api_get(f"[https://api.github.com/users/](https://api.github.com/users/){OWNER}/events?per_page=30", token_override=PRIVATE_TOKEN)
+            priv_ev_cnt = 0
+            for ev in events:
+                if ev.get("public", True):
+                    continue
+                priv_ev_cnt += 1
+                iso_ts = ev.get("created_at") or ""
+                dt = iso_ts[:10]
+                date_fmt = f"{dt[8:10]}.{dt[5:7]}" if len(dt) == 10 else "--.--"
+                raw_name = (ev.get("repo", {}).get("name", "")).split("/")[-1]
+                disp_name = resolve_private_display_name(raw_name, shop_private)
+                etype = ev.get("type", "")
+                if etype == "PushEvent":
+                    cnt = len((ev.get("payload") or {}).get("commits") or []) or 1
+                    auto_entries.append({
+                        "ts": iso_ts, "date": date_fmt, "repo": disp_name,
+                        "msg_ru": f"обновлён модуль ({cnt} комм.)",
+                        "msg_en": f"module updated ({cnt} commits)",
+                    })
+                elif etype == "ReleaseEvent":
+                    auto_entries.append({
+                        "ts": iso_ts, "date": date_fmt, "repo": disp_name,
+                        "msg_ru": "выпущен новый релиз",
+                        "msg_en": "published new release",
+                    })
+            print(f"[activity] private events fetched: {priv_ev_cnt}")
+        except Exception as e:
+            print(f"[activity] private events error: {type(e).__name__} {getattr(e, 'code', '')}")
+
+        try:
+            priv_repos = api_get(
+                "[https://api.github.com/user/repos?visibility=private&sort=pushed&per_page=30](https://api.github.com/user/repos?visibility=private&sort=pushed&per_page=30)",
+                token_override=PRIVATE_TOKEN,
+            )
+            print(f"[activity] private repos fetched: {len(priv_repos)}")
+            for r in priv_repos:
+                iso_ts = r.get("pushed_at") or ""
+                if not iso_ts:
+                    continue
+                dt = iso_ts[:10]
+                date_fmt = f"{dt[8:10]}.{dt[5:7]}" if len(dt) == 10 else "--.--"
+                disp_name = resolve_private_display_name(r.get("name", ""), shop_private)
+                auto_entries.append({
+                    "ts": iso_ts, "date": date_fmt, "repo": disp_name,
+                    "msg_ru": "обновление кодовой базы",
+                    "msg_en": "codebase updated",
+                })
+        except Exception as e:
+            print(f"[activity] private repos error: {type(e).__name__} {getattr(e, 'code', '')}")
+
+    # 2. Публичные события (исключая сам DonMatteoVPN)
+    try:
+        events = api_get(f"[https://api.github.com/users/](https://api.github.com/users/){OWNER}/events/public?per_page=30")
+        for ev in events:
+            repo_full = ev.get("repo", {}).get("name", "")
+            repo_name = repo_full.split("/")[-1] if repo_full else OWNER
+            if repo_name.lower() == OWNER.lower():
+                continue
+            iso_ts = ev.get("created_at") or ""
+            dt = iso_ts[:10]
+            date_fmt = f"{dt[8:10]}.{dt[5:7]}" if len(dt) == 10 else "--.--"
+            etype = ev.get("type", "")
+            payload = ev.get("payload", {})
+            if etype == "PushEvent":
+                commits = payload.get("commits") or []
+                msg = commits[-1].get("message", "").splitlines()[0] if commits else "pushed new commits"
+            elif etype == "ReleaseEvent":
+                tag = payload.get("release", {}).get("tag_name", "")
+                msg = f"released {tag}".strip()
+            elif etype == "CreateEvent":
+                msg = f"created {payload.get('ref_type', 'branch')} {payload.get('ref') or ''}".strip()
+            elif etype == "ForkEvent":
+                msg = "forked repository"
+            else:
+                continue
+            auto_entries.append({"ts": iso_ts, "date": date_fmt, "repo": repo_name, "msg_ru": msg, "msg_en": msg})
+    except Exception:
+        pass
+
+    # Сортируем по дате (сначала свежие) и убираем дубли за один день по тому же модулю
+    auto_entries.sort(key=lambda x: x["ts"], reverse=True)
+    result = list(manual_entries)
+    seen = {(e["date"], e["repo"].lower()) for e in result}
+    for e in auto_entries:
+        key = (e["date"], e["repo"].lower())
+        if key in seen:
+            continue
+        seen.add(key)
+        result.append(e)
+        if len(result) >= limit:
+            break
+
+    # Фолбэк по публичным репам, если строк меньше limit
+    if len(result) < limit:
+        seen_repos = {e["repo"].lower() for e in result}
+        for r in sorted(repos.values(), key=lambda x: x.get("pushed_at") or "", reverse=True):
+            name = r["name"]
+            if name.lower() == OWNER.lower() or name.lower() in seen_repos:
+                continue
+            dt = (r.get("pushed_at") or "")[:10]
+            date_fmt = f"{dt[8:10]}.{dt[5:7]}" if len(dt) == 10 else "--.--"
+            lg = r.get("language") or "repo"
+            result.append({
+                "date": date_fmt, "repo": name,
+                "msg_ru": f"синхронизировано ({lg}) • ★ {r.get('stargazers_count', 0)}",
+                "msg_en": f"synced ({lg}) • ★ {r.get('stargazers_count', 0)}",
+            })
+            seen_repos.add(name.lower())
+            if len(result) >= limit:
+                break
+    return result[:limit]
+
+
+def check_services_and_history(checks_cfg: list, hist_path: str = "assets/uptime.json"):
+    history = {}
+    if os.path.exists(hist_path):
+        try:
+            with open(hist_path, "r", encoding="utf-8") as f:
+                history = json.load(f) or {}
+        except Exception:
+            history = {}
+
+    results = []
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for idx, item in enumerate(checks_cfg[:2]):
+        url = item.get("url", "")
+        sid = item.get("id") or f"svc_{idx}"
+        ok, ms = False, 0
+        t0 = time.perf_counter()
+        try:
+            req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "Mozilla/5.0 DonMatteoStatus/1.0"})
+            with urllib.request.urlopen(req, timeout=6) as resp:
+                ok = resp.status < 400
+                ms = int((time.perf_counter() - t0) * 1000)
+        except urllib.error.HTTPError as e:
+            ms = int((time.perf_counter() - t0) * 1000)
+            ok = e.code < 400 or e.code in (401, 403, 405)
+        except Exception:
+            try:
+                t1 = time.perf_counter()
+                req = urllib.request.Request(url, method="GET", headers={"User-Agent": "Mozilla/5.0 DonMatteoStatus/1.0"})
+                with urllib.request.urlopen(req, timeout=6) as resp:
+                    ok = resp.status < 400
+                    ms = int((time.perf_counter() - t1) * 1000)
+            except urllib.error.HTTPError as e:
+                ms = int((time.perf_counter() - t1) * 1000)
+                ok = e.code < 400 or e.code in (401, 403)
+            except Exception:
+                ok, ms = False, 0
+
+        bars = history.get(sid, [])
+        if not isinstance(bars, list):
+            bars = []
+        bars.append({"ok": ok, "ms": ms, "ts": now_iso})
+        bars = bars[-24:]
+        history[sid] = bars
+
+        ok_cnt = sum(1 for b in bars if b.get("ok"))
+        uptime_pct = round((ok_cnt / len(bars)) * 100, 1) if bars else 100.0
+
+        results.append({
+            "id": sid,
+            "name_ru": item.get("name_ru", "Сервис"),
+            "name_en": item.get("name_en", "Service"),
+            "ok": ok,
+            "ms": ms,
+            "uptime": uptime_pct,
+            "bars": bars,
+        })
+
+    with open(hist_path, "w", encoding="utf-8") as f:
+        json.dump(history, f, ensure_ascii=False, indent=2)
+    return results
+
+
+def voxel_cube(x: int, y: int, s: int, t: dict, anim_class: str) -> str:
+    dx, dy = int(s * 0.866), int(s * 0.5)
+    top = f"{x},{y - s} {x + dx},{y - dy} {x},{y} {x - dx},{y - dy}"
+    left = f"{x - dx},{y - dy} {x},{y} {x},{y + s} {x - dx},{y + dy}"
+    right = f"{x + dx},{y - dy} {x},{y} {x},{y + s} {x + dx},{y + dy}"
+    return (
+        f'<g class="{anim_class}">'
+        f'<polygon points="{top}" fill="{t["cube_top"]}" fill-opacity="0.92"/>'
+        f'<polygon points="{left}" fill="{t["cube_left"]}" fill-opacity="0.86"/>'
+        f'<polygon points="{right}" fill="{t["cube_right"]}" fill-opacity="0.96"/>'
+        f'<polyline points="{x - dx},{y - dy} {x},{y} {x + dx},{y - dy}" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1"/>'
+        f"</g>"
+    )
+
+
+def generate_divider_svg(t: dict, mode: str):
+    out_path = f"assets/divider_{mode}.svg"
+    svg = f'''<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" width="900" height="12" viewBox="0 0 900 12" fill="none">
+  <style>
+    @keyframes pulseBeam {{ 0% {{ transform: translateX(-180px); opacity: 0; }} 20% {{ opacity: 1; }} 80% {{ opacity: 1; }} 100% {{ transform: translateX(900px); opacity: 0; }} }}
+    .beam {{ animation: pulseBeam 4s linear infinite; }}
+  </style>
+  <defs>
+    <linearGradient id="divBase" x1="0" y1="6" x2="900" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{t['border']}" stop-opacity="0"/><stop offset="20%" stop-color="{t['border']}" stop-opacity="1"/>
+      <stop offset="80%" stop-color="{t['border']}" stop-opacity="1"/><stop offset="100%" stop-color="{t['border']}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="divBeam" x1="0" y1="6" x2="180" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{t['primary']}" stop-opacity="0"/><stop offset="50%" stop-color="{t['primary']}" stop-opacity="1"/>
+      <stop offset="100%" stop-color="{t['accent']}" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="5" width="900" height="2" fill="url(#divBase)"/>
+  <rect class="beam" x="0" y="4.5" width="180" height="3" rx="1.5" fill="url(#divBeam)"/>
+</svg>'''
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(svg)
+
+
+def generate_lang_bar_svg(t: dict, lang: str, mode: str):
+    out_path = f"assets/lang_{lang}_{mode}.svg"
+    if lang == "ru":
+        col = t["primary"]
+        title, hint, btn = "РУССКАЯ ВЕРСИЯ", "•  Основной профиль", "СВЕРНУТЬ / ОТКРЫТЬ ▾"
+        flag_svg = '''
+      <rect x="22" y="16" width="38" height="8.7" fill="#ffffff"/>
+      <rect x="22" y="24.7" width="38" height="8.7" fill="#1d4ed8"/>
+      <rect x="22" y="33.3" width="38" height="8.7" fill="#dc2626"/>'''
+    else
