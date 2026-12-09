@@ -1,4 +1,5 @@
 import os
+import sys
 import glob
 import html
 import json
@@ -12,6 +13,9 @@ import yaml
 OWNER = os.getenv("GITHUB_REPOSITORY_OWNER", "DonMatteoVPN")
 TOKEN = os.getenv("GITHUB_TOKEN", "")
 PRIVATE_TOKEN = os.getenv("PRIVATE_STATS_TOKEN", "")
+TG_ALERT_TOKEN = os.getenv("TG_ALERT_TOKEN", "")
+TG_ALERT_CHAT_ID = os.getenv("TG_ALERT_CHAT_ID", "")
+CACHE_PATH = "assets/cache.json"
 
 THEMES = {
     "cyber": {
@@ -111,7 +115,6 @@ I18N = {
         "sec_own": ("Свои публичные проекты", "Авторские открытые репозитории (архивные помечаются автоматически, сортировка по активности и ★):"),
         "sec_private": ("Приватное ядро экосистемы", "Автоустановщики серверов под продакшен и закрытые модули экосистемы DonMatteo:"),
         "sec_roadmap": ("Дорожная карта и планы", "Ближайшие обновления экосистемы DonMatteo — развитие нод и централизация управления:"),
-        "roadmap_cta": "ПОДРОБНЕЕ ↗",
         "sec_faq": "### ❓ Быстрый старт и FAQ",
         "sec_forks": ("Доработанные форки", "Только те форки, в которые вносились изменения (сортировка по активности и ★):"),
         "sec_archive": "### 📦 Архив и неподдерживаемые проекты",
@@ -120,6 +123,7 @@ I18N = {
         "sec_telemetry": "### 📊 Статистика и стек",
         "badge_active": "АКТИВЕН", "badge_fork": "ФОРК", "badge_archived": "АРХИВ",
         "open_cta": "ОТКРЫТЬ ↗",
+        "roadmap_cta": "ПОДРОБНЕЕ ↗",
         "fresh_badge": "FRESH",
         "stats_title": "СТАТИСТИКА ПРОФИЛЯ",
         "langs_title": "ОСНОВНЫЕ ЯЗЫКИ",
@@ -153,7 +157,6 @@ I18N = {
         "sec_own": ("Own Public Projects", "Original public repositories (archived ones are tagged automatically, sorted by activity & ★):"),
         "sec_private": ("Private Ecosystem Core", "Production server auto-installers and closed-source DonMatteo ecosystem modules:"),
         "sec_roadmap": ("Roadmap & Upcoming Plans", "Upcoming DonMatteo ecosystem upgrades — smarter VPN nodes and centralized 1-click control:"),
-        "roadmap_cta": "DETAILS ↗",
         "sec_faq": "### ❓ Quick Start & FAQ",
         "sec_forks": ("Customized Forks", "Only forks with real modifications (sorted by activity & ★):"),
         "sec_archive": "### 📦 Archive & Deprecated",
@@ -162,6 +165,7 @@ I18N = {
         "sec_telemetry": "### 📊 Telemetry & Tech Stack",
         "badge_active": "ACTIVE", "badge_fork": "FORK", "badge_archived": "ARCHIVED",
         "open_cta": "OPEN ↗",
+        "roadmap_cta": "DETAILS ↗",
         "fresh_badge": "FRESH",
         "stats_title": "PROFILE TELEMETRY",
         "langs_title": "TOP LANGUAGES",
@@ -182,6 +186,71 @@ I18N = {
 }
 
 
+def send_tg_alert(message_html: str):
+    """Отправляет уведомление админу в Telegram, если заданы TG_ALERT_TOKEN и TG_ALERT_CHAT_ID."""
+    if not TG_ALERT_TOKEN or not TG_ALERT_CHAT_ID:
+        return
+    try:
+        payload = json.dumps({
+            "chat_id": TG_ALERT_CHAT_ID,
+            "text": message_html,
+            "parse_mode": "HTML",
+            "disable_web_page_preview": True,
+        }).encode("utf-8")
+        req = urllib.request.Request(
+            f"https://api.telegram.org/bot{TG_ALERT_TOKEN}/sendMessage",
+            data=payload,
+            method="POST",
+            headers={"Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            resp.read()
+        print("[alert] Telegram notification sent")
+    except Exception as e:
+        print(f"[alert] Telegram send failed: {type(e).__name__}")
+
+
+def load_cache() -> dict:
+    if os.path.exists(CACHE_PATH):
+        try:
+            with open(CACHE_PATH, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                if isinstance(data, dict):
+                    return data
+        except Exception:
+            pass
+    return {}
+
+
+def save_cache(cache: dict):
+    try:
+        with open(CACHE_PATH, "w", encoding="utf-8") as f:
+            json.dump(cache, f, ensure_ascii=False, indent=2)
+    except Exception as e:
+        print(f"[cache] save failed: {type(e).__name__}")
+
+
+def load_catalog_safe(path: str = "catalog.yml") -> dict:
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = yaml.safe_load(f) or {}
+        if not isinstance(data, dict):
+            raise yaml.YAMLError("Корневой объект файла должен быть словарём")
+        return data
+    except yaml.YAMLError as e:
+        mark = getattr(e, "problem_mark", None)
+        loc = f"строка {mark.line + 1}, столбец {mark.column + 1}" if mark else "неизвестное место"
+        detail = getattr(e, "problem", None) or str(e)
+        print(f"[error] Invalid catalog.yml ({loc}): {detail}")
+        send_tg_alert(
+            f"⚠️ <b>Ошибка синтаксиса в catalog.yml</b>\n"
+            f"Место: <code>{html.escape(loc)}</code>\n"
+            f"Детали: <code>{html.escape(str(detail)[:300])}</code>\n"
+            f"Профиль оставлен в прежнем рабочем состоянии."
+        )
+        sys.exit(1)
+
+
 def picture_tag(base_name: str, width: str, alt: str = "", align: str = "") -> str:
     al = f' align="{align}"' if align else ""
     return (
@@ -194,7 +263,6 @@ def picture_tag(base_name: str, width: str, alt: str = "", align: str = "") -> s
 
 
 def wrap_card_desc(text: str):
-    """Автоподбор размера шрифта: 2 строки 13px для коротких, до 3 строк 12px с '…' для длинных."""
     clean = " ".join((text or "—").split())
     lines = textwrap.wrap(clean, width=44)
     if len(lines) <= 2:
@@ -239,7 +307,7 @@ def fetch_repos():
 
 def fetch_private_repos():
     if not PRIVATE_TOKEN:
-        return []
+        return [], None
     result = []
     page = 1
     try:
@@ -254,13 +322,16 @@ def fetch_private_repos():
             if len(data) < 100:
                 break
             page += 1
+        return result, None
+    except urllib.error.HTTPError as e:
+        print(f"[private] fetch_private_repos HTTP error: {e.code}")
+        return [], e.code
     except Exception as e:
-        print(f"[private] fetch_private_repos error: {type(e).__name__} {getattr(e, 'code', '')}")
-    return result
+        print(f"[private] fetch_private_repos error: {type(e).__name__}")
+        return [], "network"
 
 
 def fetch_contribution_stats():
-    """Забирает годовые контрибуции (включая приватные) и текущий Streak через GraphQL."""
     tok = PRIVATE_TOKEN or TOKEN
     if not tok:
         return None
@@ -363,6 +434,43 @@ def fetch_language_bytes(repos: dict, priv_repos: list) -> dict:
     top_preview = sorted(totals.items(), key=lambda x: x[1], reverse=True)[:6]
     print(f"[langs] auto bytes across {len(targets)} repos (priv={len(priv_repos)}): {top_preview}")
     return totals
+
+
+def apply_auto_discover(cfg: dict, repos: dict) -> list:
+    """Автоматически добавляет новые публичные не-форки в own_projects, если включён discovery.auto_discover."""
+    own = list(cfg.get("own_projects") or [])
+    disc = cfg.get("discovery") or {}
+    if not disc.get("auto_discover", False):
+        return own
+
+    known = {OWNER.lower()}
+    for section in ("own_projects", "forks", "archive"):
+        for item in cfg.get(section) or []:
+            if item.get("repo"):
+                known.add(str(item["repo"]).lower())
+    for ig in disc.get("ignore_repos") or []:
+        known.add(str(ig).strip().lower())
+
+    discovered = []
+    for r in sorted(repos.values(), key=lambda x: x.get("pushed_at") or "", reverse=True):
+        name = r.get("name") or ""
+        if not name or name.lower() in known:
+            continue
+        if r.get("fork") or r.get("archived") or r.get("private"):
+            continue
+        topics = [str(tp) for tp in (r.get("topics") or [])[:2]]
+        raw_desc = (r.get("description") or "").strip()
+        discovered.append({
+            "repo": name,
+            "tags": topics or ["Проект"],
+            "desc_ru": raw_desc or "Открытый проект экосистемы DonMatteo",
+            "desc_en": raw_desc or "Public project of the DonMatteo ecosystem",
+        })
+        known.add(name.lower())
+
+    if discovered:
+        print(f"[discover] auto-added public repos: {[d['repo'] for d in discovered]}")
+    return own + discovered
 
 
 def resolve_private_entry(raw_name: str, shop_private: list):
@@ -487,7 +595,6 @@ def inspect_private_repo_activity(r: dict, disp_name: str, entry: dict):
 
 
 def collect_private_telemetry(priv_repos: list, cfg: dict):
-    """Один проход по приватным репам: собирает данные и для карточек shop_private, и для терминала."""
     shop_private = cfg.get("shop_private") or []
     card_meta = {}
     priv_log_entries = []
@@ -618,20 +725,9 @@ def fetch_activity_log(repos: dict, priv_log_entries: list, cfg: dict, limit: in
     return result[:limit]
 
 
-def check_services_and_history(checks_cfg: list, hist_path: str = "assets/uptime.json"):
-    history = {}
-    if os.path.exists(hist_path):
-        try:
-            with open(hist_path, "r", encoding="utf-8") as f:
-                history = json.load(f) or {}
-        except Exception:
-            history = {}
-
-    results = []
-    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    for idx, item in enumerate(checks_cfg[:4]):
-        url = item.get("url", "")
-        sid = item.get("id") or f"svc_{idx}"
+def probe_url(url: str):
+    """Проверяет доступность URL (HEAD -> GET) с повторной попыткой при сбое."""
+    for attempt in range(2):
         ok, ms = False, 0
         t0 = time.perf_counter()
         try:
@@ -654,10 +750,53 @@ def check_services_and_history(checks_cfg: list, hist_path: str = "assets/uptime
                 ok = e.code < 400 or e.code in (401, 403)
             except Exception:
                 ok, ms = False, 0
+        if ok:
+            return True, ms
+        if attempt == 0:
+            time.sleep(2)
+    return False, 0
+
+
+def check_services_and_history(checks_cfg: list, hist_path: str = "assets/uptime.json"):
+    history = {}
+    if os.path.exists(hist_path):
+        try:
+            with open(hist_path, "r", encoding="utf-8") as f:
+                history = json.load(f) or {}
+        except Exception:
+            history = {}
+
+    results = []
+    now_utc = datetime.now(timezone.utc)
+    now_iso = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+    now_msk = (now_utc + timedelta(hours=3)).strftime("%d.%m %H:%M МСК")
+
+    for idx, item in enumerate(checks_cfg[:4]):
+        url = item.get("url", "")
+        sid = item.get("id") or f"svc_{idx}"
+        name_ru = item.get("name_ru", "Сервис")
+        ok, ms = probe_url(url)
 
         bars = history.get(sid, [])
         if not isinstance(bars, list):
             bars = []
+        prev_ok = bars[-1].get("ok", True) if bars else True
+
+        if prev_ok and not ok:
+            send_tg_alert(
+                f"🔴 <b>Сервис недоступен</b>\n"
+                f"Сервис: <b>{html.escape(name_ru)}</b>\n"
+                f"URL: {html.escape(url)}\n"
+                f"Время: {now_msk}"
+            )
+        elif not prev_ok and ok:
+            send_tg_alert(
+                f"🟢 <b>Сервис восстановлен</b>\n"
+                f"Сервис: <b>{html.escape(name_ru)}</b>\n"
+                f"URL: {html.escape(url)}\n"
+                f"Пинг: <code>{ms} мс</code> • {now_msk}"
+            )
+
         bars.append({"ok": ok, "ms": ms, "ts": now_iso})
         bars = bars[-24:]
         history[sid] = bars
@@ -667,7 +806,7 @@ def check_services_and_history(checks_cfg: list, hist_path: str = "assets/uptime
 
         results.append({
             "id": sid,
-            "name_ru": item.get("name_ru", "Сервис"),
+            "name_ru": name_ru,
             "name_en": item.get("name_en", "Service"),
             "url": url,
             "ok": ok,
@@ -848,9 +987,24 @@ def generate_hero_svg(hero_cfg: dict, counts: dict, t: dict, lang: str, mode: st
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(svg)
 
+
 def resolve_announcement(ann_cfg: dict, log_entries: list) -> dict:
     res = dict(ann_cfg or {})
-    if str(res.get("mode", "manual")).lower() != "auto" or not log_entries:
+    mode = str(res.get("mode", "manual")).lower()
+
+    if mode == "manual":
+        exp_raw = str(res.get("expires") or "").strip()
+        if exp_raw:
+            try:
+                exp_date = datetime.strptime(exp_raw, "%Y-%m-%d").date()
+                today_msk = datetime.now(timezone(timedelta(hours=3))).date()
+                if today_msk > exp_date:
+                    print(f"[announcement] manual banner expired ({exp_raw}), switching to auto")
+                    mode = "auto"
+            except ValueError:
+                print(f"[announcement] invalid expires format: {exp_raw}")
+
+    if mode != "auto" or not log_entries:
         return res
 
     excludes = [str(x).strip().lower() for x in (res.get("exclude") or []) if str(x).strip()]
@@ -863,7 +1017,6 @@ def resolve_announcement(ann_cfg: dict, log_entries: list) -> dict:
     date_str = top.get("date") or ""
     b_raw = str(top.get("badge_ru") or "").strip()
     is_release = bool(b_raw) and any(ch.isdigit() for ch in b_raw) and not b_raw.startswith(("+", "★"))
-
     same_day = [e for e in candidates if e.get("date") == date_str]
 
     if is_release:
@@ -889,6 +1042,7 @@ def resolve_announcement(ann_cfg: dict, log_entries: list) -> dict:
         res["text_en"] = f"{top['repo']} — {top['msg_en']}"
 
     return res
+
 
 def generate_announcement_svg(ann_cfg: dict, t: dict, lang: str, mode: str):
     out_path = f"assets/news_{lang}_{mode}.svg"
@@ -935,7 +1089,6 @@ def generate_announcement_svg(ann_cfg: dict, t: dict, lang: str, mode: str):
 
 
 def generate_live_status_card_svg(idx: int, r: dict, t: dict, lang: str, mode: str) -> str:
-    """Адаптивная карточка аптайма 440px (2 в ряд на ПК -> 1 колонка на телефоне)."""
     base = f"status_{idx}_{lang}"
     out_path = f"assets/{base}_{mode}.svg"
     now_msk = datetime.now(timezone(timedelta(hours=3)))
@@ -1024,50 +1177,48 @@ def generate_architecture_svg(arch_cfg: dict, t: dict, lang: str, mode: str):
     deploy_raw = cfg.get("deploy_nodes") or []
     flow_raw = cfg.get("flow_nodes") or cfg.get("nodes") or []
 
-    # --- Уровень 1: 3 серверных узла (Бот ⇄ Панель-центр → Ноды) ---
     if not deploy_raw:
         if lang == "ru":
             deploy_raw = [
-                {"tag_ru": "ШАГ 3 • donmatteo-bot", "title_ru": "Бот и Веб-кабинет", "color": "green",
-                 "lines_ru": ["• bash install.sh + license.key", "• Bedolaga: оригинал / форк (.env)", "• PostgreSQL 18 + Psiphon (ИИ)", "• UFW/nftables + CertWarden SSL"]},
-                {"tag_ru": "ШАГ 1 • donmatteo-panel", "title_ru": "Панель и SSL-центр", "color": "primary",
-                 "lines_ru": ["• bash install.sh + license.key", "• Remnawave + SSO TinyAuth", "• CertWarden Wildcard SSL", "• Sub-страница и TG Mini-App"]},
-                {"tag_ru": "ШАГ 2 • donmatteo-node", "title_ru": "Кластер VPN-нод", "color": "secondary",
-                 "lines_ru": ["• bash install.sh + license.key", "• Xray (cdnfix) + сайт selfsteal", "• L3-L7 nftables + Self-Heal", "• Psiphon / WARP + доп. страны"]},
+                {"tag_ru": "АВТОНОМНО • donmatteo-bot", "title_ru": "Бот и Веб-кабинет", "color": "green",
+                 "lines_ru": ["• Оригинал или свой форк (.env)", "• Автомиграция PostgreSQL 18", "• Psiphon для ИИ + UFW/nftables", "• SSL: CertWarden / Certbot / свой"]},
+                {"tag_ru": "АВТОНОМНО • donmatteo-panel", "title_ru": "Панель и SSL-центр", "color": "primary",
+                 "lines_ru": ["• Remnawave + SSO TinyAuth", "• Sub-страница и TG Mini-App", "• Центр SSL CertWarden (опция)", "• Certbot / ручной SSL + nftables"]},
+                {"tag_ru": "АВТОНОМНО • donmatteo-node", "title_ru": "Кластер VPN-нод", "color": "secondary",
+                 "lines_ru": ["• Xray (cdnfix) + CDN + Real IP", "• selfsteal + медиа-заглушка CDN", "• L3-L7 nftables + Self-Heal", "• Psiphon / WARP + доп. страны"]},
             ]
         else:
             deploy_raw = [
-                {"tag_en": "STEP 3 • donmatteo-bot", "title_en": "Bot & Web Cabinet", "color": "green",
-                 "lines_en": ["• bash install.sh + license.key", "• Bedolaga: original / fork (.env)", "• PostgreSQL 18 + Psiphon (AI)", "• UFW/nftables + CertWarden SSL"]},
-                {"tag_en": "STEP 1 • donmatteo-panel", "title_en": "Panel & SSL Center", "color": "primary",
-                 "lines_en": ["• bash install.sh + license.key", "• Remnawave + SSO TinyAuth", "• CertWarden Wildcard SSL", "• Sub Page & TG Mini-App"]},
-                {"tag_en": "STEP 2 • donmatteo-node", "title_en": "VPN Node Fleet", "color": "secondary",
-                 "lines_en": ["• bash install.sh + license.key", "• Xray (cdnfix) + selfsteal stub", "• L3-L7 nftables + Self-Heal", "• Psiphon / WARP + Countries"]},
+                {"tag_en": "STANDALONE • donmatteo-bot", "title_en": "Bot & Web Cabinet", "color": "green",
+                 "lines_en": ["• Original or any fork via .env", "• Auto PostgreSQL 18 + Rollback", "• Psiphon for AI + UFW/nftables", "• SSL: CertWarden / Certbot / own"]},
+                {"tag_en": "STANDALONE • donmatteo-panel", "title_en": "Panel & SSL Center", "color": "primary",
+                 "lines_en": ["• Remnawave + TinyAuth SSO", "• Sub Page & Telegram Mini-App", "• CertWarden SSL Hub (optional)", "• Certbot / Manual SSL + nftables"]},
+                {"tag_en": "STANDALONE • donmatteo-node", "title_en": "VPN Node Fleet", "color": "secondary",
+                 "lines_en": ["• Xray (cdnfix) + CDN + Real IP", "• selfsteal + CDN stealth media", "• L3-L7 nftables + Self-Heal", "• Psiphon / WARP + Extra Geo"]},
             ]
 
     if not flow_raw:
         if lang == "ru":
             flow_raw = [
                 {"tag_ru": "01 • ПОДПИСКА", "title_ru": "Клиент и Бот", "sub1_ru": "Оплата в боте / кабинете", "sub2_ru": "Импорт в 1 клик (Happ/Xray)", "color": "primary"},
-                {"tag_ru": "02 • ТРАНСПОРТ", "title_ru": "Вход в сеть", "sub1_ru": "Reality • Hysteria2 • XHTTP", "sub2_ru": "Yandex / Selectel CDN", "color": "green"},
-                {"tag_ru": "03 • ЗАЩИТА НОДЫ", "title_ru": "Фильтрация", "sub1_ru": "nftables + Anti-Scanner", "sub2_ru": "selfsteal • ядро cdnfix", "color": "secondary"},
-                {"tag_ru": "04 • ВЫХОД", "title_ru": "Маршрутизация", "sub1_ru": "Прямой выход с ноды", "sub2_ru": "Psiphon (AI/страны) • WARP", "color": "accent"},
+                {"tag_ru": "02 • ТРАНСПОРТ", "title_ru": "Вход в сеть", "sub1_ru": "Reality • Hysteria2 • XHTTP", "sub2_ru": "CDN-туннели + реальный IP", "color": "green"},
+                {"tag_ru": "03 • ЗАЩИТА НОДЫ", "title_ru": "Маскировка", "sub1_ru": "nftables + сайт selfsteal", "sub2_ru": "Медиа-заглушка CDN • cdnfix", "color": "secondary"},
+                {"tag_ru": "04 • ВЫХОД", "title_ru": "Маршрутизация", "sub1_ru": "Прямой выход с IP ноды", "sub2_ru": "Psiphon (AI/страны) • WARP", "color": "accent"},
             ]
         else:
             flow_raw = [
                 {"tag_en": "01 • SUBSCRIPTION", "title_en": "Client & Bot", "sub1_en": "Checkout in Bot / Portal", "sub2_en": "1-Click Import (Happ/Xray)", "color": "primary"},
-                {"tag_en": "02 • TRANSPORT", "title_en": "Network Entry", "sub1_en": "Reality • Hysteria2 • XHTTP", "sub2_en": "Yandex / Selectel CDN", "color": "green"},
-                {"tag_en": "03 • HARDENING", "title_en": "Node Shield", "sub1_en": "nftables + Anti-Scanner", "sub2_en": "selfsteal • cdnfix core", "color": "secondary"},
-                {"tag_en": "04 • EGRESS", "title_en": "Smart Routing", "sub1_en": "Direct Node Egress", "sub2_en": "Psiphon (AI/Geo) • WARP", "color": "accent"},
+                {"tag_en": "02 • TRANSPORT", "title_en": "Network Entry", "sub1_en": "Reality • Hysteria2 • XHTTP", "sub2_en": "CDN Tunnels + Real Client IP", "color": "green"},
+                {"tag_en": "03 • HARDENING", "title_en": "Node Shield", "sub1_en": "nftables + selfsteal stub", "sub2_en": "CDN Stealth Media • cdnfix", "color": "secondary"},
+                {"tag_en": "04 • EGRESS", "title_en": "Smart Routing", "sub1_en": "Direct Node IP Egress", "sub2_en": "Psiphon (AI/Geo) • WARP", "color": "accent"},
             ]
 
-    stage1_lbl = str(cfg.get(f"stage1_{lang}") or ("ЭТАП 1 • УСТАНОВКА И СВЯЗКА СЕРВЕРОВ" if lang == "ru" else "STAGE 1 • SERVER DEPLOYMENT & MESH"))
-    stage1_badge = str(cfg.get(f"stage1_badge_{lang}") or "GO-AGENTS • DOCKER • NFTABLES")
-    mesh_lbl = str(cfg.get(f"mesh_{lang}") or ("СВЯЗКА: Panel ⇄ Bot (API + CertWarden SSL)  •  Panel → Node (:2222 IP-Lock + SSL)" if lang == "ru" else "MESH: Panel ⇄ Bot (API + CertWarden SSL)  •  Panel → Node (:2222 IP-Lock + SSL)"))
-    stage2_lbl = str(cfg.get(f"stage2_{lang}") or ("ЭТАП 2 • КАК ПОДКЛЮЧАЕТСЯ КЛИЕНТ И ИДЁТ ТРАФИК" if lang == "ru" else "STAGE 2 • CLIENT CONNECTION & TRAFFIC FLOW"))
-    foot = str(cfg.get(f"footer_{lang}") or cfg.get("footer") or ("УПРАВЛЕНИЕ: --UPDATE / --JOB  •  NA-STATUS / NA-TOP  •  SELF-HEAL" if lang == "ru" else "OPS: --UPDATE / --JOB  •  NA-STATUS / NA-TOP  •  SELF-HEAL"))
+    stage1_lbl = str(cfg.get(f"stage1_{lang}") or ("УРОВЕНЬ 1 • НЕЗАВИСИМЫЕ GO-АГЕНТЫ (ВМЕСТЕ ИЛИ ПО ОТДЕЛЬНОСТИ)" if lang == "ru" else "LAYER 1 • STANDALONE GO AGENTS (TOGETHER OR INDEPENDENTLY)"))
+    stage1_badge = str(cfg.get(f"stage1_badge_{lang}") or "SSL: CERTWARDEN / CERTBOT / OWN")
+    mesh_lbl = str(cfg.get(f"mesh_{lang}") or ("МОДУЛЬНОСТЬ: каждый агент автономен  •  Опционально: CertWarden SSL от панели или Certbot / свои SSL" if lang == "ru" else "MODULARITY: every agent runs standalone  •  Optional: Panel CertWarden SSL or Certbot / own SSL"))
+    stage2_lbl = str(cfg.get(f"stage2_{lang}") or ("УРОВЕНЬ 2 • КАК ПОДКЛЮЧАЕТСЯ КЛИЕНТ И ИДЁТ ТРАФИК" if lang == "ru" else "LAYER 2 • CLIENT CONNECTION & TRAFFIC FLOW"))
+    foot = str(cfg.get(f"footer_{lang}") or cfg.get("footer") or ("ЭКСПЛУАТАЦИЯ: ФОНОВЫЕ ОБНОВЛЕНИЯ (--UPDATE / --JOB)  •  NA-STATUS / NA-TOP  •  SELF-HEAL" if lang == "ru" else "OPERATIONS: BACKGROUND UPDATES (--UPDATE / --JOB)  •  NA-STATUS / NA-TOP  •  SELF-HEAL"))
 
-    # Рендер 3 серверных блоков (x=22, bw=262, gap=35 -> 22+262+35+262+35+262=878)
     deploy_boxes = []
     d_count = min(3, len(deploy_raw))
     d_gap = 35
@@ -1095,10 +1246,8 @@ def generate_architecture_svg(arch_cfg: dict, t: dict, lang: str, mode: str):
             + lines_svg
         )
 
-    # Коннекторы между 3 серверами
     deploy_conns = ""
     if d_count == 3:
-        # Левый (Бот) ⇄ Центр (Панель): сверху API ->, снизу <- SSL
         g1 = 22 + d_bw
         deploy_conns += (
             f'<line x1="{g1}" y1="108" x2="{g1 + d_gap}" y2="108" stroke="{t["border"]}" stroke-width="2"/>'
@@ -1108,7 +1257,6 @@ def generate_architecture_svg(arch_cfg: dict, t: dict, lang: str, mode: str):
             f'<line class="flowRev" x1="{g1}" y1="128" x2="{g1 + d_gap}" y2="128" stroke="{t["primary"]}" stroke-width="2" stroke-dasharray="5 5"/>'
             f'<polygon points="{g1},128 {g1 + 7},124 {g1 + 7},132" fill="{t["primary"]}"/>'
         )
-        # Центр (Панель) → Правый (Ноды): SSL + :2222
         g2 = 22 + 2 * d_bw + d_gap
         deploy_conns += (
             f'<line x1="{g2}" y1="108" x2="{g2 + d_gap}" y2="108" stroke="{t["border"]}" stroke-width="2"/>'
@@ -1119,7 +1267,6 @@ def generate_architecture_svg(arch_cfg: dict, t: dict, lang: str, mode: str):
             f'<polygon points="{g2 + d_gap},128 {g2 + d_gap - 7},124 {g2 + d_gap - 7},132" fill="{t["secondary"]}"/>'
         )
 
-    # --- Уровень 2: 4 этапа клиентского подключения и трафика ---
     f_count = max(1, min(4, len(flow_raw)))
     f_gap = 24
     f_bw = (856 - (f_count - 1) * f_gap) // f_count
@@ -1185,25 +1332,15 @@ def generate_architecture_svg(arch_cfg: dict, t: dict, lang: str, mode: str):
     <rect class="ascan" x="0" y="0" width="220" height="2.5" fill="url(#aScanG)"/>
   </g>
   <rect x="0.75" y="0.75" width="898.5" height="424.5" rx="15.25" stroke="{t['border']}" stroke-width="1.5"/>
-
-  <!-- Заголовок Этапа 1 -->
   <text x="22" y="27" fill="{t['primary']}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.7">{html.escape(stage1_lbl)}</text>
   <text x="878" y="27" text-anchor="end" fill="{t['text_muted']}" font-family="Segoe UI, Consolas, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.5">{html.escape(stage1_badge)}</text>
-
   {deploy_conns}
   {"".join(deploy_boxes)}
-
-  <!-- Шина связки серверов -->
   <rect x="22" y="208" width="856" height="28" rx="14" fill="{t['sub_bg']}" stroke="{t['border']}" stroke-width="1.2"/>
   <text x="450" y="226" text-anchor="middle" fill="{t['primary']}" font-family="Segoe UI, Consolas, sans-serif" font-size="11" font-weight="700" letter-spacing="0.4">{html.escape(mesh_lbl)}</text>
-
-  <!-- Заголовок Этапа 2 -->
   <text x="22" y="259" fill="{t['green']}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.7">{html.escape(stage2_lbl)}</text>
-
   {flow_conns}
   {"".join(flow_boxes)}
-
-  <!-- Нижняя строка эксплуатации -->
   <text x="450" y="409" text-anchor="middle" fill="{t['text_muted']}" font-family="Segoe UI, Consolas, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.7">{html.escape(foot)}</text>
 </svg>'''
     with open(out_path, "w", encoding="utf-8") as f:
@@ -1479,6 +1616,7 @@ def generate_private_card(idx: int, item: dict, live_meta: dict, t: dict, lang: 
         f.write(svg)
     return base
 
+
 def generate_roadmap_card(idx: int, item: dict, t: dict, lang: str, mode: str) -> str:
     base = f"roadmap_{idx}_{lang}"
     out_path = f"assets/{base}_{mode}.svg"
@@ -1701,12 +1839,12 @@ def generate_langs_svg(auto_langs: dict, has_private: bool, core_langs_cfg, t: d
 def generate_cta_svg(cta_cfg: dict, t: dict, lang: str, mode: str):
     out_path = f"assets/cta_{lang}_{mode}.svg"
     badge = html.escape(cta_cfg.get(f"badge_{lang}", "DONMATTEO-SHOP • ЛИЦЕНЗИИ И ПОДДЕРЖКА" if lang == "ru" else "DONMATTEO-SHOP • LICENSES & SUPPORT"))
-    title = html.escape(cta_cfg.get(f"title_{lang}", "Готовые автоустановщики под продакшен" if lang == "ru" else "Production-Ready Server Auto-Installers"))
+    title = html.escape(cta_cfg.get(f"title_{lang}", "Независимые автоустановщики под продакшен" if lang == "ru" else "Standalone Production Auto-Installers"))
     btn = html.escape(cta_cfg.get(f"btn_{lang}", "ОТКРЫТЬ SHOP ↗" if lang == "ru" else "OPEN SHOP ↗"))
     points = cta_cfg.get(f"points_{lang}") or (
-        ["Полная настройка серверов", "Оригинал и любые форки (.env)", "Поддержка в Shop (сайт и бот)"]
+        ["Panel • Nodes • Bot ставятся раздельно", "CertWarden, Certbot или свои SSL", "Поддержка в Shop (сайт и бот)"]
         if lang == "ru"
-        else ["Full Server Provisioning", "Original & Any Fork (.env)", "Support in Shop (Web & Bot)"]
+        else ["Panel • Nodes • Bot run independently", "CertWarden, Certbot, or own SSL", "Support in Shop (Web & Bot)"]
     )
     pts_line = "   •   ".join(str(p) for p in points[:3])
 
@@ -1813,10 +1951,9 @@ def build_nav(display: dict, lang: str) -> str:
     for key, nav_key in [
         ("showcase_cards", "nav_cards"), ("architecture", "nav_arch"),
         ("own_projects", "nav_own"), ("shop_private", "nav_private"),
-        ("roadmap", "nav_roadmap"),
-        ("faq", "nav_faq"), ("forks", "nav_forks"),
-        ("archive", "nav_archive"), ("terminal_log", "nav_term"),
-        ("telemetry", "nav_telemetry"),
+        ("roadmap", "nav_roadmap"), ("faq", "nav_faq"),
+        ("forks", "nav_forks"), ("archive", "nav_archive"),
+        ("terminal_log", "nav_term"), ("telemetry", "nav_telemetry"),
     ]:
         if display.get(key, True):
             label, anchor = txt[nav_key]
@@ -1930,6 +2067,7 @@ def build_shop_private_section(items, priv_card_meta: dict, links: dict, theme_p
 {chr(10).join(cards_html)}
 </div>"""
 
+
 def build_roadmap_section(items: list, links: dict, theme_pair: dict, lang: str) -> str:
     if not items:
         return ""
@@ -1952,6 +2090,7 @@ def build_roadmap_section(items: list, links: dict, theme_pair: dict, lang: str)
 <div align="center">
 {chr(10).join(cards_html)}
 </div>"""
+
 
 def build_faq_section(faq_items: list, lang: str) -> str:
     if not faq_items:
@@ -2026,7 +2165,7 @@ def build_telemetry_section(lang: str):
 </div>"""
 
 
-def render_page(cfg, profile, repos, priv_count, priv_card_meta, contrib_stats, auto_langs, counts, status_res, log_entries, theme_pair, lang: str) -> str:
+def render_page(cfg, own_items, profile, repos, priv_count, priv_card_meta, contrib_stats, auto_langs, counts, status_res, log_entries, theme_pair, lang: str) -> str:
     txt = I18N[lang]
     display = cfg.get("display", {})
     links = cfg.get("links", {})
@@ -2084,8 +2223,8 @@ def render_page(cfg, profile, repos, priv_count, priv_card_meta, contrib_stats, 
             f'<div align="center">\n  <a href="{cabinet_url}">{picture_tag(f"arch_{lang}", "100%", "Architecture")}</a>\n</div>'
         )
 
-    if display.get("own_projects", True) and cfg.get("own_projects"):
-        sec = build_repo_cards_section("own", "sec_own", "🚀", cfg["own_projects"], repos, links, theme_pair, auto_archived, lang, is_fork=False, keep_archived=True)
+    if display.get("own_projects", True) and own_items:
+        sec = build_repo_cards_section("own", "sec_own", "🚀", own_items, repos, links, theme_pair, auto_archived, lang, is_fork=False, keep_archived=True)
         if sec:
             parts.append(sec)
 
@@ -2135,26 +2274,64 @@ def render_page(cfg, profile, repos, priv_count, priv_card_meta, contrib_stats, 
 
 def main():
     os.makedirs("assets", exist_ok=True)
+    cfg = load_catalog_safe("catalog.yml")
+    cache = load_cache()
+
     for old_svg in glob.glob("assets/*.svg"):
         if os.path.basename(old_svg) not in ("snake_dark.svg", "snake_light.svg"):
             os.remove(old_svg)
 
-    with open("catalog.yml", "r", encoding="utf-8") as f:
-        cfg = yaml.safe_load(f) or {}
-
     theme_pair = THEMES.get(cfg.get("theme", "cyber"), THEMES["cyber"])
     profile = fetch_user_profile()
     repos = fetch_repos()
-    priv_repos = fetch_private_repos()
+    own_items = apply_auto_discover(cfg, repos)
+
+    priv_repos, priv_err = fetch_private_repos()
+    if priv_err in (401, 403):
+        last_alert = float(cache.get("last_token_alert_ts") or 0)
+        if time.time() - last_alert >= 86400:
+            send_tg_alert(
+                f"🔑 <b>Проблема с PRIVATE_STATS_TOKEN (HTTP {priv_err})</b>\n"
+                f"Токен истёк или потерял права на приватные репозитории.\n"
+                f"Статистика и лента временно подставляются из кэша — обновите секрет в GitHub."
+            )
+            cache["last_token_alert_ts"] = int(time.time())
+
+    if priv_repos:
+        priv_count = len(priv_repos)
+        priv_card_meta, priv_log_entries = collect_private_telemetry(priv_repos, cfg)
+        auto_langs = fetch_language_bytes(repos, priv_repos)
+        cache["priv_count"] = priv_count
+        cache["priv_card_meta"] = priv_card_meta
+        cache["priv_log_entries"] = priv_log_entries
+        if auto_langs:
+            cache["auto_langs"] = auto_langs
+    elif PRIVATE_TOKEN and cache.get("priv_count"):
+        print("[cache] using cached private telemetry & languages")
+        priv_count = int(cache.get("priv_count", 0))
+        priv_card_meta = cache.get("priv_card_meta") or {}
+        priv_log_entries = cache.get("priv_log_entries") or []
+        auto_langs = cache.get("auto_langs") or fetch_language_bytes(repos, [])
+    else:
+        priv_count = 0
+        priv_card_meta, priv_log_entries = {}, []
+        auto_langs = fetch_language_bytes(repos, [])
+
     contrib_stats = fetch_contribution_stats()
-    auto_langs = fetch_language_bytes(repos, priv_repos)
-    priv_card_meta, priv_log_entries = collect_private_telemetry(priv_repos, cfg)
+    if contrib_stats:
+        cache["contrib_stats"] = contrib_stats
+    elif cache.get("contrib_stats"):
+        print("[cache] using cached GraphQL contribution stats")
+        contrib_stats = cache.get("contrib_stats")
+
+    save_cache(cache)
+
     status_res = check_services_and_history(cfg.get("status_checks", [])) if cfg.get("display", {}).get("live_status", True) else []
     need_log = cfg.get("display", {}).get("terminal_log", True) or (cfg.get("announcement") or {}).get("enabled", False)
     log_entries = fetch_activity_log(repos, priv_log_entries, cfg, limit=5) if need_log else []
 
     counts = {
-        "own": len(cfg.get("own_projects", [])),
+        "own": len(own_items),
         "private": len(cfg.get("shop_private", [])),
         "forks": len(cfg.get("forks", [])),
         "stars": sum(r.get("stargazers_count", 0) for r in repos.values()),
@@ -2166,8 +2343,8 @@ def main():
         generate_lang_bar_svg(t, "ru", mode)
         generate_lang_bar_svg(t, "en", mode)
 
-    ru_content = render_page(cfg, profile, repos, len(priv_repos), priv_card_meta, contrib_stats, auto_langs, counts, status_res, log_entries, theme_pair, "ru")
-    en_content = render_page(cfg, profile, repos, len(priv_repos), priv_card_meta, contrib_stats, auto_langs, counts, status_res, log_entries, theme_pair, "en")
+    ru_content = render_page(cfg, own_items, profile, repos, priv_count, priv_card_meta, contrib_stats, auto_langs, counts, status_res, log_entries, theme_pair, "ru")
+    en_content = render_page(cfg, own_items, profile, repos, priv_count, priv_card_meta, contrib_stats, auto_langs, counts, status_res, log_entries, theme_pair, "en")
 
     full_readme = f"""<details open>
 <summary>{picture_tag("lang_ru", "94%", "Русская версия", align="absmiddle")}</summary>
