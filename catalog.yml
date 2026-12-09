@@ -253,13 +253,40 @@ own_projects:
     desc_en: "Custom automation toolkit by Reshala (development shifted to auto-installers for Remnawave panel, nodes, and Bedolaga bot + web cabinet)"
 
 # ------------------------------------------------------------------------------
-# 2. ПРИВАТНОЕ ЯДРО ЭКОСИСТЕМЫ
+# 2. ПРИВАТНОЕ ЯДРО ЭКОСИСТЕМЫ (названия и порядок синхронизированы с Архитектурой)
 # ------------------------------------------------------------------------------
 shop_private:
+  - name: "donmatteo-panel (Remnawave)"
+    match: ["panel"]
+    scope_ru: "ШАГ 1 • Панель и SSL-центр"
+    scope_en: "STEP 1 • Panel & SSL Center"
+    access_ru: "АВТОУСТАНОВЩИК"
+    access_en: "AUTO-INSTALLER"
+    url: "https://reshala-app-portal.ru"
+    desc_ru: "Go-агент деплоя Remnawave: SSO TinyAuth, центр Wildcard SSL CertWarden для всех серверов, Sub-страница, Mini-App и защита nftables"
+    desc_en: "Go deployment agent for Remnawave: TinyAuth SSO, central CertWarden Wildcard SSL for all servers, Sub page, Mini-App & nftables"
+  - name: "donmatteo-node (Remnawave)"
+    match: ["node"]
+    scope_ru: "ШАГ 2 • Кластер VPN-нод"
+    scope_en: "STEP 2 • VPN Node Fleet"
+    access_ru: "АВТОУСТАНОВЩИК"
+    access_en: "AUTO-INSTALLER"
+    url: "https://reshala-app-portal.ru"
+    desc_ru: "Защищённый деплой нод: L3-L7 nftables, авто-заглушка selfsteal, Yandex/Selectel CDN, ядро cdnfix, Psiphon/WARP, доп. страны и Self-Heal"
+    desc_en: "Hardened node deployer: L3-L7 nftables, selfsteal stub site, Yandex/Selectel CDN, cdnfix core, Psiphon/WARP, extra countries & Self-Heal"
+  - name: "donmatteo-bot (Bedolaga)"
+    match: ["bedolaga", "bot"]
+    scope_ru: "ШАГ 3 • Бот и Веб-кабинет"
+    scope_en: "STEP 3 • Bot & Web Cabinet"
+    access_ru: "АВТОУСТАНОВЩИК"
+    access_en: "AUTO-INSTALLER"
+    url: "https://reshala-app-portal.ru"
+    desc_ru: "Автоустановщик бота и кабинета под продакшен: оригинал или свой форк (репо + ветка в .env), автомиграция PG 18, Psiphon для ИИ и nftables"
+    desc_en: "Production bot & cabinet installer: original or custom fork (repo + branch in .env), PG 18 auto-migration, Psiphon AI proxy & nftables"
   - name: "Bot+Cabinet (forks Bedolaga)"
     match: ["cabinet", "portal", "web"]
-    scope_ru: "Веб / Бот • TS + Python"
-    scope_en: "Web / Bot • TS + Python"
+    scope_ru: "ВНУТРИ • TS + Python"
+    scope_en: "INTERNAL • TS + Python"
     access_ru: "ВНУТРЕННИЙ ФОРК"
     access_en: "INTERNAL ONLY"
     cta_ru: "НЕ ПРОДАЁТСЯ • FAQ ↓"
@@ -268,37 +295,10 @@ shop_private:
     url_en: "#-quick-start--faq"
     desc_ru: "Личный форк веб-кабинета и бота Bedolaga с глубокой переработкой — используется только внутри, не продаётся и не распространяется"
     desc_en: "Personal fork of Bedolaga web cabinet and bot rebuilt from the ground up — strictly internal, not sold or distributed"
-  - name: "DonMatteo Panel Remnawave"
-    match: ["panel"]
-    scope_ru: "Панель • Go + Shell"
-    scope_en: "Panel • Go + Shell"
-    access_ru: "АВТОУСТАНОВЩИК"
-    access_en: "AUTO-INSTALLER"
-    url: "https://reshala-app-portal.ru"
-    desc_ru: "Go-агент деплоя Remnawave: SSO TinyAuth, центр Wildcard SSL CertWarden для всех серверов, Sub-страница, Mini-App и защита nftables"
-    desc_en: "Go deployment agent for Remnawave: TinyAuth SSO, central CertWarden Wildcard SSL for all servers, Sub page, Mini-App & nftables"
-  - name: "DonMatteo Node Remnawave"
-    match: ["node"]
-    scope_ru: "VPN-Ноды • Go + Shell"
-    scope_en: "VPN Nodes • Go + Shell"
-    access_ru: "АВТОУСТАНОВЩИК"
-    access_en: "AUTO-INSTALLER"
-    url: "https://reshala-app-portal.ru"
-    desc_ru: "Защищённый деплой нод: L3-L7 nftables, авто-заглушка selfsteal, Yandex/Selectel CDN, ядро cdnfix, Psiphon/WARP, доп. страны и Self-Heal"
-    desc_en: "Hardened node deployer: L3-L7 nftables, selfsteal stub site, Yandex/Selectel CDN, cdnfix core, Psiphon/WARP, extra countries & Self-Heal"
-  - name: "DonMatteo Bot Bedolaga"
-    match: ["bedolaga", "bot"]
-    scope_ru: "Бот + Кабинет • Go + Shell"
-    scope_en: "Bot + Cabinet • Go + Shell"
-    access_ru: "АВТОУСТАНОВЩИК"
-    access_en: "AUTO-INSTALLER"
-    url: "https://reshala-app-portal.ru"
-    desc_ru: "Автоустановщик бота и кабинета под продакшен: оригинал или свой форк (репо + ветка в .env), автомиграция PG 18, Psiphon для ИИ и nftables"
-    desc_en: "Production bot & cabinet installer: original or custom fork (repo + branch in .env), PG 18 auto-migration, Psiphon AI proxy & nftables"
   - name: "MyRemnawave & Skaner"
     match: ["myremnawave", "skaner", "scanner"]
-    scope_ru: "Remnawave • Shell + Python"
-    scope_en: "Remnawave • Shell + Python"
+    scope_ru: "УТИЛИТЫ • Shell + Python"
+    scope_en: "UTILS • Shell + Python"
     access_ru: "ИНФРАСТРУКТУРА"
     access_en: "PRIVATE INFRA"
     url: "https://reshala-app-portal.ru"
