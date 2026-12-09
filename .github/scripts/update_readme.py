@@ -72,10 +72,18 @@ THEMES = {
 
 LANG_COLORS = {
     "Python": "#3572A5", "Shell": "#22c55e", "Bash": "#22c55e", "HTML": "#e34c26", "HTML5": "#e34c26",
-    "CSS": "#6366f1", "CSS3": "#6366f1", "JavaScript": "#eab308", "TypeScript": "#3178c6",
+    "CSS": "#6366f1", "CSS3": "#6366f1", "SCSS": "#c6538c", "JavaScript": "#eab308", "TypeScript": "#3178c6",
     "Go": "#00ADD8", "Dockerfile": "#2496ed", "Docker": "#2496ed", "Nginx": "#009639",
-    "Linux": "#f59e0b", "PostgreSQL": "#336791", "Redis": "#dc382d", "Git": "#f05032",
-    "GitHub": "#8b5cf6", "Remnawave": "#38bdf8", "Xray": "#a855f7",
+    "Linux": "#f59e0b", "PostgreSQL": "#336791", "PLpgSQL": "#336791", "SQL": "#336791",
+    "Redis": "#dc382d", "Git": "#f05032", "GitHub": "#8b5cf6", "Remnawave": "#38bdf8",
+    "Xray": "#a855f7", "Vue": "#41b883", "Rust": "#dea584", "C": "#555555", "C++": "#f34b7d",
+    "PHP": "#4F5D95", "Lua": "#000080", "Makefile": "#427819", "PowerShell": "#012456",
+    "Batchfile": "#C1F12E", "Jinja": "#a52a22", "YAML": "#cb171e",
+}
+
+SHORT_LANG = {
+    "TypeScript": "TS", "JavaScript": "JS", "Dockerfile": "Docker",
+    "PowerShell": "PS1", "Batchfile": "Batch", "PLpgSQL": "SQL",
 }
 
 TECH_ALIASES = {
@@ -111,8 +119,9 @@ I18N = {
         "open_cta": "ОТКРЫТЬ ↗",
         "stats_title": "СТАТИСТИКА ПРОФИЛЯ",
         "langs_title": "ОСНОВНЫЕ ЯЗЫКИ",
-        "langs_core_sub": "публичные + приватное ядро",
-        "langs_pub_sub": "по публичным репозиториям",
+        "langs_auto_priv": "публичные + приватные (авто)",
+        "langs_auto_pub": "по публичным репам (авто)",
+        "langs_manual": "задано в catalog.yml",
         "stack_title": "ТЕХНОЛОГИЧЕСКИЙ СТЕК ЭКОСИСТЕМЫ",
         "m_stars": "Всего звёзд (Stars)", "m_forks": "Всего форков (Forks)",
         "m_repos": "Публичных репозиториев", "m_followers": "Подписчиков",
@@ -143,8 +152,9 @@ I18N = {
         "open_cta": "OPEN ↗",
         "stats_title": "PROFILE TELEMETRY",
         "langs_title": "TOP LANGUAGES",
-        "langs_core_sub": "public + private core",
-        "langs_pub_sub": "public repositories",
+        "langs_auto_priv": "public + private (auto)",
+        "langs_auto_pub": "public repos (auto)",
+        "langs_manual": "defined in catalog.yml",
         "stack_title": "ECOSYSTEM TECH STACK",
         "m_stars": "Total Stars", "m_forks": "Total Forks",
         "m_repos": "Public Repositories", "m_followers": "Followers",
@@ -192,11 +202,77 @@ def fetch_repos():
     return repos
 
 
-def resolve_private_display_name(raw_name: str, shop_private: list) -> str:
+def fetch_private_repos():
+    if not PRIVATE_TOKEN:
+        return []
+    result = []
+    page = 1
+    try:
+        while True:
+            data = api_get(
+                f"https://api.github.com/user/repos?visibility=private&sort=pushed&per_page=100&page={page}",
+                token_override=PRIVATE_TOKEN,
+            )
+            if not data:
+                break
+            result.extend(data)
+            if len(data) < 100:
+                break
+            page += 1
+    except Exception as e:
+        print(f"[private] fetch_private_repos error: {type(e).__name__} {getattr(e, 'code', '')}")
+    return result
+
+
+def fetch_language_bytes(repos: dict, priv_repos: list) -> dict:
+    totals = {}
+    seen = set()
+    targets = []
+
+    for r in priv_repos:
+        full = (r.get("full_name") or "").lower()
+        if full and full not in seen:
+            seen.add(full)
+            targets.append((r, PRIVATE_TOKEN))
+
+    for r in repos.values():
+        full = (r.get("full_name") or "").lower()
+        if not full or full in seen:
+            continue
+        if (r.get("name") or "").lower() == OWNER.lower():
+            continue
+        if r.get("fork") and r.get("stargazers_count", 0) == 0:
+            continue
+        seen.add(full)
+        targets.append((r, PRIVATE_TOKEN or TOKEN))
+
+    for r, tok in targets:
+        lang_url = r.get("languages_url")
+        fetched = False
+        if lang_url:
+            try:
+                data = api_get(lang_url, token_override=tok)
+                if isinstance(data, dict) and data:
+                    for lg, b in data.items():
+                        totals[lg] = totals.get(lg, 0) + int(b)
+                    fetched = True
+            except Exception:
+                pass
+        if not fetched:
+            lg = r.get("language")
+            if lg:
+                totals[lg] = totals.get(lg, 0) + max(1024, int(r.get("size") or 10) * 1024)
+
+    top_preview = sorted(totals.items(), key=lambda x: x[1], reverse=True)[:6]
+    print(f"[langs] auto bytes across {len(targets)} repos (priv={len(priv_repos)}): {top_preview}")
+    return totals
+
+
+def resolve_private_entry(raw_name: str, shop_private: list):
     raw_low = (raw_name or "").lower()
     if not raw_low:
-        return "DonMatteo Private Core"
-    best_name, best_score = None, 0
+        return None
+    best_item, best_score = None, 0
     for item in shop_private or []:
         disp = item.get("name") or ""
         if not disp:
@@ -207,7 +283,7 @@ def resolve_private_display_name(raw_name: str, shop_private: list) -> str:
             if not kw_low:
                 continue
             if kw_low == raw_low:
-                return disp
+                return item
             if kw_low in raw_low:
                 score += len(kw_low) * 2
         if score == 0:
@@ -216,11 +292,101 @@ def resolve_private_display_name(raw_name: str, shop_private: list) -> str:
                     score += len(w)
         if score > best_score:
             best_score = score
-            best_name = disp
-    return best_name or "DonMatteo Private Core"
+            best_item = item
+    return best_item
 
 
-def fetch_activity_log(repos: dict, cfg: dict, limit: int = 5):
+def classify_private_update(commit_msgs: list, disp_name: str, entry: dict):
+    """Безопасно определяет суть обновления без утечки текстов приватных коммитов."""
+    blob = " ".join(commit_msgs).lower()
+    rules = [
+        (("fix", "bug", "hotfix", "исправ", "фикс", "ошибк", "patch"), "исправления и повышение стабильности", "bugfixes & stability improvements"),
+        (("feat", "add", "implement", "добав", "нов", "функц", "фич"), "новые функции и доработка ядра", "new features & core enhancements"),
+        (("perf", "opt", "speed", "cache", "оптим", "ускор"), "оптимизация производительности", "performance & speed optimization"),
+        (("sec", "auth", "ssl", "tls", "token", "безопас", "шифр"), "усиление безопасности и доступа", "security & access hardening"),
+        (("ui", "ux", "css", "style", "front", "дизайн", "интерфейс", "кнопк"), "улучшение интерфейса и UX", "UI/UX design refinements"),
+        (("docker", "nginx", "deploy", "install", "server", "ci", "установ", "сервер", "деплой", "конфиг"), "апдейт автодеплоя и серверных конфигов", "auto-deploy & server config update"),
+        (("refactor", "clean", "rewrite", "рефакт", "перепис", "перераб"), "рефакторинг архитектуры модуля", "module architecture refactoring"),
+    ]
+    for keywords, ru_txt, en_txt in rules:
+        if any(k in blob for k in keywords):
+            return ru_txt, en_txt
+
+    if entry and (entry.get("log_ru") or entry.get("log_en")):
+        return (
+            entry.get("log_ru") or "развитие и актуализация модуля",
+            entry.get("log_en") or "module enhancements & sync",
+        )
+
+    dn = disp_name.lower()
+    if "panel" in dn:
+        return "апдейт автоустановщика панели Remnawave", "Remnawave panel installer update"
+    if "node" in dn:
+        return "обновление деплоя и тюнинга VPN-нод", "VPN node deployment & tuning update"
+    if "cabinet" in dn:
+        return "развитие веб-кабинета и бота Bedolaga", "Bedolaga web cabinet & bot upgrades"
+    if "bot" in dn:
+        return "апдейт установщика бота и бэкенда", "bot & backend auto-installer update"
+    if "skaner" in dn or "myremnawave" in dn:
+        return "обновление скриптов и сетевого сканера", "automation scripts & scanner update"
+    return "развитие приватного модуля экосистемы", "private ecosystem module enhancements"
+
+
+def inspect_private_repo_activity(r: dict, disp_name: str, entry: dict):
+    full_name = r.get("full_name") or ""
+    iso_ts = r.get("pushed_at") or r.get("updated_at") or ""
+    commit_msgs = []
+    recent_commits = 0
+    release_tag = ""
+
+    if full_name and PRIVATE_TOKEN:
+        try:
+            commits = api_get(
+                f"https://api.github.com/repos/{full_name}/commits?per_page=8",
+                token_override=PRIVATE_TOKEN,
+            )
+            if isinstance(commits, list) and commits:
+                first_date_str = ((commits[0].get("commit") or {}).get("committer") or {}).get("date") or iso_ts
+                if first_date_str:
+                    iso_ts = first_date_str
+                    ref_dt = datetime.fromisoformat(first_date_str.replace("Z", "+00:00"))
+                    for c in commits:
+                        c_info = c.get("commit") or {}
+                        c_date_str = (c_info.get("committer") or {}).get("date") or ""
+                        if c_date_str:
+                            c_dt = datetime.fromisoformat(c_date_str.replace("Z", "+00:00"))
+                            if (ref_dt - c_dt).total_seconds() <= 48 * 3600:
+                                recent_commits += 1
+                                commit_msgs.append((c_info.get("message") or "").splitlines()[0])
+        except Exception:
+            pass
+
+        try:
+            rel = api_get(f"https://api.github.com/repos/{full_name}/releases/latest", token_override=PRIVATE_TOKEN)
+            rel_tag = rel.get("tag_name") or ""
+            rel_ts = rel.get("published_at") or ""
+            if rel_tag and rel_ts and iso_ts:
+                rel_dt = datetime.fromisoformat(rel_ts.replace("Z", "+00:00"))
+                push_dt = datetime.fromisoformat(iso_ts.replace("Z", "+00:00"))
+                if abs((push_dt - rel_dt).total_seconds()) <= 7 * 86400:
+                    release_tag = rel_tag
+        except Exception:
+            pass
+
+    msg_ru, msg_en = classify_private_update(commit_msgs, disp_name, entry)
+    if release_tag:
+        badge_ru = badge_en = release_tag[:11]
+    elif recent_commits > 0:
+        badge_ru = f"+{recent_commits} комм."
+        badge_en = f"+{recent_commits} comm."
+    else:
+        badge_ru = "ЯДРО"
+        badge_en = "CORE"
+
+    return iso_ts, msg_ru, msg_en, badge_ru, badge_en
+
+
+def fetch_activity_log(repos: dict, priv_repos: list, cfg: dict, limit: int = 5):
     shop_private = cfg.get("shop_private") or []
     manual_entries = []
     for m in cfg.get("manual_log") or []:
@@ -228,65 +394,34 @@ def fetch_activity_log(repos: dict, cfg: dict, limit: int = 5):
             "ts": "9999-99-99T00:00:00Z",
             "date": str(m.get("date", "--.--")),
             "repo": str(m.get("repo", "DonMatteo Private Core")),
+            "lang": str(m.get("lang") or "Core"),
+            "is_private": True,
             "msg_ru": str(m.get("msg_ru") or m.get("msg") or "обновление модуля"),
             "msg_en": str(m.get("msg_en") or m.get("msg") or "module updated"),
+            "badge_ru": str(m.get("badge_ru") or "РЕЛИЗ"),
+            "badge_en": str(m.get("badge_en") or "RELEASE"),
         })
 
     auto_entries = []
-    print(f"[activity] PRIVATE_STATS_TOKEN set: {bool(PRIVATE_TOKEN)}")
+    print(f"[activity] PRIVATE_STATS_TOKEN set: {bool(PRIVATE_TOKEN)}, private repos: {len(priv_repos)}")
 
-    if PRIVATE_TOKEN:
-        try:
-            events = api_get(f"https://api.github.com/users/{OWNER}/events?per_page=30", token_override=PRIVATE_TOKEN)
-            priv_ev_cnt = 0
-            for ev in events:
-                if ev.get("public", True):
-                    continue
-                priv_ev_cnt += 1
-                iso_ts = ev.get("created_at") or ""
-                dt = iso_ts[:10]
-                date_fmt = f"{dt[8:10]}.{dt[5:7]}" if len(dt) == 10 else "--.--"
-                raw_name = (ev.get("repo", {}).get("name", "")).split("/")[-1]
-                disp_name = resolve_private_display_name(raw_name, shop_private)
-                etype = ev.get("type", "")
-                if etype == "PushEvent":
-                    cnt = len((ev.get("payload") or {}).get("commits") or []) or 1
-                    auto_entries.append({
-                        "ts": iso_ts, "date": date_fmt, "repo": disp_name,
-                        "msg_ru": f"обновлён модуль ({cnt} комм.)",
-                        "msg_en": f"module updated ({cnt} commits)",
-                    })
-                elif etype == "ReleaseEvent":
-                    auto_entries.append({
-                        "ts": iso_ts, "date": date_fmt, "repo": disp_name,
-                        "msg_ru": "выпущен новый релиз",
-                        "msg_en": "published new release",
-                    })
-            print(f"[activity] private events fetched: {priv_ev_cnt}")
-        except Exception as e:
-            print(f"[activity] private events error: {type(e).__name__} {getattr(e, 'code', '')}")
+    # 1. Приватные репозитории (имена берутся только из shop_private, описания — безопасная сводка)
+    for r in priv_repos[:8]:
+        entry = resolve_private_entry(r.get("name", ""), shop_private)
+        disp_name = entry["name"] if entry else "DonMatteo Private Core"
+        iso_ts, msg_ru, msg_en, badge_ru, badge_en = inspect_private_repo_activity(r, disp_name, entry)
+        if not iso_ts:
+            continue
+        dt = iso_ts[:10]
+        date_fmt = f"{dt[8:10]}.{dt[5:7]}" if len(dt) == 10 else "--.--"
+        lg = r.get("language") or "Core"
+        auto_entries.append({
+            "ts": iso_ts, "date": date_fmt, "repo": disp_name, "lang": lg,
+            "is_private": True, "msg_ru": msg_ru, "msg_en": msg_en,
+            "badge_ru": badge_ru, "badge_en": badge_en,
+        })
 
-        try:
-            priv_repos = api_get(
-                "https://api.github.com/user/repos?visibility=private&sort=pushed&per_page=30",
-                token_override=PRIVATE_TOKEN,
-            )
-            print(f"[activity] private repos fetched: {len(priv_repos)}")
-            for r in priv_repos:
-                iso_ts = r.get("pushed_at") or ""
-                if not iso_ts:
-                    continue
-                dt = iso_ts[:10]
-                date_fmt = f"{dt[8:10]}.{dt[5:7]}" if len(dt) == 10 else "--.--"
-                disp_name = resolve_private_display_name(r.get("name", ""), shop_private)
-                auto_entries.append({
-                    "ts": iso_ts, "date": date_fmt, "repo": disp_name,
-                    "msg_ru": "обновление кодовой базы",
-                    "msg_en": "codebase updated",
-                })
-        except Exception as e:
-            print(f"[activity] private repos error: {type(e).__name__} {getattr(e, 'code', '')}")
-
+    # 2. Публичные события (исключая сам DonMatteoVPN)
     try:
         events = api_get(f"https://api.github.com/users/{OWNER}/events/public?per_page=30")
         for ev in events:
@@ -299,19 +434,26 @@ def fetch_activity_log(repos: dict, cfg: dict, limit: int = 5):
             date_fmt = f"{dt[8:10]}.{dt[5:7]}" if len(dt) == 10 else "--.--"
             etype = ev.get("type", "")
             payload = ev.get("payload", {})
+            lg = (repos.get(repo_name.lower()) or {}).get("language") or "Code"
             if etype == "PushEvent":
                 commits = payload.get("commits") or []
-                msg = commits[-1].get("message", "").splitlines()[0] if commits else "pushed new commits"
+                cnt = len(commits) or 1
+                msg = commits[-1].get("message", "").splitlines()[0] if commits else "обновление репозитория"
+                b_ru, b_en = f"+{cnt} комм.", f"+{cnt} comm."
             elif etype == "ReleaseEvent":
-                tag = payload.get("release", {}).get("tag_name", "")
-                msg = f"released {tag}".strip()
+                tag = payload.get("release", {}).get("tag_name", "release")
+                msg = f"выпущен релиз {tag}"
+                b_ru = b_en = tag[:11]
             elif etype == "CreateEvent":
                 msg = f"created {payload.get('ref_type', 'branch')} {payload.get('ref') or ''}".strip()
-            elif etype == "ForkEvent":
-                msg = "forked repository"
+                b_ru, b_en = "NEW", "NEW"
             else:
                 continue
-            auto_entries.append({"ts": iso_ts, "date": date_fmt, "repo": repo_name, "msg_ru": msg, "msg_en": msg})
+            auto_entries.append({
+                "ts": iso_ts, "date": date_fmt, "repo": repo_name, "lang": lg,
+                "is_private": False, "msg_ru": msg, "msg_en": msg,
+                "badge_ru": b_ru, "badge_en": b_en,
+            })
     except Exception:
         pass
 
@@ -335,15 +477,19 @@ def fetch_activity_log(repos: dict, cfg: dict, limit: int = 5):
                 continue
             dt = (r.get("pushed_at") or "")[:10]
             date_fmt = f"{dt[8:10]}.{dt[5:7]}" if len(dt) == 10 else "--.--"
-            lg = r.get("language") or "repo"
+            lg = r.get("language") or "Code"
+            stars = r.get("stargazers_count", 0)
             result.append({
-                "date": date_fmt, "repo": name,
-                "msg_ru": f"синхронизировано ({lg}) • ★ {r.get('stargazers_count', 0)}",
-                "msg_en": f"synced ({lg}) • ★ {r.get('stargazers_count', 0)}",
+                "date": date_fmt, "repo": name, "lang": lg, "is_private": False,
+                "msg_ru": "синхронизация публичного репозитория",
+                "msg_en": "public repository synced",
+                "badge_ru": f"★ {stars}", "badge_en": f"★ {stars}",
             })
             seen_repos.add(name.lower())
             if len(result) >= limit:
                 break
+
+    print(f"[activity] terminal rows: {[(e['date'], e['repo'], e['badge_ru']) for e in result[:limit]]}")
     return result[:limit]
 
 
@@ -796,39 +942,83 @@ def generate_terminal_svg(entries: list, t: dict, lang: str, mode: str):
     out_path = f"assets/terminal_{lang}_{mode}.svg"
     cmd = "tail -n 5 /var/log/donmatteo_activity.log"
     title = "donmatteo@ecosystem: ~/activity"
+    live_lbl = "LIVE SYNC" if lang == "en" else "ОНЛАЙН-ЛОГ"
+    foot_right = "PRIVATE CORE + PUBLIC TELEMETRY" if lang == "en" else "ПРИВАТНОЕ ЯДРО + ПУБЛИЧНЫЕ РЕПЫ"
+    row_bg = t["sub_bg"] if mode == "dark" else t["card_bg"]
+
     rows = []
     for idx, ev in enumerate(entries[:5]):
-        y = 84 + idx * 24
+        ry = 76 + idx * 40
+        is_priv = bool(ev.get("is_private", True))
+        accent = t["primary"] if is_priv else t["green"]
+        lg_raw = ev.get("lang") or "Core"
+        lg_col = LANG_COLORS.get(lg_raw, accent)
+        lg_short = SHORT_LANG.get(lg_raw, lg_raw)[:8]
+
+        repo_name = ev.get("repo", "Module")
+        if len(repo_name) > 32:
+            repo_name = repo_name[:30] + "…"
+
         raw_msg = ev.get(f"msg_{lang}", "")
-        max_len = max(24, 96 - len(ev["repo"]))
-        clean_msg = raw_msg if len(raw_msg) <= max_len else raw_msg[:max_len - 3] + "..."
+        clean_msg = raw_msg if len(raw_msg) <= 45 else raw_msg[:42] + "…"
+        badge_txt = ev.get(f"badge_{lang}") or ("ЯДРО" if lang == "ru" else "CORE")
+
         rows.append(
-            f'<text x="22" y="{y}" font-family="Consolas, JetBrains Mono, monospace" font-size="12.5">'
-            f'<tspan fill="{t["text_muted"]}">[{html.escape(ev["date"])}]</tspan> '
-            f'<tspan fill="{t["primary"]}" font-weight="700">{html.escape(ev["repo"])}</tspan> '
-            f'<tspan fill="{t["text_muted"]}">→</tspan> '
-            f'<tspan fill="{t["text_body"]}">{html.escape(clean_msg)}</tspan></text>'
+            f'<rect x="18" y="{ry}" width="864" height="34" rx="9" fill="{row_bg}" stroke="{t["border"]}" stroke-width="1"/>'
+            f'<rect x="18" y="{ry + 7}" width="3.5" height="20" rx="1.75" fill="{accent}"/>'
+            f'<text x="32" y="{ry + 21.5}" fill="{t["text_muted"]}" font-family="Consolas, monospace" font-size="11.5" font-weight="700">{html.escape(ev["date"])}</text>'
+            f'<rect x="78" y="{ry + 7}" width="76" height="20" rx="6" fill="{lg_col}" fill-opacity="0.14" stroke="{lg_col}" stroke-opacity="0.45" stroke-width="1"/>'
+            f'<circle cx="88" cy="{ry + 17}" r="3" fill="{lg_col}"/>'
+            f'<text x="96" y="{ry + 20.8}" fill="{lg_col}" font-family="Segoe UI, Consolas, sans-serif" font-size="10.5" font-weight="800">{html.escape(lg_short)}</text>'
+            f'<text x="166" y="{ry + 21.5}" fill="{t["text_main"]}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="700">{html.escape(repo_name)}</text>'
+            f'<text x="418" y="{ry + 21.5}" fill="{accent}" font-family="Consolas, monospace" font-size="13" font-weight="700">→</text>'
+            f'<text x="436" y="{ry + 21.5}" fill="{t["text_body"]}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">{html.escape(clean_msg)}</text>'
+            f'<rect x="780" y="{ry + 6}" width="92" height="22" rx="11" fill="{accent}" fill-opacity="0.14" stroke="{accent}" stroke-opacity="0.45" stroke-width="1"/>'
+            f'<text x="826" y="{ry + 20.5}" text-anchor="middle" fill="{accent}" font-family="Segoe UI, Consolas, sans-serif" font-size="10.5" font-weight="800">{html.escape(badge_txt)}</text>'
         )
 
-    last_y = 84 + len(entries[:5]) * 24 + 4
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="222" viewBox="0 0 900 222" fill="none">
+    h = 76 + len(entries[:5]) * 40 + 34
+    prompt_y = h - 13
+
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{h}" viewBox="0 0 900 {h}" fill="none">
   <style>
     @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
+    @keyframes tPulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.3; }} }}
+    @keyframes tScan {{ 0% {{ transform: translateX(-200px); opacity: 0; }} 20% {{ opacity: 0.9; }} 80% {{ opacity: 0.9; }} 100% {{ transform: translateX(900px); opacity: 0; }} }}
     .cur {{ animation: blink 1s step-end infinite; }}
+    .tp {{ animation: tPulse 2s ease-in-out infinite; }}
+    .ts {{ animation: tScan 5s linear infinite; }}
   </style>
-  <rect width="900" height="222" rx="14" fill="{t['bg1']}"/>
-  <rect x="0.75" y="0.75" width="898.5" height="220.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
-  <path d="M1 14 C1 6.8 6.8 1 14 1 H886 C893.2 1 899 6.8 899 14 V34 H1 Z" fill="{t['card_bg']}"/>
-  <line x1="1" y1="34" x2="899" y2="34" stroke="{t['border']}" stroke-width="1"/>
-  <circle cx="22" cy="17.5" r="5" fill="#ef4444"/>
-  <circle cx="38" cy="17.5" r="5" fill="#f59e0b"/>
-  <circle cx="54" cy="17.5" r="5" fill="#10b981"/>
-  <text x="450" y="21.5" text-anchor="middle" fill="{t['text_sub']}" font-family="Consolas, monospace" font-size="12">{title}</text>
-  <text x="22" y="58" font-family="Consolas, monospace" font-size="12.5">
+  <defs>
+    <radialGradient id="tGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(840 16) rotate(145) scale(360 180)">
+      <stop offset="0%" stop-color="{t['primary']}" stop-opacity="{t['glow_op']}"/><stop offset="100%" stop-color="{t['primary']}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tScanG" x1="0" y1="0" x2="200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{t['primary']}" stop-opacity="0"/><stop offset="50%" stop-color="{t['primary']}" stop-opacity="1"/><stop offset="100%" stop-color="{t['accent']}" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="tClip"><rect width="900" height="{h}" rx="15"/></clipPath>
+  </defs>
+  <g clip-path="url(#tClip)">
+    <rect width="900" height="{h}" fill="{t['bg1']}"/>
+    <rect width="900" height="{h}" fill="url(#tGlow)"/>
+    <path d="M0 15 C0 6.7 6.7 0 15 0 H885 C893.3 0 900 6.7 900 15 V38 H0 Z" fill="{t['card_bg']}"/>
+    <rect class="ts" x="0" y="0" width="200" height="2.5" fill="url(#tScanG)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="898.5" height="{h - 1.5}" rx="14.25" stroke="{t['border']}" stroke-width="1.5"/>
+  <line x1="1" y1="38" x2="899" y2="38" stroke="{t['border']}" stroke-width="1"/>
+  <circle cx="22" cy="19" r="5" fill="#ef4444"/>
+  <circle cx="38" cy="19" r="5" fill="#f59e0b"/>
+  <circle cx="54" cy="19" r="5" fill="#10b981"/>
+  <text x="450" y="23" text-anchor="middle" fill="{t['text_sub']}" font-family="Consolas, monospace" font-size="12" font-weight="600">{title}</text>
+  <rect x="766" y="8" width="116" height="22" rx="11" fill="{t['green']}" fill-opacity="0.14" stroke="{t['green']}" stroke-opacity="0.45" stroke-width="1"/>
+  <circle class="tp" cx="779" cy="19" r="3.5" fill="{t['green']}"/>
+  <text x="830" y="22.5" text-anchor="middle" fill="{t['green']}" font-family="Segoe UI, Consolas, sans-serif" font-size="10" font-weight="800" letter-spacing="0.5">{live_lbl}</text>
+  <text x="20" y="61" font-family="Consolas, monospace" font-size="12.5">
     <tspan fill="{t['green']}" font-weight="700">root@donmatteo</tspan><tspan fill="{t['text_muted']}">:</tspan><tspan fill="{t['secondary']}">~</tspan><tspan fill="{t['text_main']}">$ {cmd}</tspan>
   </text>
   {"".join(rows)}
-  <text x="22" y="{last_y}" font-family="Consolas, monospace" font-size="12.5" fill="{t['green']}">root@donmatteo:~$ <tspan class="cur" fill="{t['primary']}">█</tspan></text>
+  <text x="20" y="{prompt_y}" font-family="Consolas, monospace" font-size="12" fill="{t['green']}">root@donmatteo:~$ <tspan class="cur" fill="{t['primary']}">█</tspan></text>
+  <text x="880" y="{prompt_y}" text-anchor="end" fill="{t['text_muted']}" font-family="Segoe UI, Consolas, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.6">{foot_right}</text>
 </svg>'''
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(svg)
@@ -1071,27 +1261,22 @@ def generate_stats_svg(profile, repos, t: dict, lang: str, mode: str):
         f.write(svg)
 
 
-def generate_langs_svg(repos, core_langs: dict, t: dict, lang: str, mode: str):
+def generate_langs_svg(auto_langs: dict, has_private: bool, core_langs_cfg, t: dict, lang: str, mode: str):
     out_path = f"assets/langs_{lang}_{mode}.svg"
     txt = I18N[lang]
-    use_core = bool(core_langs and isinstance(core_langs, dict))
-    if use_core:
-        counts = {str(k): float(v) for k, v in core_langs.items() if float(v) > 0}
-        sub_label = txt["langs_core_sub"]
-    else:
-        counts = {}
-        for r in repos.values():
-            if r.get("fork") and r.get("stargazers_count", 0) == 0:
-                continue
-            lg = r.get("language")
-            if lg:
-                counts[lg] = counts.get(lg, 0) + 1
-        if not counts:
-            counts = {"Go": 3, "Python": 3, "Shell": 2, "TypeScript": 1}
-        sub_label = txt["langs_pub_sub"]
 
-    total = sum(counts.values())
+    if isinstance(core_langs_cfg, dict) and core_langs_cfg:
+        counts = {str(k): float(v) for k, v in core_langs_cfg.items() if float(v) > 0}
+        sub_label = txt["langs_manual"]
+    else:
+        counts = {str(k): float(v) for k, v in (auto_langs or {}).items() if float(v) > 0}
+        sub_label = txt["langs_auto_priv"] if has_private else txt["langs_auto_pub"]
+
+    if not counts:
+        counts = {"Go": 3, "Python": 3, "Shell": 2, "TypeScript": 1}
+
     top = sorted(counts.items(), key=lambda x: x[1], reverse=True)[:6]
+    total = sum(v for _, v in top)
     bar_x, bar_w, cur_x = 22, 396, 22
     bar_segments = []
     for idx, (lg, cnt) in enumerate(top):
@@ -1383,7 +1568,7 @@ def build_telemetry_section(lang: str):
 </div>"""
 
 
-def render_page(cfg, profile, repos, counts, status_res, log_entries, theme_pair, lang: str) -> str:
+def render_page(cfg, profile, repos, auto_langs, has_private, counts, status_res, log_entries, theme_pair, lang: str) -> str:
     txt = I18N[lang]
     display = cfg.get("display", {})
     links = cfg.get("links", {})
@@ -1391,13 +1576,13 @@ def render_page(cfg, profile, repos, counts, status_res, log_entries, theme_pair
     cabinet_url = html.escape(links.get("cabinet_url", "https://reshala-app-portal.ru/"))
     repos_url = html.escape(links.get("repos_url", f"https://github.com/{OWNER}?tab=repositories"))
     tech_stack = cfg.get("tech_stack", ["Go", "Python", "TypeScript", "Docker", "Nginx", "Remnawave"])
-    core_langs = cfg.get("core_languages") or {}
+    core_langs_cfg = cfg.get("core_languages")
 
     for mode in ("dark", "light"):
         t = theme_pair[mode]
         generate_hero_svg(cfg.get("hero", {}), counts, t, lang, mode)
         generate_stats_svg(profile, repos, t, lang, mode)
-        generate_langs_svg(repos, core_langs, t, lang, mode)
+        generate_langs_svg(auto_langs, has_private, core_langs_cfg, t, lang, mode)
         generate_tech_stack_svg(tech_stack, t, lang, mode)
         generate_footer_svg(t, lang, mode)
 
@@ -1485,8 +1670,10 @@ def main():
     theme_pair = THEMES.get(cfg.get("theme", "cyber"), THEMES["cyber"])
     profile = fetch_user_profile()
     repos = fetch_repos()
+    priv_repos = fetch_private_repos()
+    auto_langs = fetch_language_bytes(repos, priv_repos)
     status_res = check_services_and_history(cfg.get("status_checks", [])) if cfg.get("display", {}).get("live_status", True) else []
-    log_entries = fetch_activity_log(repos, cfg, limit=5) if cfg.get("display", {}).get("terminal_log", True) else []
+    log_entries = fetch_activity_log(repos, priv_repos, cfg, limit=5) if cfg.get("display", {}).get("terminal_log", True) else []
 
     counts = {
         "own": len(cfg.get("own_projects", [])),
@@ -1501,8 +1688,8 @@ def main():
         generate_lang_bar_svg(t, "ru", mode)
         generate_lang_bar_svg(t, "en", mode)
 
-    ru_content = render_page(cfg, profile, repos, counts, status_res, log_entries, theme_pair, "ru")
-    en_content = render_page(cfg, profile, repos, counts, status_res, log_entries, theme_pair, "en")
+    ru_content = render_page(cfg, profile, repos, auto_langs, bool(priv_repos), counts, status_res, log_entries, theme_pair, "ru")
+    en_content = render_page(cfg, profile, repos, auto_langs, bool(priv_repos), counts, status_res, log_entries, theme_pair, "en")
 
     full_readme = f"""<details open>
 <summary>{picture_tag("lang_ru", "94%", "Русская версия", align="absmiddle")}</summary>
