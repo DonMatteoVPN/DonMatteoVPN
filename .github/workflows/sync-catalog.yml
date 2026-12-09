@@ -13,6 +13,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: sync-donmatteo-portal
+  cancel-in-progress: false
+
 jobs:
   build-portal:
     runs-on: ubuntu-latest
