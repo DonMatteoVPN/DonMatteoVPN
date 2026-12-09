@@ -26,8 +26,8 @@
   <rect x="0" y="22" width="4" height="94" rx="2" fill="#38bdf8"/>
   <circle class="cdot" cx="28" cy="34" r="3.5" fill="#10b981"/>
   <text x="40" y="38" fill="#38bdf8" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.8">DONMATTEO-SHOP • LICENSES &amp; SUPPORT</text>
-  <text x="26" y="75" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" font-weight="900">Production-Ready Server Auto-Installers</text>
-  <text x="26" y="108" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600">Panel + Nodes + Bot Go Agents   •   Original &amp; Any Fork via .env   •   Support in Shop (Web &amp; Bot)</text>
+  <text x="26" y="75" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" font-weight="900">Standalone Production Auto-Installers</text>
+  <text x="26" y="108" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600">Panel • Nodes • Bot run independently   •   CertWarden, Certbot, or own SSL   •   Support in Shop (Web &amp; Bot)</text>
   <rect x="656" y="43" width="216" height="52" rx="14" fill="url(#ctaBtn)"/>
   <text x="764" y="74.5" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Consolas, sans-serif" font-size="14" font-weight="800" letter-spacing="0.6">OPEN SHOP ↗</text>
 </svg>

@@ -82,27 +82,27 @@
 ### ❓ Быстрый старт и FAQ
 
 <details>
-<summary><b>🚀 В каком порядке разворачивается экосистема и как всё связывается?</b></summary>
+<summary><b>🧩 Можно ли ставить продукты по отдельности и как работают SSL-сертификаты?</b></summary>
 
-> 1) **Панель (`donmatteo-panel`)** ставится первой: поднимает Remnawave, SSO TinyAuth и центр сертификатов **CertWarden** (Wildcard SSL через Cloudflare), который командой `--certwarden-env` выдаёт готовые конфиги SSL для остальных серверов.<br>2) **Ноды (`donmatteo-node`)** подхватывают SSL от панели, закрывают порт `2222` только на `PANEL_IP`, поднимают Xray (`cdnfix`), заглушку `selfsteal` и при желании Psiphon/WARP и доп. страны.<br>3) **Бот и кабинет (`donmatteo-bot`)** получают SSL и API-токен панели — после этого клиенты сразу оформляют подписки и импортируют их в 1 клик.
+> **Да, каждый лицензионный агент полностью независим:** можно развернуть только ноды к уже существующей панели, только бота с кабинетом или только панель. Единственная опциональная связка — центр Wildcard-сертификатов **CertWarden**, который ставится вместе с `donmatteo-panel` и умеет раздавать сертификаты (включая разные DNS-зоны) на ноды и бота. Если панель не используется, каждый продукт поддерживает автоматический выпуск через **Certbot (Let's Encrypt)** или **ручное размещение ваших сертификатов**.
 
 </details>
 <details>
 <summary><b>🔧 Продаётся ли ваш личный форк бота и кабинета Bedolaga?</b></summary>
 
-> **Нет.** Личный форк `Bot+Cabinet (forks Bedolaga)` используется только внутри и **не продаётся и не распространяется**. В **[DonMatteo-Shop](https://reshala-app-portal.ru/)** доступны продакшен-автоустановщики: `donmatteo-bot` умеет разворачивать **как оригинальный Bedolaga, так и ваш или любой сторонний форк** (включая приватные по GitHub PAT) — достаточно указать `BOT_REPO_URL` / `CABINET_REPO_URL` и ветку в `.env`.
+> **Нет.** Личный форк `Bot+Cabinet (forks Bedolaga)` используется только внутри и **не продаётся и не распространяется**. В **[DonMatteo-Shop](https://reshala-app-portal.ru/)** доступен продакшен-автоустановщик `donmatteo-bot`, который разворачивает **оригинальный Bedolaga или ваш собственный / любой сторонний форк** (включая приватные репозитории по GitHub PAT) — достаточно указать ссылку на репозиторий и ветку в `.env`.
 
 </details>
 <details>
-<summary><b>🔑 Как работают лицензии (`license.key`), переустановка ОС и обновления?</b></summary>
+<summary><b>🛡️ Какие средства защиты, маскировки и работы через CDN встроены в ноды?</b></summary>
 
-> Каждый агент работает с подписанным `license.key` в `/opt/remnawave/`. Переустановка ОС на том же сервере разрешена без ограничений, а смена IP входит в тариф. Обновления (`--update`) и перезапуски (`--restart`) идут в фоновой службе (обрыв SSH их не прерывает, прогресс — `--job`), есть встроенный мониторинг `na-status` / `na-top` и автомиграция базы бота на **PostgreSQL 18** с откатом.
+> `donmatteo-node` включает L3–L7 `nftables` с блок-листами сканеров, защиту SSH и Slowloris, автоподбор лимитов RAM и службу Self-Heal. Для маскировки генерируется уникальный многостраничный сайт-заглушка `selfsteal` (12 тематик), а для туннелей через CDN (Yandex, Selectel и др.) предусмотрены **защитная медиа-заглушка от проверок и сканеров** (отдаёт корректный медиа-поток вместо ошибки), **передача реальных IP-адресов клиентов**, собираемое на сервере ядро **`cdnfix`** для стабильного Telegram в белых списках, аварийный выход **Psiphon / WARP** и дополнительные страны без перезапуска Xray.
 
 </details>
 <details>
-<summary><b>💬 Где купить автоустановщики, получить поддержку и следить за новостями?</b></summary>
+<summary><b>🔑 Как работают лицензии, обновления и где осуществляется техподдержка?</b></summary>
 
-> Лицензии и вся техническая поддержка осуществляются **напрямую в DonMatteo-Shop** — как на **[сайте](https://reshala-app-portal.ru/)**, так и в **[Telegram-боте](https://t.me/DonMatteoEcoSystem_bot)**. Новости релизов и обсуждения — в **[Группе Telegram](https://t.me/reshala_prod)**.
+> Агенты работают с подписанным `license.key`: переустановка ОС на том же сервере не ограничена, смена IP входит в тариф. Обновления (`--update`) и перезапуски (`--restart`) выполняются в фоновой службе (обрыв SSH их не прерывает, ход виден в `--job`), есть мониторинг `na-status` / `na-top` и автоперенос базы бота на **PostgreSQL 18** с откатом. Вся техподдержка и выдача лицензий идут **напрямую в DonMatteo-Shop** — на **[сайте](https://reshala-app-portal.ru/)** и в **[Telegram-боте](https://t.me/DonMatteoEcoSystem_bot)**; новости релизов — в **[Группе Telegram](https://t.me/reshala_prod)**.
 
 </details>
 
@@ -261,27 +261,27 @@
 ### ❓ Quick Start & FAQ
 
 <details>
-<summary><b>🚀 What is the deployment order and how do servers connect?</b></summary>
+<summary><b>🧩 Can I install each product independently, and how do SSL certificates work?</b></summary>
 
-> 1) **Panel (`donmatteo-panel`)** goes first: deploys Remnawave, TinyAuth SSO, and **CertWarden** Wildcard SSL (Cloudflare), printing ready SSL blocks via `--certwarden-env` for other servers.<br>2) **Nodes (`donmatteo-node`)** pull SSL from the panel, lock port `2222` to `PANEL_IP`, start Xray (`cdnfix`), `selfsteal` stub site, and optional Psiphon/WARP & country locations.<br>3) **Bot & Cabinet (`donmatteo-bot`)** connect via SSL + Panel API token — clients can immediately purchase and import subscriptions in 1 click.
+> **Yes, every licensed agent is completely independent:** you can deploy nodes for an existing panel, just the bot + cabinet, or only the panel. The only optional link is the **CertWarden** Wildcard SSL center bundled with `donmatteo-panel`, which distributes certificates (including multi-zone domains) to nodes and the bot. Without our panel, each product natively supports **Certbot (Let's Encrypt)** or **manually placed SSL certificates**.
 
 </details>
 <details>
 <summary><b>🔧 Do you sell or distribute your personal fork of Bedolaga bot & cabinet?</b></summary>
 
-> **No.** Our personal `Bot+Cabinet (forks Bedolaga)` fork is strictly internal and **not sold or distributed**. **[DonMatteo-Shop](https://reshala-app-portal.ru/)** provides production auto-installers: `donmatteo-bot` deploys **either original Bedolaga or your own / any 3rd-party fork** (including private repos via GitHub PAT) by setting `BOT_REPO_URL` / `CABINET_REPO_URL` and branch in `.env`.
+> **No.** Our personal `Bot+Cabinet (forks Bedolaga)` fork is strictly internal and **not sold or distributed**. **[DonMatteo-Shop](https://reshala-app-portal.ru/)** provides the `donmatteo-bot` production installer, which deploys **original Bedolaga or your own / any 3rd-party fork** (including private repos via GitHub PAT) by setting the repository URL and branch in `.env`.
 
 </details>
 <details>
-<summary><b>🔑 How do licenses (`license.key`), OS reinstalls, and updates work?</b></summary>
+<summary><b>🛡️ What protection, stealth, and CDN features are built into the VPN nodes?</b></summary>
 
-> Each agent uses a signed `license.key` in `/opt/remnawave/`. OS reinstalls on the same server are unlimited, and IP replacement is included in the plan. Updates (`--update`) and restarts (`--restart`) run in a background service (SSH drops won't interrupt them; track via `--job`), with built-in `na-status` / `na-top` monitoring and automatic **PostgreSQL 18** migration with rollback.
+> `donmatteo-node` features L3–L7 `nftables` with anti-scanner blocklists, SSH/Slowloris protection, automatic RAM tuning, and Self-Heal. Stealth includes an auto-generated multi-page `selfsteal` stub site (12 themes), while CDN tunnels (Yandex, Selectel, etc.) support a **stealth media fallback for CDN probes** (serving valid media responses instead of errors), **real client IP pass-through**, on-server built **`cdnfix`** core for stable Telegram in whitelists, **Psiphon / WARP** fallback, and extra country exits without restarting Xray.
 
 </details>
 <details>
-<summary><b>💬 Where do I purchase installers, get support, and follow updates?</b></summary>
+<summary><b>🔑 How do licenses, updates, and technical support work?</b></summary>
 
-> Licenses and all technical support are handled **directly inside DonMatteo-Shop** — both on the **[website](https://reshala-app-portal.ru/)** and in the **[Telegram Bot](https://t.me/DonMatteoEcoSystem_bot)**. Release announcements live in our **[Telegram Group](https://t.me/reshala_prod)**.
+> Agents run with a signed `license.key`: OS reinstalls on the same server are unlimited and IP changes are included. Updates (`--update`) and restarts (`--restart`) run in a background service (immune to SSH drops; track via `--job`), with `na-status` / `na-top` monitoring and automatic **PostgreSQL 18** migration with rollback. All technical support and licensing are handled **directly inside DonMatteo-Shop** on the **[website](https://reshala-app-portal.ru/)** and **[Telegram Bot](https://t.me/DonMatteoEcoSystem_bot)**; release news is in our **[Telegram Group](https://t.me/reshala_prod)**.
 
 </details>
 
