@@ -330,6 +330,7 @@ roadmap:
     scope_en: "donmatteo-node • TRAFFIC"
     status_ru: "В РАЗРАБОТКЕ"
     status_en: "IN PROGRESS"
+    progress: 10
     eta_ru: "Ближайший релиз"
     eta_en: "Next Release"
     color: "primary"
@@ -345,6 +346,7 @@ roadmap:
     scope_en: "DONMATTEO-SHOP • CONTROL HUB"
     status_ru: "В ПЛАНАХ"
     status_en: "UPCOMING"
+    progress: 0
     eta_ru: "Личный кабинет Shop"
     eta_en: "DonMatteo-Shop Portal"
     color: "green"
