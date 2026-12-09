@@ -1865,4 +1865,386 @@ def generate_lang_bar_svg(t: dict, lang: str, mode: str):
       <rect x="22" y="16" width="38" height="8.7" fill="#ffffff"/>
       <rect x="22" y="24.7" width="38" height="8.7" fill="#1d4ed8"/>
       <rect x="22" y="33.3" width="38" height="8.7" fill="#dc2626"/>'''
-    else
+    else:
+        col = t["secondary"]
+        title, hint, btn = "ENGLISH VERSION", "•  Full English profile", "CLICK TO EXPAND ▾"
+        flag_svg = '''
+      <rect x="22" y="16" width="38" height="26" fill="#012169"/>
+      <path d="M22 16 L60 42 M60 16 L22 42" stroke="#ffffff" stroke-width="5.2"/>
+      <path d="M22 16 L60 42 M60 16 L22 42" stroke="#c8102e" stroke-width="2.2"/>
+      <path d="M41 16 V42 M22 29 H60" stroke="#ffffff" stroke-width="7.5"/>
+      <path d="M41 16 V42 M22 29 H60" stroke="#c8102e" stroke-width="4.2"/>'''
+
+    svg = f'''<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" width="760" height="58" viewBox="0 0 760 58" fill="none">
+  <style>
+    @keyframes lPulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+    @keyframes lScan {{ 0% {{ transform: translateX(-180px); opacity: 0; }} 20% {{ opacity: 0.95; }} 80% {{ opacity: 0.95; }} 100% {{ transform: translateX(760px); opacity: 0; }} }}
+    .lpulse {{ animation: lPulse 2.0s ease-in-out infinite; }}
+    .lscan {{ animation: lScan 4.5s linear infinite; }}
+  </style>
+  <defs>
+    <radialGradient id="lg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(700 10) rotate(160) scale(340 120)">
+      <stop offset="0%" stop-color="{col}" stop-opacity="{t['glow_op']}"/><stop offset="100%" stop-color="{col}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ls" x1="0" y1="0" x2="180" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{col}" stop-opacity="0"/><stop offset="50%" stop-color="{col}" stop-opacity="1"/><stop offset="100%" stop-color="{col}" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="barClip"><rect width="760" height="58" rx="14"/></clipPath>
+    <clipPath id="flagClip"><rect x="22" y="16" width="38" height="26" rx="4"/></clipPath>
+  </defs>
+  <g clip-path="url(#barClip)">
+    <rect width="760" height="58" fill="{t['card_bg']}"/>
+    <rect width="760" height="58" fill="url(#lg)"/>
+    <rect class="lscan" x="0" y="0" width="180" height="2.5" fill="url(#ls)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="758.5" height="56.5" rx="13.25" stroke="{col}" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="0" y="12" width="4" height="34" rx="2" fill="{col}"/>
+  <g clip-path="url(#flagClip)">{flag_svg}</g>
+  <rect x="22.5" y="16.5" width="37" height="25" rx="3.5" stroke="{t['border']}" stroke-width="1"/>
+  <text x="76" y="35" fill="{t['text_main']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18.5" font-weight="800" letter-spacing="0.4">{title}</text>
+  <text x="266" y="34.5" fill="{t['text_sub']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5">{hint}</text>
+  <rect x="530" y="14" width="210" height="30" rx="15" fill="{col}" fill-opacity="0.14" stroke="{col}" stroke-opacity="0.55" stroke-width="1.2"/>
+  <circle class="lpulse" cx="547" cy="29" r="3.5" fill="{col}"/>
+  <text x="642" y="33" text-anchor="middle" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.4">{btn}</text>
+</svg>'''
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(svg)
+
+
+def generate_hero_svg(hero_cfg: dict, counts: dict, t: dict, lang: str, mode: str):
+    out_path = f"assets/hero_{lang}_{mode}.svg"
+    title = html.escape(hero_cfg.get("title", "DonMatteo Eco System"))
+    subtitle = html.escape(hero_cfg.get(f"subtitle_{lang}", ""))
+    status = html.escape(hero_cfg.get(f"status_{lang}", "ОНЛАЙН" if lang == "ru" else "ONLINE"))
+    if lang == "ru":
+        counters_line = f"СВОИ: {counts['own']}  •  ЯДРО: {counts['private']}  •  ФОРКИ: {counts['forks']}  •  ЗВЁЗДЫ: {counts['stars']} ★"
+    else:
+        counters_line = f"OWN: {counts['own']}  •  CORE: {counts['private']}  •  FORKS: {counts['forks']}  •  STARS: {counts['stars']} ★"
+
+    cubes = (
+        voxel_cube(72, 95, 22, t, "float1") + voxel_cube(118, 172, 14, t, "float2") + voxel_cube(46, 188, 12, t, "float3")
+        + voxel_cube(828, 98, 22, t, "float2") + voxel_cube(782, 175, 14, t, "float1") + voxel_cube(854, 190, 12, t, "float3")
+    )
+
+    svg = f'''<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" width="900" height="255" viewBox="0 0 900 255" fill="none">
+  <style>
+    @keyframes floatY {{ 0%, 100% {{ transform: translateY(0px); }} 50% {{ transform: translateY(-9px); }} }}
+    @keyframes pulseDot {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.3; }} }}
+    @keyframes scanMove {{ 0% {{ transform: translateX(-220px); opacity: 0; }} 15% {{ opacity: 0.95; }} 85% {{ opacity: 0.95; }} 100% {{ transform: translateX(900px); opacity: 0; }} }}
+    .float1 {{ animation: floatY 4.0s ease-in-out infinite; }}
+    .float2 {{ animation: floatY 5.2s ease-in-out infinite 0.7s; }}
+    .float3 {{ animation: floatY 3.6s ease-in-out infinite 1.2s; }}
+    .pulse {{ animation: pulseDot 1.6s ease-in-out infinite; }}
+    .scanner {{ animation: scanMove 4.2s linear infinite; }}
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="900" y2="255" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{t['bg1']}"/><stop offset="50%" stop-color="{t['bg2']}"/><stop offset="100%" stop-color="{t['bg1']}"/>
+    </linearGradient>
+    <radialGradient id="glowL" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(150 50) rotate(25) scale(360 190)">
+      <stop offset="0%" stop-color="{t['primary']}" stop-opacity="{t['glow_op']}"/><stop offset="100%" stop-color="{t['primary']}" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowR" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(750 205) rotate(-25) scale(360 190)">
+      <stop offset="0%" stop-color="{t['secondary']}" stop-opacity="{t['glow_op']}"/><stop offset="100%" stop-color="{t['secondary']}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="neonBar" x1="0" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{t['primary']}"/><stop offset="50%" stop-color="{t['secondary']}"/><stop offset="100%" stop-color="{t['accent']}"/>
+    </linearGradient>
+    <linearGradient id="scanGrad" x1="0" y1="0" x2="220" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{t['primary']}" stop-opacity="0"/><stop offset="50%" stop-color="{t['primary']}" stop-opacity="1"/><stop offset="100%" stop-color="{t['accent']}" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="{t['border']}" stroke-width="0.8" stroke-opacity="{t['grid_op']}"/>
+    </pattern>
+    <clipPath id="heroClip"><rect width="900" height="255" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#heroClip)">
+    <rect width="900" height="255" fill="url(#bg)"/>
+    <rect width="900" height="255" fill="url(#grid)"/>
+    <rect width="900" height="255" fill="url(#glowL)"/>
+    <rect width="900" height="255" fill="url(#glowR)"/>
+    <rect class="scanner" x="0" y="0" width="220" height="3" fill="url(#scanGrad)"/>
+    <rect class="scanner" x="0" y="252" width="220" height="3" fill="url(#scanGrad)"/>
+    {cubes}
+    <path d="M 18 40 L 18 18 L 40 18" stroke="{t['primary']}" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 860 18 L 882 18 L 882 40" stroke="{t['secondary']}" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 18 215 L 18 237 L 40 237" stroke="{t['secondary']}" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 860 237 L 882 237 L 882 215" stroke="{t['accent']}" stroke-width="2" stroke-linecap="round"/>
+    <rect x="330" y="28" width="240" height="28" rx="14" fill="{t['card_bg']}" fill-opacity="0.92" stroke="{t['border']}" stroke-width="1.2"/>
+    <circle class="pulse" cx="352" cy="42" r="4.5" fill="{t['green']}"/>
+    <text x="458" y="46.5" text-anchor="middle" fill="{t['text_body']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">{status}</text>
+    <text x="450" y="122" text-anchor="middle" fill="{t['text_main']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="48" font-weight="900" letter-spacing="-0.8">{title}</text>
+    <text x="450" y="158" text-anchor="middle" fill="{t['text_sub']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="500">{subtitle}</text>
+    <rect x="170" y="186" width="560" height="34" rx="17" fill="{t['card_bg']}" fill-opacity="0.92" stroke="{t['border']}" stroke-width="1.2"/>
+    <rect x="170" y="186" width="560" height="2" rx="1" fill="url(#neonBar)" fill-opacity="0.7"/>
+    <text x="450" y="208" text-anchor="middle" fill="{t['primary']}" font-family="Segoe UI, Consolas, sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.6">{html.escape(counters_line)}</text>
+  </g>
+  <rect x="0.75" y="0.75" width="898.5" height="253.5" rx="17.25" stroke="{t['border']}" stroke-width="1.5"/>
+</svg>'''
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(svg)
+
+
+def generate_announcement_svg(ann_cfg: dict, t: dict, lang: str, mode: str):
+    out_path = f"assets/news_{lang}_{mode}.svg"
+    badge = html.escape(ann_cfg.get(f"badge_{lang}", "НОВОСТИ" if lang == "ru" else "UPDATE"))
+    text = ann_cfg.get(f"text_{lang}", "")
+    if len(text) > 76:
+        text = text[:73] + "..."
+    text = html.escape(text)
+    cta = html.escape(ann_cfg.get(f"cta_{lang}", "ПОДРОБНЕЕ ↗" if lang == "ru" else "DETAILS ↗"))
+    col = t["accent"]
+
+    svg = f'''<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" width="900" height="54" viewBox="0 0 900 54" fill="none">
+  <style>
+    @keyframes nPulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+    @keyframes nScan {{ 0% {{ transform: translateX(-180px); opacity: 0; }} 20% {{ opacity: 0.9; }} 80% {{ opacity: 0.9; }} 100% {{ transform: translateX(900px); opacity: 0; }} }}
+    .np {{ animation: nPulse 1.8s ease-in-out infinite; }}
+    .ns {{ animation: nScan 5s linear infinite; }}
+  </style>
+  <defs>
+    <linearGradient id="ng" x1="0" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{col}" stop-opacity="0.16"/>
+      <stop offset="50%" stop-color="{t['card_bg']}" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="{t['primary']}" stop-opacity="0.14"/>
+    </linearGradient>
+    <linearGradient id="nsg" x1="0" y1="0" x2="180" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{col}" stop-opacity="0"/><stop offset="50%" stop-color="{col}" stop-opacity="1"/><stop offset="100%" stop-color="{t['primary']}" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="nClip"><rect width="900" height="54" rx="13"/></clipPath>
+  </defs>
+  <g clip-path="url(#nClip)">
+    <rect width="900" height="54" fill="{t['card_bg']}"/>
+    <rect width="900" height="54" fill="url(#ng)"/>
+    <rect class="ns" x="0" y="0" width="180" height="2" fill="url(#nsg)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="898.5" height="52.5" rx="12.25" stroke="{col}" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="16" y="14" width="106" height="26" rx="13" fill="{col}" fill-opacity="0.16" stroke="{col}" stroke-opacity="0.55" stroke-width="1"/>
+  <circle class="np" cx="30" cy="27" r="3.5" fill="{col}"/>
+  <text x="74" y="31" text-anchor="middle" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="11" font-weight="800" letter-spacing="0.7">{badge}</text>
+  <text x="138" y="32" fill="{t['text_main']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600">{text}</text>
+  <text x="880" y="31.5" text-anchor="end" fill="{t['primary']}" font-family="Segoe UI, Consolas, sans-serif" font-size="12" font-weight="700">{cta}</text>
+</svg>'''
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(svg)
+
+
+def generate_live_status_svg(results: list, t: dict, lang: str, mode: str):
+    out_path = f"assets/status_{lang}_{mode}.svg"
+    now_msk = datetime.now(timezone(timedelta(hours=3)))
+    if lang == "ru":
+        stamp = f"Проверено: {now_msk.strftime('%d.%m %H:%M')} МСК  •  24 замера"
+        label_hdr = "ЖИВОЙ МОНИТОРИНГ И АПТАЙМ"
+    else:
+        stamp = f"Checked: {now_msk.strftime('%b %d, %H:%M')} UTC+3  •  24 checks"
+        label_hdr = "LIVE UPTIME MONITOR"
+
+    panels = []
+    n = max(1, min(len(results), 2))
+    panel_w = 860 if n == 1 else 422
+    xs = [20] if n == 1 else [20, 458]
+
+    for idx, r in enumerate(results[:2]):
+        x = xs[idx]
+        col = t["green"] if r["ok"] else t["red"]
+        ping_txt = (f"{r['ms']} мс" if lang == "ru" else f"{r['ms']} ms") if r["ok"] else ("Офлайн" if lang == "ru" else "Offline")
+        right_txt = f"{ping_txt}  •  {r['uptime']}%"
+        nm = html.escape(r[f"name_{lang}"])
+
+        bars_data = r.get("bars", [])
+        total_slots = 24
+        pad_slots = max(0, total_slots - len(bars_data))
+        inner_w = panel_w - 28
+        step = inner_w / total_slots
+        bw = max(6, round(step - 4.5, 1))
+        bar_svgs = []
+        for s_idx in range(total_slots):
+            bx = round(x + 14 + s_idx * step, 1)
+            if s_idx < pad_slots:
+                bcol, bop = t["border"], "0.55"
+            else:
+                entry = bars_data[s_idx - pad_slots]
+                bcol, bop = (t["green"], "0.92") if entry.get("ok") else (t["red"], "0.95")
+            bar_svgs.append(f'<rect x="{bx}" y="78" width="{bw}" height="20" rx="3" fill="{bcol}" fill-opacity="{bop}"/>')
+
+        panels.append(
+            f'<rect x="{x}" y="46" width="{panel_w}" height="62" rx="11" fill="{t["sub_bg"]}" stroke="{t["border"]}" stroke-width="1.2"/>'
+            f'<circle class="sp" cx="{x + 16}" cy="63" r="4" fill="{col}"/>'
+            f'<text x="{x + 28}" y="67.5" fill="{t["text_main"]}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700">{nm}</text>'
+            f'<text x="{x + panel_w - 14}" y="67.5" text-anchor="end" fill="{col}" font-family="Consolas, monospace" font-size="12" font-weight="700">{html.escape(right_txt)}</text>'
+            + "".join(bar_svgs)
+        )
+
+    svg = f'''<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" width="900" height="122" viewBox="0 0 900 122" fill="none">
+  <style>
+    @keyframes spPulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+    .sp {{ animation: spPulse 2s ease-in-out infinite; }}
+  </style>
+  <rect width="900" height="122" rx="14" fill="{t['card_bg']}"/>
+  <rect x="0.75" y="0.75" width="898.5" height="120.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
+  <rect x="0" y="14" width="3.5" height="24" rx="1.75" fill="{t['green']}"/>
+  <text x="20" y="29" fill="{t['primary']}" font-family="Segoe UI, Consolas, sans-serif" font-size="12" font-weight="800" letter-spacing="0.8">{label_hdr}</text>
+  <text x="880" y="29" text-anchor="end" fill="{t['text_muted']}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5">{html.escape(stamp)}</text>
+  {"".join(panels)}
+</svg>'''
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(svg)
+
+
+def generate_top_button_svg(idx: int, icon_type: str, label: str, accent: str, t: dict, lang: str, mode: str) -> str:
+    base = f"btn_{idx}_{lang}"
+    out_path = f"assets/{base}_{mode}.svg"
+    icons = {
+        "globe": f'<circle cx="24" cy="23" r="8" stroke="{accent}" stroke-width="1.8"/><ellipse cx="24" cy="23" rx="3.8" ry="8" stroke="{accent}" stroke-width="1.5"/><line x1="16" y1="23" x2="32" y2="23" stroke="{accent}" stroke-width="1.5"/>',
+        "bot": f'<path d="M16 23 L32 16 L28.5 30 L23.5 26 L20.5 28.5 L21 24.5 L28 19 L19.5 23.8 Z" fill="{accent}"/>',
+        "shield": f'<path d="M24 14 L32 17.5 V23.5 C32 28 28.5 31 24 32.5 C19.5 31 16 28 16 23.5 V17.5 Z" stroke="{accent}" stroke-width="1.8" fill="{accent}" fill-opacity="0.18"/>',
+        "group": f'<circle cx="21.5" cy="20" r="3" stroke="{accent}" stroke-width="1.7"/><circle cx="28" cy="21" r="2.3" stroke="{accent}" stroke-width="1.5"/><path d="M16 29.5 C16.5 26.2 19 25 21.5 25 C24 25 26.5 26.2 27 29.5" stroke="{accent}" stroke-width="1.7" stroke-linecap="round"/><path d="M26.5 25.5 C28.5 25.5 30.5 26.5 31.2 29.5" stroke="{accent}" stroke-width="1.5" stroke-linecap="round"/>',
+        "repo": f'<rect x="16.5" y="16" width="15" height="14" rx="2.5" stroke="{accent}" stroke-width="1.8" fill="{accent}" fill-opacity="0.14"/><line x1="16.5" y1="21" x2="31.5" y2="21" stroke="{accent}" stroke-width="1.5"/>',
+    }
+    svg = f'''<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" width="210" height="46" viewBox="0 0 210 46" fill="none">
+  <defs>
+    <radialGradient id="bgb" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(26 23) scale(140 50)">
+      <stop offset="0%" stop-color="{accent}" stop-opacity="{t['glow_op']}"/><stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="210" height="46" rx="12" fill="{t['card_bg']}"/>
+  <rect width="210" height="46" rx="12" fill="url(#bgb)"/>
+  <rect x="0.75" y="0.75" width="208.5" height="44.5" rx="11.25" stroke="{accent}" stroke-opacity="0.55" stroke-width="1.4"/>
+  <rect x="20" y="0" width="54" height="2.2" rx="1.1" fill="{accent}"/>
+  {icons.get(icon_type, icons['globe'])}
+  <text x="44" y="28" fill="{t['text_main']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700">{html.escape(label)}</text>
+</svg>'''
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(svg)
+    return base
+
+
+def generate_architecture_svg(arch_cfg: dict, t: dict, lang: str, mode: str):
+    out_path = f"assets/arch_{lang}_{mode}.svg"
+    raw_nodes = (arch_cfg or {}).get("nodes") or []
+    palette_cycle = [t["primary"], t["green"], t["secondary"], t["accent"]]
+
+    if raw_nodes:
+        nodes = []
+        for i, n in enumerate(raw_nodes[:4]):
+            c_key = str(n.get("color") or "").strip()
+            col = t.get(c_key, c_key) if c_key else palette_cycle[i % 4]
+            nodes.append((
+                str(n.get(f"tag_{lang}") or n.get("tag") or f"0{i + 1}"),
+                str(n.get(f"title_{lang}") or n.get("title") or "Module"),
+                str(n.get(f"sub1_{lang}") or n.get("sub1") or ""),
+                str(n.get(f"sub2_{lang}") or n.get("sub2") or ""),
+                col,
+            ))
+        foot = str((arch_cfg or {}).get(f"footer_{lang}") or (arch_cfg or {}).get("footer") or "")
+    else:
+        nodes = [
+            ("01 • КЛИЕНТЫ", "Пользователи", "iOS • Android • ПК", "Подписка в 1 клик", t["primary"]),
+            ("02 • ВИТРИНА", "Бот и Кабинет", "Bedolaga Fork (TS/Py)", "Оплаты • Тарифы", t["green"]),
+            ("03 • ЯДРО", "Панель Remnawave", "Go + Shell Deploy", "API • Лимиты • Учёт", t["secondary"]),
+            ("04 • СЕТЬ", "VPN-Ноды", "VLESS • Reality • XHTTP", "RU / EU / US кластер", t["accent"]),
+        ]
+        foot = "ПОЛНЫЙ ЦИКЛ АВТОМАТИЗАЦИИ ЭКОСИСТЕМЫ DONMATTEO" if lang == "ru" else "END-TO-END DONMATTEO ECOSYSTEM AUTOMATION"
+
+    count = max(1, len(nodes))
+    gap = 36
+    bw = (852 - (count - 1) * gap) // count
+    boxes = []
+    connectors = ""
+
+    for i, (tag, title, sub1, sub2, col) in enumerate(nodes):
+        x = 24 + i * (bw + gap)
+        boxes.append(
+            f'<rect x="{x}" y="34" width="{bw}" height="130" rx="14" fill="{t["card_bg"]}" stroke="{col}" stroke-opacity="0.55" stroke-width="1.5"/>'
+            f'<rect x="{x + 18}" y="34" width="60" height="2.8" rx="1.4" fill="{col}"/>'
+            f'<text x="{x + 14}" y="58" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.6">{html.escape(tag)}</text>'
+            f'<text x="{x + 14}" y="86" fill="{t["text_main"]}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="800">{html.escape(title)}</text>'
+            f'<text x="{x + 14}" y="114" fill="{t["text_sub"]}" font-family="Consolas, monospace" font-size="11.5">{html.escape(sub1)}</text>'
+            f'<text x="{x + 14}" y="136" fill="{t["text_body"]}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5">{html.escape(sub2)}</text>'
+            f'<circle class="ap{i}" cx="{x + bw - 18}" cy="54" r="3.5" fill="{col}"/>'
+        )
+        if i < count - 1:
+            cx = x + bw
+            connectors += (
+                f'<line x1="{cx}" y1="99" x2="{cx + gap}" y2="99" stroke="{t["border"]}" stroke-width="2.5"/>'
+                f'<line class="flow" x1="{cx}" y1="99" x2="{cx + gap}" y2="99" stroke="{t["primary"]}" stroke-width="2.5" stroke-dasharray="6 6"/>'
+                f'<polygon points="{cx + gap},99 {cx + gap - 8},94 {cx + gap - 8},104" fill="{t["primary"]}"/>'
+            )
+
+    svg = f'''<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" width="900" height="212" viewBox="0 0 900 212" fill="none">
+  <style>
+    @keyframes dashFlow {{ to {{ stroke-dashoffset: -24; }} }}
+    @keyframes aPulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.3; }} }}
+    .flow {{ animation: dashFlow 1.1s linear infinite; }}
+    .ap0 {{ animation: aPulse 2.0s ease-in-out infinite; }}
+    .ap1 {{ animation: aPulse 2.0s ease-in-out infinite 0.5s; }}
+    .ap2 {{ animation: aPulse 2.0s ease-in-out infinite 1.0s; }}
+    .ap3 {{ animation: aPulse 2.0s ease-in-out infinite 1.5s; }}
+  </style>
+  <defs>
+    <pattern id="archGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="{t['border']}" stroke-width="0.7" stroke-opacity="{t['grid_op']}"/>
+    </pattern>
+    <clipPath id="aClip"><rect width="900" height="212" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#aClip)">
+    <rect width="900" height="212" fill="{t['bg1']}"/>
+    <rect width="900" height="212" fill="url(#archGrid)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="898.5" height="210.5" rx="15.25" stroke="{t['border']}" stroke-width="1.5"/>
+  {connectors}
+  {"".join(boxes)}
+  <text x="450" y="191" text-anchor="middle" fill="{t['text_muted']}" font-family="Segoe UI, Consolas, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">{html.escape(foot)}</text>
+</svg>'''
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(svg)
+
+
+def generate_terminal_svg(entries: list, t: dict, lang: str, mode: str):
+    out_path = f"assets/terminal_{lang}_{mode}.svg"
+    cmd = "tail -n 5 /var/log/donmatteo_activity.log"
+    title = "donmatteo@ecosystem: ~/activity"
+    rows = []
+    for idx, ev in enumerate(entries[:5]):
+        y = 84 + idx * 24
+        raw_msg = ev.get(f"msg_{lang}", "")
+        max_len = max(24, 96 - len(ev["repo"]))
+        clean_msg = raw_msg if len(raw_msg) <= max_len else raw_msg[:max_len - 3] + "..."
+        rows.append(
+            f'<text x="22" y="{y}" font-family="Consolas, JetBrains Mono, monospace" font-size="12.5">'
+            f'<tspan fill="{t["text_muted"]}">[{html.escape(ev["date"])}]</tspan> '
+            f'<tspan fill="{t["primary"]}" font-weight="700">{html.escape(ev["repo"])}</tspan> '
+            f'<tspan fill="{t["text_muted"]}">→</tspan> '
+            f'<tspan fill="{t["text_body"]}">{html.escape(clean_msg)}</tspan></text>'
+        )
+
+    last_y = 84 + len(entries[:5]) * 24 + 4
+    svg = f'''<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" width="900" height="222" viewBox="0 0 900 222" fill="none">
+  <style>
+    @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
+    .cur {{ animation: blink 1s step-end infinite; }}
+  </style>
+  <rect width="900" height="222" rx="14" fill="{t['bg1']}"/>
+  <rect x="0.75" y="0.75" width="898.5" height="220.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
+  <path d="M1 14 C1 6.8 6.8 1 14 1 H886 C893.2 1 899 6.8 899 14 V34 H1 Z" fill="{t['card_bg']}"/>
+  <line x1="1" y1="34" x2="899" y2="34" stroke="{t['border']}" stroke-width="1"/>
+  <circle cx="22" cy="17.5" r="5" fill="#ef4444"/>
+  <circle cx="38" cy="17.5" r="5" fill="#f59e0b"/>
+  <circle cx="54" cy="17.5" r="5" fill="#10b981"/>
+  <text x="450" y="21.5" text-anchor="middle" fill="{t['text_sub']}" font-family="Consolas, monospace" font-size="12">{title}</text>
+  <text x="22" y="58" font-family="Consolas, monospace" font-size="12.5">
+    <tspan fill="{t['green']}" font-weight="700">root@donmatteo</tspan><tspan fill="{t['text_muted']}">:</tspan><tspan fill="{t['secondary']}">~</tspan><tspan fill="{t['text_main']}">$ {cmd}</tspan>
+  </text>
+  {"".join(rows)}
+  <text x="22" y="{last_y}" font-family="Consolas, monospace" font-size="12.5" fill="{t['green']}">root@donmatteo:~$ <tspan class="cur" fill="{t['primary']}">█</tspan></text>
+</svg>'''
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(svg)
+
+
+def generate_bento_card(base_name, tag, title, line1, line2, cta, accent_color, t, mode: str):
+    out_path = f"assets/{base_name}_{mode}.svg"
+    svg = f'''<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" width="440" height="168" viewBox="0 0 440 168" fill="none">
+  <style>
+    @keyframes dotBlink {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.3; }} }}
+    @keyframes cardScan {{ 0% {{ transform: translateX(-140px); opacity: 0; }} 20% {{ opacity: 0.9; }} 80% {{ opacity: 0.9; }} 100% {{ transform: translateX(440px); opacity: 0; }} }}
