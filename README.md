@@ -127,7 +127,7 @@
 
 <br><br>
 
-<a href="#-статистика-и-стек"><img src="https://skillicons.dev/icons?i=go,python,ts,js,bash,linux,docker,nginx,postgres,redis,html,css,git,github&theme=dark" alt="Tech Stack" /></a>
+<a href="#-статистика-и-стек"><img src="https://skillicons.dev/icons?i=['Go', 'Python', 'TypeScript', 'JavaScript', 'Bash', 'Linux', 'Docker', 'Nginx', 'PostgreSQL', 'Redis', 'Remnawave', 'Xray']&theme=dark" alt="Tech Stack" /></a>
 
 </div>
 
@@ -271,7 +271,7 @@
 
 <br><br>
 
-<a href="#-telemetry--tech-stack"><img src="https://skillicons.dev/icons?i=go,python,ts,js,bash,linux,docker,nginx,postgres,redis,html,css,git,github&theme=dark" alt="Tech Stack" /></a>
+<a href="#-telemetry--tech-stack"><img src="https://skillicons.dev/icons?i=['Go', 'Python', 'TypeScript', 'JavaScript', 'Bash', 'Linux', 'Docker', 'Nginx', 'PostgreSQL', 'Redis', 'Remnawave', 'Xray']&theme=dark" alt="Tech Stack" /></a>
 
 </div>
 
