@@ -104,7 +104,7 @@ I18N = {
         "nav_arch": ("🔗 Архитектура", "#-архитектура-экосистемы"),
         "nav_own": ("🚀 Проекты", "#-свои-публичные-проекты"),
         "nav_private": ("⚡ Ядро", "#-приватное-ядро-экосистемы"),
-        "nav_roadmap": ("🗺️ Планы", "#-дорожная-карта-и-планы"),
+        "nav_roadmap": ("🗺️ Планы", "#roadmap-ru"),
         "nav_faq": ("❓ FAQ", "#-быстрый-старт-и-faq"),
         "nav_forks": ("🍴 Форки", "#-доработанные-форки"),
         "nav_archive": ("📦 Архив", "#-архив-и-неподдерживаемые-проекты"),
@@ -146,7 +146,7 @@ I18N = {
         "nav_arch": ("🔗 Architecture", "#-ecosystem-architecture"),
         "nav_own": ("🚀 Projects", "#-own-public-projects"),
         "nav_private": ("⚡ Core", "#-private-ecosystem-core"),
-        "nav_roadmap": ("🗺️ Roadmap", "#-roadmap--upcoming-plans"),
+        "nav_roadmap": ("🗺️ Roadmap", "#roadmap-en"),
         "nav_faq": ("❓ FAQ", "#-quick-start--faq"),
         "nav_forks": ("🍴 Forks", "#-customized-forks"),
         "nav_archive": ("📦 Archive", "#-archive--deprecated"),
@@ -2086,6 +2086,8 @@ def build_roadmap_section(items: list, links: dict, theme_pair: dict, lang: str)
         cards_html.append(f'  <a href="{target_url}">{picture_tag(base, "405", alt_txt)}</a>')
 
     return f"""{divider_block(lang)}
+<a name="roadmap-{lang}"></a>
+
 ### 🗺️ {title}
 
 > {subtitle}
