@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="12" viewBox="0 0 900 12" fill="none">
+  <style>
+    @keyframes pulseBeam { 0% { transform: translateX(-180px); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateX(900px); opacity: 0; } }
+    .beam { animation: pulseBeam 4s linear infinite; }
+  </style>
+  <defs>
+    <linearGradient id="divBase" x1="0" y1="6" x2="900" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0"/><stop offset="20%" stop-color="#cbd5e1" stop-opacity="1"/>
+      <stop offset="80%" stop-color="#cbd5e1" stop-opacity="1"/><stop offset="100%" stop-color="#cbd5e1" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="divBeam" x1="0" y1="6" x2="180" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0"/><stop offset="50%" stop-color="#0284c7" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#9333ea" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="5" width="900" height="2" fill="url(#divBase)"/>
+  <rect class="beam" x="0" y="4.5" width="180" height="3" rx="1.5" fill="url(#divBeam)"/>
+</svg>

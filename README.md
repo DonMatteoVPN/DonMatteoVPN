@@ -1,93 +1,117 @@
 <details open>
-<summary><picture><source srcset="./assets/lang_ru.svg" /><img src="./assets/lang_ru.svg" width="94%" align="absmiddle" alt="Русская версия" /></picture></summary>
+<summary><picture><source media="(prefers-color-scheme: light)" srcset="./assets/lang_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/lang_ru_dark.svg" /><img src="./assets/lang_ru_dark.svg" width="94%" align="absmiddle" alt="Русская версия" /></picture></summary>
 <br>
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru/"><img src="./assets/hero_ru.svg" width="100%" alt="DonMatteo Eco System" /></a>
+  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/hero_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/hero_ru_dark.svg" /><img src="./assets/hero_ru_dark.svg" width="100%" alt="DonMatteo Eco System" /></picture></a>
 </div>
 
 <div align="center">
-  <a href="https://t.me/reshala_prod"><img src="./assets/news_ru.svg" width="100%" alt="Announcement" /></a>
+  <a href="https://t.me/reshala_prod"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/news_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/news_ru_dark.svg" /><img src="./assets/news_ru_dark.svg" width="100%" alt="Announcement" /></picture></a>
 </div>
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru/"><img src="./assets/status_ru.svg" width="100%" alt="Service Status" /></a>
+  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/status_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/status_ru_dark.svg" /><img src="./assets/status_ru_dark.svg" width="100%" alt="Service Status" /></picture></a>
 </div>
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru/"><img src="./assets/btn_0_ru.svg" width="195" alt="Личный кабинет" /></a>
-  <a href="https://t.me/DonMatteoEcoSystem_bot"><img src="./assets/btn_1_ru.svg" width="195" alt="Telegram-Магазин" /></a>
-  <a href="https://t.me/reshala_prod"><img src="./assets/btn_2_ru.svg" width="195" alt="Группа Telegram" /></a>
-  <a href="https://github.com/DonMatteoVPN?tab=repositories"><img src="./assets/btn_3_ru.svg" width="195" alt="Все репозитории" /></a>
+  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_0_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_0_ru_dark.svg" /><img src="./assets/btn_0_ru_dark.svg" width="195" alt="Личный кабинет" /></picture></a>
+  <a href="https://t.me/DonMatteoEcoSystem_bot"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_1_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_1_ru_dark.svg" /><img src="./assets/btn_1_ru_dark.svg" width="195" alt="Telegram-Магазин" /></picture></a>
+  <a href="https://t.me/reshala_prod"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_2_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_2_ru_dark.svg" /><img src="./assets/btn_2_ru_dark.svg" width="195" alt="Группа Telegram" /></picture></a>
+  <a href="https://github.com/DonMatteoVPN?tab=repositories"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_3_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_3_ru_dark.svg" /><img src="./assets/btn_3_ru_dark.svg" width="195" alt="Все репозитории" /></picture></a>
 </div>
 
 <div align="center">
 
-[**`🧩 Направления`**](#-направления-экосистемы) &nbsp;•&nbsp; [**`🔗 Архитектура`**](#-архитектура-экосистемы) &nbsp;•&nbsp; [**`🚀 Свои проекты`**](#-свои-публичные-проекты) &nbsp;•&nbsp; [**`⚡ Ядро`**](#-приватное-ядро-экосистемы) &nbsp;•&nbsp; [**`🍴 Форки`**](#-доработанные-форки) &nbsp;•&nbsp; [**`📦 Архив`**](#-архив-и-неподдерживаемые-проекты) &nbsp;•&nbsp; [**`💻 Лог`**](#-лента-активности) &nbsp;•&nbsp; [**`📊 Статистика`**](#-статистика-и-стек)
+[**`🧩 Направления`**](#-направления-экосистемы) &nbsp;•&nbsp; [**`🔗 Архитектура`**](#-архитектура-экосистемы) &nbsp;•&nbsp; [**`🚀 Проекты`**](#-свои-публичные-проекты) &nbsp;•&nbsp; [**`⚡ Ядро`**](#-приватное-ядро-экосистемы) &nbsp;•&nbsp; [**`❓ FAQ`**](#-быстрый-старт-и-faq) &nbsp;•&nbsp; [**`🍴 Форки`**](#-доработанные-форки) &nbsp;•&nbsp; [**`📦 Архив`**](#-архив-и-неподдерживаемые-проекты) &nbsp;•&nbsp; [**`💻 Лог`**](#-лента-активности) &nbsp;•&nbsp; [**`📊 Статистика`**](#-статистика-и-стек)
 
 </div>
 
 <br>
-<div align="center"><a href="#-направления-экосистемы"><img src="./assets/divider.svg" width="100%" alt="" /></a></div>
+<div align="center"><a href="#-направления-экосистемы"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
 
 ### 🧩 Направления экосистемы
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru/"><img src="./assets/card_shop_ru.svg" width="405" alt="" /></a>
-  <a href="#-приватное-ядро-экосистемы"><img src="./assets/card_own_ru.svg" width="405" alt="" /></a>
-  <a href="#-доработанные-форки"><img src="./assets/card_forks_ru.svg" width="405" alt="" /></a>
-  <a href="https://t.me/reshala_prod"><img src="./assets/card_archive_ru.svg" width="405" alt="" /></a>
+  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card_shop_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/card_shop_ru_dark.svg" /><img src="./assets/card_shop_ru_dark.svg" width="405" alt="" /></picture></a>
+  <a href="#-приватное-ядро-экосистемы"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card_own_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/card_own_ru_dark.svg" /><img src="./assets/card_own_ru_dark.svg" width="405" alt="" /></picture></a>
+  <a href="#-доработанные-форки"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card_forks_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/card_forks_ru_dark.svg" /><img src="./assets/card_forks_ru_dark.svg" width="405" alt="" /></picture></a>
+  <a href="https://t.me/reshala_prod"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card_archive_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/card_archive_ru_dark.svg" /><img src="./assets/card_archive_ru_dark.svg" width="405" alt="" /></picture></a>
 </div>
 
 <br>
-<div align="center"><a href="#-направления-экосистемы"><img src="./assets/divider.svg" width="100%" alt="" /></a></div>
+<div align="center"><a href="#-направления-экосистемы"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
 
 ### 🔗 Архитектура экосистемы
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru/"><img src="./assets/arch_ru.svg" width="100%" alt="Architecture" /></a>
+  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/arch_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/arch_ru_dark.svg" /><img src="./assets/arch_ru_dark.svg" width="100%" alt="Architecture" /></picture></a>
 </div>
 
 <br>
-<div align="center"><a href="#-направления-экосистемы"><img src="./assets/divider.svg" width="100%" alt="" /></a></div>
+<div align="center"><a href="#-направления-экосистемы"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
 
 ### 🚀 Свои публичные проекты
 
 > Авторские открытые репозитории (архивные помечаются автоматически, сортировка по активности и ★):
 
-| Проект и стек | Описание | Рейтинг и дата | Статус |
-| :--- | :--- | :---: | :---: |
-| **[DonMatteoVPN](https://reshala-app-portal.ru/)**<br><sub>`Python / YAML` • Экосистема • Портал</sub> | Центральный GitHub-портал DonMatteo Eco System с автогенерацией анимированных SVG, каталога и телеметрии | `★ 0` `🍴 0`<br><sub>`09.12.2026`</sub> | <a href="https://reshala-app-portal.ru/"><img src="./assets/badge_active_ru.svg" width="88" alt="active" /></a> |
-| **[Reshala-Remnawave-Bedolaga](https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga)**<br><sub>`Shell` • Remnawave • Инфраструктура</sub> | Авторский инструмент автоматизации от Решалы (развитие перенесено в автоустановщики Remnawave-панели, нод и бота+кабинета Bedolaga) | `★ 256` `🍴 21`<br><sub>`04.12.2026`</sub> | <a href="https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga"><img src="./assets/badge_archived_ru.svg" width="88" alt="archived" /></a> |
+<div align="center">
+  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_0_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_0_ru_dark.svg" /><img src="./assets/own_0_ru_dark.svg" width="405" alt="DonMatteoVPN" /></picture></a>
+  <a href="https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_1_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_1_ru_dark.svg" /><img src="./assets/own_1_ru_dark.svg" width="405" alt="Reshala-Remnawave-Bedolaga" /></picture></a>
+</div>
 
 <br>
-<div align="center"><a href="#-направления-экосистемы"><img src="./assets/divider.svg" width="100%" alt="" /></a></div>
+<div align="center"><a href="#-направления-экосистемы"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
 
 ### ⚡ Приватное ядро экосистемы
 
 > Закрытые и коммерческие модули, работающие внутри магазина, бота, панели и серверов:
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru"><img src="./assets/private_0_ru.svg" width="405" alt="DonMatteo Bot+Cabinet (Bedolaga)" /></a>
-  <a href="https://reshala-app-portal.ru"><img src="./assets/private_1_ru.svg" width="405" alt="DonMatteo Panel Remnawave" /></a>
-  <a href="https://reshala-app-portal.ru"><img src="./assets/private_2_ru.svg" width="405" alt="DonMatteo Node Remnawave" /></a>
-  <a href="https://reshala-app-portal.ru"><img src="./assets/private_3_ru.svg" width="405" alt="DonMatteo Bot Bedolaga" /></a>
-  <a href="https://reshala-app-portal.ru"><img src="./assets/private_4_ru.svg" width="405" alt="MyRemnawave &amp; Skaner" /></a>
+  <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_0_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_0_ru_dark.svg" /><img src="./assets/private_0_ru_dark.svg" width="405" alt="DonMatteo Bot+Cabinet (Bedolaga)" /></picture></a>
+  <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_1_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_1_ru_dark.svg" /><img src="./assets/private_1_ru_dark.svg" width="405" alt="DonMatteo Panel Remnawave" /></picture></a>
+  <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_2_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_2_ru_dark.svg" /><img src="./assets/private_2_ru_dark.svg" width="405" alt="DonMatteo Node Remnawave" /></picture></a>
+  <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_3_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_3_ru_dark.svg" /><img src="./assets/private_3_ru_dark.svg" width="405" alt="DonMatteo Bot Bedolaga" /></picture></a>
+  <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_4_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_4_ru_dark.svg" /><img src="./assets/private_4_ru_dark.svg" width="405" alt="MyRemnawave &amp; Skaner" /></picture></a>
 </div>
 
 <br>
-<div align="center"><a href="#-направления-экосистемы"><img src="./assets/divider.svg" width="100%" alt="" /></a></div>
+<div align="center"><a href="#-направления-экосистемы"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
+
+### ❓ Быстрый старт и FAQ
+
+<details>
+<summary><b>🚀 Как получить доступ к автоустановщикам и приватному ядру?</b></summary>
+
+> Все коммерческие продукты, лицензии и актуальные сборки доступны в **[Личном кабинете](https://reshala-app-portal.ru/)** и **[Telegram-Магазине](https://t.me/DonMatteoEcoSystem_bot)**.
+
+</details>
+<details>
+<summary><b>⚡ Чем приватное ядро отличается от старого публичного репозитория?</b></summary>
+
+> Старый `Reshala-Remnawave-Bedolaga` переведён в архив. Вся актуальная разработка разделена на независимые продакшен-модули на Go/Shell/TS: отдельный автоустановщик панели, деплой VPN-нод и глубоко переработанный форк бота + кабинета Bedolaga.
+
+</details>
+<details>
+<summary><b>💬 Куда обращаться за поддержкой, обновлениями и по вопросам сотрудничества?</b></summary>
+
+> Все свежие релизы, обсуждения и связь с командой находятся в официальной **[Группе Telegram](https://t.me/reshala_prod)**.
+
+</details>
+
+<br>
+<div align="center"><a href="#-направления-экосистемы"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
 
 ### 🍴 Доработанные форки
 
 > Только те форки, в которые вносились изменения (сортировка по активности и ★):
 
-| Проект и стек | Описание | Рейтинг и дата | Статус |
-| :--- | :--- | :---: | :---: |
-| **[redirect-page](https://github.com/DonMatteoVPN/redirect-page)**<br><sub>`HTML` • VPN • Магазин / Бот</sub> | Страница переадресации для диплинков и быстрого импорта подписок | `★ 1` `🍴 0`<br><sub>`14.01.2026`</sub> | <a href="https://github.com/DonMatteoVPN/redirect-page"><img src="./assets/badge_fork_ru.svg" width="88" alt="fork" /></a> |
+<div align="center">
+  <a href="https://github.com/DonMatteoVPN/redirect-page"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/fork_0_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/fork_0_ru_dark.svg" /><img src="./assets/fork_0_ru_dark.svg" width="405" alt="redirect-page" /></picture></a>
+</div>
 
 <br>
-<div align="center"><a href="#-направления-экосистемы"><img src="./assets/divider.svg" width="100%" alt="" /></a></div>
+<div align="center"><a href="#-направления-экосистемы"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
 
 ### 📦 Архив и неподдерживаемые проекты
 
@@ -95,46 +119,46 @@
 <summary><b>🗂️ Развернуть список архивных и неподдерживаемых репозиториев</b></summary>
 <br>
 
-| Проект и стек | Примечание | Рейтинг и дата | Статус |
-| :--- | :--- | :---: | :---: |
-| **[3x-ui-telegram-bot](https://github.com/DonMatteoVPN/3x-ui-telegram-bot)**<br><sub>Форк • VPN / Панели</sub> | Telegram-бот для панели 3x-ui — больше не обновляется и не поддерживается | `★ 0` `🍴 0` | <a href="https://github.com/DonMatteoVPN/3x-ui-telegram-bot"><img src="./assets/badge_archived_ru.svg" width="88" alt="archive" /></a> |
-| **[Reshala-Remnawave-Bedolaga](https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga)**<br><sub>Remnawave • Инфраструктура</sub> | Авторский инструмент автоматизации от Решалы (развитие перенесено в автоустановщики Remnawave-панели, нод и бота+кабинета Bedolaga) | `★ 256` `🍴 21` | <a href="https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga"><img src="./assets/badge_archived_ru.svg" width="88" alt="archive" /></a> |
+<div align="center">
+  <a href="https://github.com/DonMatteoVPN/3x-ui-telegram-bot"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/archrepo_0_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/archrepo_0_ru_dark.svg" /><img src="./assets/archrepo_0_ru_dark.svg" width="405" alt="3x-ui-telegram-bot" /></picture></a>
+  <a href="https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/archrepo_1_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/archrepo_1_ru_dark.svg" /><img src="./assets/archrepo_1_ru_dark.svg" width="405" alt="Reshala-Remnawave-Bedolaga" /></picture></a>
+</div>
 
 </details>
 
 <br>
-<div align="center"><a href="#-направления-экосистемы"><img src="./assets/divider.svg" width="100%" alt="" /></a></div>
+<div align="center"><a href="#-направления-экосистемы"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
 
 ### 💻 Лента активности
 
 <div align="center">
-  <a href="https://github.com/DonMatteoVPN?tab=repositories"><img src="./assets/terminal_ru.svg" width="100%" alt="Activity Log" /></a>
+  <a href="https://github.com/DonMatteoVPN?tab=repositories"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/terminal_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/terminal_ru_dark.svg" /><img src="./assets/terminal_ru_dark.svg" width="100%" alt="Activity Log" /></picture></a>
 </div>
 
 <br>
-<div align="center"><a href="#-направления-экосистемы"><img src="./assets/divider.svg" width="100%" alt="" /></a></div>
+<div align="center"><a href="#-направления-экосистемы"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
 
 ### 📊 Статистика и стек
 
 <div align="center">
 
-<a href="#-статистика-и-стек"><img src="./assets/stats_ru.svg" width="405" alt="Stats" /></a>
-<a href="#-статистика-и-стек"><img src="./assets/langs_ru.svg" width="405" alt="Languages" /></a>
+<a href="#-статистика-и-стек"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/stats_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/stats_ru_dark.svg" /><img src="./assets/stats_ru_dark.svg" width="405" alt="Stats" /></picture></a>
+<a href="#-статистика-и-стек"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/langs_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/langs_ru_dark.svg" /><img src="./assets/langs_ru_dark.svg" width="405" alt="Languages" /></picture></a>
 
 <br><br>
 
-<a href="#-статистика-и-стек"><img src="./assets/snake.svg" width="100%" alt="Contribution Snake" /></a>
+<a href="#-статистика-и-стек"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/snake_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/snake_dark.svg" /><img src="./assets/snake_dark.svg" width="100%" alt="Contribution Snake" /></picture></a>
 
 <br><br>
 
-<a href="#-статистика-и-стек"><img src="https://skillicons.dev/icons?i=['Go', 'Python', 'TypeScript', 'JavaScript', 'Bash', 'Linux', 'Docker', 'Nginx', 'PostgreSQL', 'Redis', 'Remnawave', 'Xray']&theme=dark" alt="Tech Stack" /></a>
+<a href="#-статистика-и-стек"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/stack_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/stack_ru_dark.svg" /><img src="./assets/stack_ru_dark.svg" width="100%" alt="Tech Stack" /></picture></a>
 
 </div>
 
 <br>
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru/"><img src="./assets/footer_ru.svg" width="100%" alt="Footer" /></a>
+  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/footer_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/footer_ru_dark.svg" /><img src="./assets/footer_ru_dark.svg" width="100%" alt="Footer" /></picture></a>
 </div>
 
 
@@ -143,95 +167,119 @@
 <br>
 
 <details>
-<summary><picture><source srcset="./assets/lang_en.svg" /><img src="./assets/lang_en.svg" width="94%" align="absmiddle" alt="English version" /></picture></summary>
+<summary><picture><source media="(prefers-color-scheme: light)" srcset="./assets/lang_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/lang_en_dark.svg" /><img src="./assets/lang_en_dark.svg" width="94%" align="absmiddle" alt="English version" /></picture></summary>
 <br>
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru/"><img src="./assets/hero_en.svg" width="100%" alt="DonMatteo Eco System" /></a>
+  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/hero_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/hero_en_dark.svg" /><img src="./assets/hero_en_dark.svg" width="100%" alt="DonMatteo Eco System" /></picture></a>
 </div>
 
 <div align="center">
-  <a href="https://t.me/reshala_prod"><img src="./assets/news_en.svg" width="100%" alt="Announcement" /></a>
+  <a href="https://t.me/reshala_prod"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/news_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/news_en_dark.svg" /><img src="./assets/news_en_dark.svg" width="100%" alt="Announcement" /></picture></a>
 </div>
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru/"><img src="./assets/status_en.svg" width="100%" alt="Service Status" /></a>
+  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/status_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/status_en_dark.svg" /><img src="./assets/status_en_dark.svg" width="100%" alt="Service Status" /></picture></a>
 </div>
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru/"><img src="./assets/btn_0_en.svg" width="195" alt="Client Portal" /></a>
-  <a href="https://t.me/DonMatteoEcoSystem_bot"><img src="./assets/btn_1_en.svg" width="195" alt="Telegram Shop" /></a>
-  <a href="https://t.me/reshala_prod"><img src="./assets/btn_2_en.svg" width="195" alt="Telegram Group" /></a>
-  <a href="https://github.com/DonMatteoVPN?tab=repositories"><img src="./assets/btn_3_en.svg" width="195" alt="All Repositories" /></a>
+  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_0_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_0_en_dark.svg" /><img src="./assets/btn_0_en_dark.svg" width="195" alt="Client Portal" /></picture></a>
+  <a href="https://t.me/DonMatteoEcoSystem_bot"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_1_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_1_en_dark.svg" /><img src="./assets/btn_1_en_dark.svg" width="195" alt="Telegram Shop" /></picture></a>
+  <a href="https://t.me/reshala_prod"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_2_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_2_en_dark.svg" /><img src="./assets/btn_2_en_dark.svg" width="195" alt="Telegram Group" /></picture></a>
+  <a href="https://github.com/DonMatteoVPN?tab=repositories"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_3_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_3_en_dark.svg" /><img src="./assets/btn_3_en_dark.svg" width="195" alt="All Repositories" /></picture></a>
 </div>
 
 <div align="center">
 
-[**`🧩 Ecosystem`**](#-ecosystem-overview) &nbsp;•&nbsp; [**`🔗 Architecture`**](#-ecosystem-architecture) &nbsp;•&nbsp; [**`🚀 Own Projects`**](#-own-public-projects) &nbsp;•&nbsp; [**`⚡ Core`**](#-private-ecosystem-core) &nbsp;•&nbsp; [**`🍴 Forks`**](#-customized-forks) &nbsp;•&nbsp; [**`📦 Archive`**](#-archive--deprecated) &nbsp;•&nbsp; [**`💻 Log`**](#-activity-log) &nbsp;•&nbsp; [**`📊 Telemetry`**](#-telemetry--tech-stack)
+[**`🧩 Ecosystem`**](#-ecosystem-overview) &nbsp;•&nbsp; [**`🔗 Architecture`**](#-ecosystem-architecture) &nbsp;•&nbsp; [**`🚀 Projects`**](#-own-public-projects) &nbsp;•&nbsp; [**`⚡ Core`**](#-private-ecosystem-core) &nbsp;•&nbsp; [**`❓ FAQ`**](#-quick-start--faq) &nbsp;•&nbsp; [**`🍴 Forks`**](#-customized-forks) &nbsp;•&nbsp; [**`📦 Archive`**](#-archive--deprecated) &nbsp;•&nbsp; [**`💻 Log`**](#-activity-log) &nbsp;•&nbsp; [**`📊 Telemetry`**](#-telemetry--tech-stack)
 
 </div>
 
 <br>
-<div align="center"><a href="#-ecosystem-overview"><img src="./assets/divider.svg" width="100%" alt="" /></a></div>
+<div align="center"><a href="#-ecosystem-overview"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
 
 ### 🧩 Ecosystem Overview
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru/"><img src="./assets/card_shop_en.svg" width="405" alt="" /></a>
-  <a href="#-private-ecosystem-core"><img src="./assets/card_own_en.svg" width="405" alt="" /></a>
-  <a href="#-customized-forks"><img src="./assets/card_forks_en.svg" width="405" alt="" /></a>
-  <a href="https://t.me/reshala_prod"><img src="./assets/card_archive_en.svg" width="405" alt="" /></a>
+  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card_shop_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/card_shop_en_dark.svg" /><img src="./assets/card_shop_en_dark.svg" width="405" alt="" /></picture></a>
+  <a href="#-private-ecosystem-core"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card_own_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/card_own_en_dark.svg" /><img src="./assets/card_own_en_dark.svg" width="405" alt="" /></picture></a>
+  <a href="#-customized-forks"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card_forks_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/card_forks_en_dark.svg" /><img src="./assets/card_forks_en_dark.svg" width="405" alt="" /></picture></a>
+  <a href="https://t.me/reshala_prod"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card_archive_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/card_archive_en_dark.svg" /><img src="./assets/card_archive_en_dark.svg" width="405" alt="" /></picture></a>
 </div>
 
 <br>
-<div align="center"><a href="#-ecosystem-overview"><img src="./assets/divider.svg" width="100%" alt="" /></a></div>
+<div align="center"><a href="#-ecosystem-overview"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
 
 ### 🔗 Ecosystem Architecture
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru/"><img src="./assets/arch_en.svg" width="100%" alt="Architecture" /></a>
+  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/arch_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/arch_en_dark.svg" /><img src="./assets/arch_en_dark.svg" width="100%" alt="Architecture" /></picture></a>
 </div>
 
 <br>
-<div align="center"><a href="#-ecosystem-overview"><img src="./assets/divider.svg" width="100%" alt="" /></a></div>
+<div align="center"><a href="#-ecosystem-overview"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
 
 ### 🚀 Own Public Projects
 
 > Original public repositories (archived ones are tagged automatically, sorted by activity & ★):
 
-| Project & Stack | Description | Metrics & Date | Status |
-| :--- | :--- | :---: | :---: |
-| **[DonMatteoVPN](https://reshala-app-portal.ru/)**<br><sub>`Python / YAML` • Экосистема • Портал</sub> | Centralized DonMatteo Eco System GitHub portal with automated SVG generation, catalog sync, and telemetry | `★ 0` `🍴 0`<br><sub>`2026-12-09`</sub> | <a href="https://reshala-app-portal.ru/"><img src="./assets/badge_active_en.svg" width="88" alt="active" /></a> |
-| **[Reshala-Remnawave-Bedolaga](https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga)**<br><sub>`Shell` • Remnawave • Инфраструктура</sub> | Custom automation toolkit by Reshala (development shifted to auto-installers for Remnawave panel, nodes, and Bedolaga bot + web cabinet) | `★ 256` `🍴 21`<br><sub>`2026-12-04`</sub> | <a href="https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga"><img src="./assets/badge_archived_en.svg" width="88" alt="archived" /></a> |
+<div align="center">
+  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_0_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_0_en_dark.svg" /><img src="./assets/own_0_en_dark.svg" width="405" alt="DonMatteoVPN" /></picture></a>
+  <a href="https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_1_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_1_en_dark.svg" /><img src="./assets/own_1_en_dark.svg" width="405" alt="Reshala-Remnawave-Bedolaga" /></picture></a>
+</div>
 
 <br>
-<div align="center"><a href="#-ecosystem-overview"><img src="./assets/divider.svg" width="100%" alt="" /></a></div>
+<div align="center"><a href="#-ecosystem-overview"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
 
 ### ⚡ Private Ecosystem Core
 
 > Closed-source & commercial modules powering the shop, bot, panel, and VPN servers:
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru"><img src="./assets/private_0_en.svg" width="405" alt="DonMatteo Bot+Cabinet (Bedolaga)" /></a>
-  <a href="https://reshala-app-portal.ru"><img src="./assets/private_1_en.svg" width="405" alt="DonMatteo Panel Remnawave" /></a>
-  <a href="https://reshala-app-portal.ru"><img src="./assets/private_2_en.svg" width="405" alt="DonMatteo Node Remnawave" /></a>
-  <a href="https://reshala-app-portal.ru"><img src="./assets/private_3_en.svg" width="405" alt="DonMatteo Bot Bedolaga" /></a>
-  <a href="https://reshala-app-portal.ru"><img src="./assets/private_4_en.svg" width="405" alt="MyRemnawave &amp; Skaner" /></a>
+  <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_0_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_0_en_dark.svg" /><img src="./assets/private_0_en_dark.svg" width="405" alt="DonMatteo Bot+Cabinet (Bedolaga)" /></picture></a>
+  <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_1_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_1_en_dark.svg" /><img src="./assets/private_1_en_dark.svg" width="405" alt="DonMatteo Panel Remnawave" /></picture></a>
+  <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_2_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_2_en_dark.svg" /><img src="./assets/private_2_en_dark.svg" width="405" alt="DonMatteo Node Remnawave" /></picture></a>
+  <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_3_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_3_en_dark.svg" /><img src="./assets/private_3_en_dark.svg" width="405" alt="DonMatteo Bot Bedolaga" /></picture></a>
+  <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_4_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_4_en_dark.svg" /><img src="./assets/private_4_en_dark.svg" width="405" alt="MyRemnawave &amp; Skaner" /></picture></a>
 </div>
 
 <br>
-<div align="center"><a href="#-ecosystem-overview"><img src="./assets/divider.svg" width="100%" alt="" /></a></div>
+<div align="center"><a href="#-ecosystem-overview"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
+
+### ❓ Quick Start & FAQ
+
+<details>
+<summary><b>🚀 How do I get access to the auto-installers and private core?</b></summary>
+
+> All commercial modules, licenses, and latest builds are available via the **[Client Portal](https://reshala-app-portal.ru/)** and **[Telegram Shop](https://t.me/DonMatteoEcoSystem_bot)**.
+
+</details>
+<details>
+<summary><b>⚡ How does the private core differ from the legacy public repo?</b></summary>
+
+> The legacy `Reshala-Remnawave-Bedolaga` repo is archived. Active development is split into independent Go/Shell/TS production modules: dedicated panel installer, VPN node deployer, and a rebuilt Bedolaga bot + web cabinet.
+
+</details>
+<details>
+<summary><b>💬 Where can I get support, release news, or discuss partnerships?</b></summary>
+
+> All release announcements, discussions, and direct team contact live in the official **[Telegram Group](https://t.me/reshala_prod)**.
+
+</details>
+
+<br>
+<div align="center"><a href="#-ecosystem-overview"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
 
 ### 🍴 Customized Forks
 
 > Only forks with real modifications (sorted by activity & ★):
 
-| Project & Stack | Description | Metrics & Date | Status |
-| :--- | :--- | :---: | :---: |
-| **[redirect-page](https://github.com/DonMatteoVPN/redirect-page)**<br><sub>`HTML` • VPN • Магазин / Бот</sub> | Redirect page for deep links and one-click VPN subscription import | `★ 1` `🍴 0`<br><sub>`2026-01-14`</sub> | <a href="https://github.com/DonMatteoVPN/redirect-page"><img src="./assets/badge_fork_en.svg" width="88" alt="fork" /></a> |
+<div align="center">
+  <a href="https://github.com/DonMatteoVPN/redirect-page"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/fork_0_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/fork_0_en_dark.svg" /><img src="./assets/fork_0_en_dark.svg" width="405" alt="redirect-page" /></picture></a>
+</div>
 
 <br>
-<div align="center"><a href="#-ecosystem-overview"><img src="./assets/divider.svg" width="100%" alt="" /></a></div>
+<div align="center"><a href="#-ecosystem-overview"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
 
 ### 📦 Archive & Deprecated
 
@@ -239,46 +287,46 @@
 <summary><b>🗂️ Expand archived and unmaintained repositories</b></summary>
 <br>
 
-| Project & Stack | Note | Metrics & Date | Status |
-| :--- | :--- | :---: | :---: |
-| **[3x-ui-telegram-bot](https://github.com/DonMatteoVPN/3x-ui-telegram-bot)**<br><sub>Fork • VPN / Panels</sub> | Telegram bot for 3x-ui panel — no longer updated or maintained | `★ 0` `🍴 0` | <a href="https://github.com/DonMatteoVPN/3x-ui-telegram-bot"><img src="./assets/badge_archived_en.svg" width="88" alt="archive" /></a> |
-| **[Reshala-Remnawave-Bedolaga](https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga)**<br><sub>Remnawave • Инфраструктура</sub> | Custom automation toolkit by Reshala (development shifted to auto-installers for Remnawave panel, nodes, and Bedolaga bot + web cabinet) | `★ 256` `🍴 21` | <a href="https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga"><img src="./assets/badge_archived_en.svg" width="88" alt="archive" /></a> |
+<div align="center">
+  <a href="https://github.com/DonMatteoVPN/3x-ui-telegram-bot"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/archrepo_0_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/archrepo_0_en_dark.svg" /><img src="./assets/archrepo_0_en_dark.svg" width="405" alt="3x-ui-telegram-bot" /></picture></a>
+  <a href="https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/archrepo_1_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/archrepo_1_en_dark.svg" /><img src="./assets/archrepo_1_en_dark.svg" width="405" alt="Reshala-Remnawave-Bedolaga" /></picture></a>
+</div>
 
 </details>
 
 <br>
-<div align="center"><a href="#-ecosystem-overview"><img src="./assets/divider.svg" width="100%" alt="" /></a></div>
+<div align="center"><a href="#-ecosystem-overview"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
 
 ### 💻 Activity Log
 
 <div align="center">
-  <a href="https://github.com/DonMatteoVPN?tab=repositories"><img src="./assets/terminal_en.svg" width="100%" alt="Activity Log" /></a>
+  <a href="https://github.com/DonMatteoVPN?tab=repositories"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/terminal_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/terminal_en_dark.svg" /><img src="./assets/terminal_en_dark.svg" width="100%" alt="Activity Log" /></picture></a>
 </div>
 
 <br>
-<div align="center"><a href="#-ecosystem-overview"><img src="./assets/divider.svg" width="100%" alt="" /></a></div>
+<div align="center"><a href="#-ecosystem-overview"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
 
 ### 📊 Telemetry & Tech Stack
 
 <div align="center">
 
-<a href="#-telemetry--tech-stack"><img src="./assets/stats_en.svg" width="405" alt="Stats" /></a>
-<a href="#-telemetry--tech-stack"><img src="./assets/langs_en.svg" width="405" alt="Languages" /></a>
+<a href="#-telemetry--tech-stack"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/stats_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/stats_en_dark.svg" /><img src="./assets/stats_en_dark.svg" width="405" alt="Stats" /></picture></a>
+<a href="#-telemetry--tech-stack"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/langs_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/langs_en_dark.svg" /><img src="./assets/langs_en_dark.svg" width="405" alt="Languages" /></picture></a>
 
 <br><br>
 
-<a href="#-telemetry--tech-stack"><img src="./assets/snake.svg" width="100%" alt="Contribution Snake" /></a>
+<a href="#-telemetry--tech-stack"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/snake_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/snake_dark.svg" /><img src="./assets/snake_dark.svg" width="100%" alt="Contribution Snake" /></picture></a>
 
 <br><br>
 
-<a href="#-telemetry--tech-stack"><img src="https://skillicons.dev/icons?i=['Go', 'Python', 'TypeScript', 'JavaScript', 'Bash', 'Linux', 'Docker', 'Nginx', 'PostgreSQL', 'Redis', 'Remnawave', 'Xray']&theme=dark" alt="Tech Stack" /></a>
+<a href="#-telemetry--tech-stack"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/stack_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/stack_en_dark.svg" /><img src="./assets/stack_en_dark.svg" width="100%" alt="Tech Stack" /></picture></a>
 
 </div>
 
 <br>
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru/"><img src="./assets/footer_en.svg" width="100%" alt="Footer" /></a>
+  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/footer_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/footer_en_dark.svg" /><img src="./assets/footer_en_dark.svg" width="100%" alt="Footer" /></picture></a>
 </div>
 
 

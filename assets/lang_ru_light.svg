@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="58" viewBox="0 0 760 58" fill="none">
+  <style>
+    @keyframes lPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    @keyframes lScan { 0% { transform: translateX(-180px); opacity: 0; } 20% { opacity: 0.95; } 80% { opacity: 0.95; } 100% { transform: translateX(760px); opacity: 0; } }
+    .lpulse { animation: lPulse 2.0s ease-in-out infinite; }
+    .lscan { animation: lScan 4.5s linear infinite; }
+  </style>
+  <defs>
+    <radialGradient id="lg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(700 10) rotate(160) scale(340 120)">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.14"/><stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ls" x1="0" y1="0" x2="180" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0"/><stop offset="50%" stop-color="#0284c7" stop-opacity="1"/><stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="barClip"><rect width="760" height="58" rx="14"/></clipPath>
+    <clipPath id="flagClip"><rect x="22" y="16" width="38" height="26" rx="4"/></clipPath>
+  </defs>
+  <g clip-path="url(#barClip)">
+    <rect width="760" height="58" fill="#ffffff"/>
+    <rect width="760" height="58" fill="url(#lg)"/>
+    <rect class="lscan" x="0" y="0" width="180" height="2.5" fill="url(#ls)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="758.5" height="56.5" rx="13.25" stroke="#0284c7" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="0" y="12" width="4" height="34" rx="2" fill="#0284c7"/>
+  <g clip-path="url(#flagClip)">
+      <rect x="22" y="16" width="38" height="8.7" fill="#ffffff"/>
+      <rect x="22" y="24.7" width="38" height="8.7" fill="#1d4ed8"/>
+      <rect x="22" y="33.3" width="38" height="8.7" fill="#dc2626"/></g>
+  <rect x="22.5" y="16.5" width="37" height="25" rx="3.5" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="76" y="35" fill="#0f172a" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18.5" font-weight="800" letter-spacing="0.4">РУССКАЯ ВЕРСИЯ</text>
+  <text x="266" y="34.5" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5">•  Основной профиль</text>
+  <rect x="530" y="14" width="210" height="30" rx="15" fill="#0284c7" fill-opacity="0.14" stroke="#0284c7" stroke-opacity="0.55" stroke-width="1.2"/>
+  <circle class="lpulse" cx="547" cy="29" r="3.5" fill="#0284c7"/>
+  <text x="642" y="33" text-anchor="middle" fill="#0284c7" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.4">СВЕРНУТЬ / ОТКРЫТЬ ▾</text>
+</svg>

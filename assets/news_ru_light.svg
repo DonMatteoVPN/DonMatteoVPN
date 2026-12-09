@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="54" viewBox="0 0 900 54" fill="none">
+  <style>
+    @keyframes nPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    @keyframes nScan { 0% { transform: translateX(-180px); opacity: 0; } 20% { opacity: 0.9; } 80% { opacity: 0.9; } 100% { transform: translateX(900px); opacity: 0; } }
+    .np { animation: nPulse 1.8s ease-in-out infinite; }
+    .ns { animation: nScan 5s linear infinite; }
+  </style>
+  <defs>
+    <linearGradient id="ng" x1="0" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9333ea" stop-opacity="0.16"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.14"/>
+    </linearGradient>
+    <linearGradient id="nsg" x1="0" y1="0" x2="180" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9333ea" stop-opacity="0"/><stop offset="50%" stop-color="#9333ea" stop-opacity="1"/><stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="nClip"><rect width="900" height="54" rx="13"/></clipPath>
+  </defs>
+  <g clip-path="url(#nClip)">
+    <rect width="900" height="54" fill="#ffffff"/>
+    <rect width="900" height="54" fill="url(#ng)"/>
+    <rect class="ns" x="0" y="0" width="180" height="2" fill="url(#nsg)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="898.5" height="52.5" rx="12.25" stroke="#9333ea" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="16" y="14" width="106" height="26" rx="13" fill="#9333ea" fill-opacity="0.16" stroke="#9333ea" stroke-opacity="0.55" stroke-width="1"/>
+  <circle class="np" cx="30" cy="27" r="3.5" fill="#9333ea"/>
+  <text x="74" y="31" text-anchor="middle" fill="#9333ea" font-family="Segoe UI, Consolas, sans-serif" font-size="11" font-weight="800" letter-spacing="0.7">НОВОСТИ</text>
+  <text x="138" y="32" fill="#0f172a" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600">Обновлены автоустановщики Remnawave-панели, нод и бота + кабинета Bedolaga</text>
+  <text x="880" y="31.5" text-anchor="end" fill="#0284c7" font-family="Segoe UI, Consolas, sans-serif" font-size="12" font-weight="700">ПОДРОБНЕЕ ↗</text>
+</svg>
