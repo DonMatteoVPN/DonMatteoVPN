@@ -68,7 +68,7 @@
 > Закрытые и коммерческие модули, работающие внутри магазина, бота, панели и серверов:
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_0_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_0_ru_dark.svg" /><img src="./assets/private_0_ru_dark.svg" width="405" alt="DonMatteo Bot+Cabinet (Bedolaga)" /></picture></a>
+  <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_0_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_0_ru_dark.svg" /><img src="./assets/private_0_ru_dark.svg" width="405" alt="Bot+Cabinet (forks Bedolaga)" /></picture></a>
   <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_1_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_1_ru_dark.svg" /><img src="./assets/private_1_ru_dark.svg" width="405" alt="DonMatteo Panel Remnawave" /></picture></a>
   <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_2_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_2_ru_dark.svg" /><img src="./assets/private_2_ru_dark.svg" width="405" alt="DonMatteo Node Remnawave" /></picture></a>
   <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_3_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_3_ru_dark.svg" /><img src="./assets/private_3_ru_dark.svg" width="405" alt="DonMatteo Bot Bedolaga" /></picture></a>
@@ -236,7 +236,7 @@
 > Closed-source & commercial modules powering the shop, bot, panel, and VPN servers:
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_0_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_0_en_dark.svg" /><img src="./assets/private_0_en_dark.svg" width="405" alt="DonMatteo Bot+Cabinet (Bedolaga)" /></picture></a>
+  <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_0_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_0_en_dark.svg" /><img src="./assets/private_0_en_dark.svg" width="405" alt="Bot+Cabinet (forks Bedolaga)" /></picture></a>
   <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_1_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_1_en_dark.svg" /><img src="./assets/private_1_en_dark.svg" width="405" alt="DonMatteo Panel Remnawave" /></picture></a>
   <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_2_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_2_en_dark.svg" /><img src="./assets/private_2_en_dark.svg" width="405" alt="DonMatteo Node Remnawave" /></picture></a>
   <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_3_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_3_en_dark.svg" /><img src="./assets/private_3_en_dark.svg" width="405" alt="DonMatteo Bot Bedolaga" /></picture></a>
