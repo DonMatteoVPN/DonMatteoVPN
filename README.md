@@ -68,7 +68,7 @@
 > Закрытые и коммерческие модули, работающие внутри магазина, бота, панели и серверов:
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_0_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_0_ru_dark.svg" /><img src="./assets/private_0_ru_dark.svg" width="405" alt="Bot+Cabinet (forks Bedolaga)" /></picture></a>
+  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_0_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_0_ru_dark.svg" /><img src="./assets/private_0_ru_dark.svg" width="405" alt="Bot+Cabinet (forks Bedolaga)" /></picture></a>
   <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_1_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_1_ru_dark.svg" /><img src="./assets/private_1_ru_dark.svg" width="405" alt="DonMatteo Panel Remnawave" /></picture></a>
   <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_2_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_2_ru_dark.svg" /><img src="./assets/private_2_ru_dark.svg" width="405" alt="DonMatteo Node Remnawave" /></picture></a>
   <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_3_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_3_ru_dark.svg" /><img src="./assets/private_3_ru_dark.svg" width="405" alt="DonMatteo Bot Bedolaga" /></picture></a>
@@ -81,21 +81,27 @@
 ### ❓ Быстрый старт и FAQ
 
 <details>
-<summary><b>🚀 Как получить доступ к автоустановщикам и приватному ядру?</b></summary>
+<summary><b>🚀 Что именно доступно в DonMatteo-Shop и как получить доступ?</b></summary>
 
-> Все коммерческие продукты, лицензии и актуальные сборки доступны в **[Личном кабинете](https://reshala-app-portal.ru/)** и **[Telegram-Магазине](https://t.me/DonMatteoEcoSystem_bot)**.
-
-</details>
-<details>
-<summary><b>⚡ Чем приватное ядро отличается от старого публичного репозитория?</b></summary>
-
-> Старый `Reshala-Remnawave-Bedolaga` переведён в архив. Вся актуальная разработка разделена на независимые продакшен-модули на Go/Shell/TS: отдельный автоустановщик панели, деплой VPN-нод и глубоко переработанный форк бота + кабинета Bedolaga.
+> В **[DonMatteo-Shop](https://reshala-app-portal.ru/)** и **[Telegram-Магазине](https://t.me/DonMatteoEcoSystem_bot)** доступны продакшен-автоустановщики с полной настройкой серверов: **панель Remnawave**, **VPN-ноды** и **автоустановщик бота + веб-кабинета Bedolaga**.
 
 </details>
 <details>
-<summary><b>💬 Куда обращаться за поддержкой, обновлениями и по вопросам сотрудничества?</b></summary>
+<summary><b>🔧 Продаётся ли ваш личный форк бота и кабинета Bedolaga?</b></summary>
 
-> Все свежие релизы, обсуждения и связь с командой находятся в официальной **[Группе Telegram](https://t.me/reshala_prod)**.
+> **Нет.** Наш личный форк `Bot+Cabinet (forks Bedolaga)` используется исключительно внутри экосистемы и **не продаётся и не распространяется**. Вместо этого мы предлагаем автоустановщик с полной настройкой сервера под продакшен, который умеет разворачивать **как оригинальный Bedolaga, так и ваш собственный или любой сторонний форк** — достаточно указать нужный репозиторий и ветку в конфигураторе `.env`.
+
+</details>
+<details>
+<summary><b>⚡ Чем актуальные автоустановщики отличаются от старого Reshala-Remnawave-Bedolaga?</b></summary>
+
+> Старый публичный скрипт `Reshala-Remnawave-Bedolaga` переведён в архив. Вся актуальная разработка разделена на независимые продакшен-инструменты на Go/Shell для каждого узла: отдельный деплой панели, нод и связки бота с веб-кабинетом.
+
+</details>
+<details>
+<summary><b>💬 Где осуществляется техническая поддержка и где следить за обновлениями?</b></summary>
+
+> Вся техническая поддержка осуществляется **напрямую в DonMatteo-Shop** — как на **[сайте](https://reshala-app-portal.ru/)**, так и в **[Telegram-боте](https://t.me/DonMatteoEcoSystem_bot)**. Анонсы обновлений и новости сообщества публикуются в **[Группе Telegram](https://t.me/reshala_prod)**.
 
 </details>
 
@@ -236,7 +242,7 @@
 > Closed-source & commercial modules powering the shop, bot, panel, and VPN servers:
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_0_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_0_en_dark.svg" /><img src="./assets/private_0_en_dark.svg" width="405" alt="Bot+Cabinet (forks Bedolaga)" /></picture></a>
+  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_0_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_0_en_dark.svg" /><img src="./assets/private_0_en_dark.svg" width="405" alt="Bot+Cabinet (forks Bedolaga)" /></picture></a>
   <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_1_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_1_en_dark.svg" /><img src="./assets/private_1_en_dark.svg" width="405" alt="DonMatteo Panel Remnawave" /></picture></a>
   <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_2_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_2_en_dark.svg" /><img src="./assets/private_2_en_dark.svg" width="405" alt="DonMatteo Node Remnawave" /></picture></a>
   <a href="https://reshala-app-portal.ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/private_3_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/private_3_en_dark.svg" /><img src="./assets/private_3_en_dark.svg" width="405" alt="DonMatteo Bot Bedolaga" /></picture></a>
@@ -249,21 +255,27 @@
 ### ❓ Quick Start & FAQ
 
 <details>
-<summary><b>🚀 How do I get access to the auto-installers and private core?</b></summary>
+<summary><b>🚀 What is available in DonMatteo-Shop and how do I get access?</b></summary>
 
-> All commercial modules, licenses, and latest builds are available via the **[Client Portal](https://reshala-app-portal.ru/)** and **[Telegram Shop](https://t.me/DonMatteoEcoSystem_bot)**.
-
-</details>
-<details>
-<summary><b>⚡ How does the private core differ from the legacy public repo?</b></summary>
-
-> The legacy `Reshala-Remnawave-Bedolaga` repo is archived. Active development is split into independent Go/Shell/TS production modules: dedicated panel installer, VPN node deployer, and a rebuilt Bedolaga bot + web cabinet.
+> **[DonMatteo-Shop](https://reshala-app-portal.ru/)** and the **[Telegram Shop](https://t.me/DonMatteoEcoSystem_bot)** provide production auto-installers with complete server provisioning: **Remnawave Panel**, **VPN Nodes**, and the **Bedolaga Bot + Web Cabinet Installer**.
 
 </details>
 <details>
-<summary><b>💬 Where can I get support, release news, or discuss partnerships?</b></summary>
+<summary><b>🔧 Do you sell or distribute your personal fork of Bedolaga bot & cabinet?</b></summary>
 
-> All release announcements, discussions, and direct team contact live in the official **[Telegram Group](https://t.me/reshala_prod)**.
+> **No.** Our personal `Bot+Cabinet (forks Bedolaga)` fork is strictly internal and **not sold or distributed**. Instead, we offer a full production auto-installer that deploys **either the original Bedolaga or your own / any third-party fork** simply by specifying the repository URL and branch in the `.env` configurator.
+
+</details>
+<details>
+<summary><b>⚡ How do the current auto-installers differ from legacy Reshala-Remnawave-Bedolaga?</b></summary>
+
+> The legacy `Reshala-Remnawave-Bedolaga` repo is archived. Active development is split into independent Go/Shell production tools for each component: dedicated panel, VPN node, and bot + web cabinet installers.
+
+</details>
+<details>
+<summary><b>💬 Where do I get technical support and follow updates?</b></summary>
+
+> All technical support is handled **directly inside DonMatteo-Shop** — both on the **[website](https://reshala-app-portal.ru/)** and inside the **[Telegram Bot](https://t.me/DonMatteoEcoSystem_bot)**. Release news and announcements are posted in our **[Telegram Group](https://t.me/reshala_prod)**.
 
 </details>
 

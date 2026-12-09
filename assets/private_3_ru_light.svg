@@ -24,9 +24,9 @@
   <text x="20" y="31" fill="#059669" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">Веб / Бот • Go + Shell</text>
   <rect x="292" y="16" width="130" height="21" rx="10.5" fill="#059669" fill-opacity="0.14" stroke="#059669" stroke-opacity="0.45" stroke-width="1"/>
   <circle class="pdot" cx="304" cy="26.5" r="3" fill="#059669"/>
-  <text x="362" y="30" text-anchor="middle" fill="#059669" font-family="Segoe UI, Consolas, sans-serif" font-size="9.5" font-weight="700">ПРИВАТНОЕ ЯДРО</text>
+  <text x="362" y="30" text-anchor="middle" fill="#059669" font-family="Segoe UI, Consolas, sans-serif" font-size="9.5" font-weight="700">АВТОУСТАНОВЩИК</text>
   <text x="20" y="62" fill="#0f172a" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="800">DonMatteo Bot Bedolaga</text>
-  <text x="20" y="92" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">Полностью автоматическая установка и настройка</text>
-  <text x="20" y="111" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">бота, веб-кабинета Bedolaga и всей серверной</text>
+  <text x="20" y="92" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">Автоустановщик бота и кабинета с полной</text>
+  <text x="20" y="111" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">настройкой сервера: поддерживает оригинал и</text>
   <text x="420" y="144" text-anchor="end" fill="#059669" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">ОТКРЫТЬ ↗</text>
 </svg>
