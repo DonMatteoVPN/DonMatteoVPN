@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="138" viewBox="0 0 900 138" fill="none">
+  <style>
+    @keyframes ctaScan { 0% { transform: translateX(-220px); opacity: 0; } 20% { opacity: 0.9; } 80% { opacity: 0.9; } 100% { transform: translateX(900px); opacity: 0; } }
+    @keyframes ctaDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .cscan { animation: ctaScan 4.6s linear infinite; }
+    .cdot { animation: ctaDot 2s ease-in-out infinite; }
+  </style>
+  <defs>
+    <radialGradient id="ctaGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(810 69) scale(360 150)">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.26"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ctaBtn" x1="654" y1="43" x2="870" y2="95" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="ctaLine" x1="0" y1="0" x2="220" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/><stop offset="50%" stop-color="#38bdf8" stop-opacity="1"/><stop offset="100%" stop-color="#c084fc" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="ctaClip"><rect width="900" height="138" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#ctaClip)">
+    <rect width="900" height="138" fill="#0b1120"/>
+    <rect width="900" height="138" fill="url(#ctaGlow)"/>
+    <rect class="cscan" x="0" y="0" width="220" height="2.5" fill="url(#ctaLine)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="898.5" height="136.5" rx="15.25" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="0" y="22" width="4" height="94" rx="2" fill="#38bdf8"/>
+  <circle class="cdot" cx="28" cy="34" r="3.5" fill="#10b981"/>
+  <text x="40" y="38" fill="#38bdf8" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.8">DONMATTEO-SHOP • ЛИЦЕНЗИИ И ПОДДЕРЖКА</text>
+  <text x="26" y="75" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" font-weight="900">Готовые автоустановщики под продакшен</text>
+  <text x="26" y="108" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600">Полная настройка серверов   •   Оригинал и любые форки (.env)   •   Поддержка в Shop (сайт и бот)</text>
+  <rect x="656" y="43" width="216" height="52" rx="14" fill="url(#ctaBtn)"/>
+  <text x="764" y="74.5" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Consolas, sans-serif" font-size="14" font-weight="800" letter-spacing="0.6">ОТКРЫТЬ SHOP ↗</text>
+</svg>

@@ -24,7 +24,7 @@
   <path d="M 415 154 L 426 154 L 426 143" stroke="#c084fc" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
   <rect x="22" y="20" width="215" height="22" rx="11" fill="#c084fc" fill-opacity="0.14" stroke="#c084fc" stroke-opacity="0.45" stroke-width="1"/>
   <circle class="dot" cx="35" cy="31" r="3.5" fill="#c084fc"/>
-  <text x="134" y="34.5" text-anchor="middle" fill="#c084fc" font-family="Segoe UI, Consolas, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.5">COMMUNITY &amp; ARCHIVE</text>
+  <text x="134" y="34.5" text-anchor="middle" fill="#c084fc" font-family="Segoe UI, Consolas, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.5">NEWS &amp; ARCHIVE</text>
   <text x="22" y="71" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18.5" font-weight="800">Telegram Community &amp; Archive</text>
   <text x="22" y="98" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">Deprecated projects are neatly collapsed,</text>
   <text x="22" y="117" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">while updates and releases live in Telegram.</text>
