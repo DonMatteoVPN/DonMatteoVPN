@@ -108,7 +108,7 @@ I18N = {
         "sec_cards": "### 🧩 Направления экосистемы",
         "sec_arch": "### 🔗 Архитектура экосистемы",
         "sec_own": ("Свои публичные проекты", "Авторские открытые репозитории (архивные помечаются автоматически, сортировка по активности и ★):"),
-        "sec_private": ("Приватное ядро экосистемы", "Закрытые и коммерческие модули, работающие внутри магазина, бота, панели и серверов:"),
+        "sec_private": ("Приватное ядро экосистемы", "Автоустановщики серверов под продакшен и закрытые модули экосистемы DonMatteo:"),
         "sec_faq": "### ❓ Быстрый старт и FAQ",
         "sec_forks": ("Доработанные форки", "Только те форки, в которые вносились изменения (сортировка по активности и ★):"),
         "sec_archive": "### 📦 Архив и неподдерживаемые проекты",
@@ -117,14 +117,20 @@ I18N = {
         "sec_telemetry": "### 📊 Статистика и стек",
         "badge_active": "АКТИВЕН", "badge_fork": "ФОРК", "badge_archived": "АРХИВ",
         "open_cta": "ОТКРЫТЬ ↗",
+        "fresh_badge": "FRESH",
         "stats_title": "СТАТИСТИКА ПРОФИЛЯ",
         "langs_title": "ОСНОВНЫЕ ЯЗЫКИ",
         "langs_auto_priv": "публичные + приватные (авто)",
         "langs_auto_pub": "по публичным репам (авто)",
         "langs_manual": "задано в catalog.yml",
         "stack_title": "ТЕХНОЛОГИЧЕСКИЙ СТЕК ЭКОСИСТЕМЫ",
-        "m_stars": "Всего звёзд (Stars)", "m_forks": "Всего форков (Forks)",
-        "m_repos": "Публичных репозиториев", "m_followers": "Подписчиков",
+        "m_contribs": "Контрибуций за год",
+        "m_streak": "Текущая серия (Streak)",
+        "m_stars": "Всего звёзд (Stars)",
+        "m_forks": "Всего форков (Forks)",
+        "m_repos_mix": "Репозиториев (публ. + ядро)",
+        "m_repos": "Публичных репозиториев",
+        "m_followers": "Подписчиков",
         "footer_top": "DonMatteo Eco System  •  Центральный портал GitHub",
         "footer_sub": "АВТООБНОВЛЕНИЕ ИЗ catalog.yml  •  GITHUB ACTIONS",
     },
@@ -141,7 +147,7 @@ I18N = {
         "sec_cards": "### 🧩 Ecosystem Overview",
         "sec_arch": "### 🔗 Ecosystem Architecture",
         "sec_own": ("Own Public Projects", "Original public repositories (archived ones are tagged automatically, sorted by activity & ★):"),
-        "sec_private": ("Private Ecosystem Core", "Closed-source & commercial modules powering the shop, bot, panel, and VPN servers:"),
+        "sec_private": ("Private Ecosystem Core", "Production server auto-installers and closed-source DonMatteo ecosystem modules:"),
         "sec_faq": "### ❓ Quick Start & FAQ",
         "sec_forks": ("Customized Forks", "Only forks with real modifications (sorted by activity & ★):"),
         "sec_archive": "### 📦 Archive & Deprecated",
@@ -150,14 +156,20 @@ I18N = {
         "sec_telemetry": "### 📊 Telemetry & Tech Stack",
         "badge_active": "ACTIVE", "badge_fork": "FORK", "badge_archived": "ARCHIVED",
         "open_cta": "OPEN ↗",
+        "fresh_badge": "FRESH",
         "stats_title": "PROFILE TELEMETRY",
         "langs_title": "TOP LANGUAGES",
         "langs_auto_priv": "public + private (auto)",
         "langs_auto_pub": "public repos (auto)",
         "langs_manual": "defined in catalog.yml",
         "stack_title": "ECOSYSTEM TECH STACK",
-        "m_stars": "Total Stars", "m_forks": "Total Forks",
-        "m_repos": "Public Repositories", "m_followers": "Followers",
+        "m_contribs": "Yearly Contributions",
+        "m_streak": "Current Streak",
+        "m_stars": "Total Stars",
+        "m_forks": "Total Forks",
+        "m_repos_mix": "Repos (Public + Private)",
+        "m_repos": "Public Repositories",
+        "m_followers": "Followers",
         "footer_top": "DonMatteo Eco System  •  Centralized GitHub Hub",
         "footer_sub": "AUTO-SYNCED FROM catalog.yml  •  POWERED BY GITHUB ACTIONS",
     },
@@ -173,6 +185,23 @@ def picture_tag(base_name: str, width: str, alt: str = "", align: str = "") -> s
         f'<img src="./assets/{base_name}_dark.svg" width="{width}"{al} alt="{html.escape(alt)}" />'
         f'</picture>'
     )
+
+
+def wrap_card_desc(text: str):
+    """Автоподбор размера шрифта: 2 строки 13px для коротких, до 3 строк 12px с '…' для длинных."""
+    clean = " ".join((text or "—").split())
+    lines = textwrap.wrap(clean, width=44)
+    if len(lines) <= 2:
+        return lines, 13, 20, 92
+    lines = textwrap.wrap(clean, width=50)
+    if len(lines) > 3:
+        last = lines[2]
+        if len(last) > 47:
+            last = last[:46].rstrip(" ,;:-") + "…"
+        else:
+            last = last.rstrip(" .,;:-") + "…"
+        lines = lines[:2] + [last]
+    return lines, 12, 17, 88
 
 
 def api_get(url: str, token_override: str = ""):
@@ -222,6 +251,68 @@ def fetch_private_repos():
     except Exception as e:
         print(f"[private] fetch_private_repos error: {type(e).__name__} {getattr(e, 'code', '')}")
     return result
+
+
+def fetch_contribution_stats():
+    """Забирает годовые контрибуции (включая приватные) и текущий Streak через GraphQL."""
+    tok = PRIVATE_TOKEN or TOKEN
+    if not tok:
+        return None
+    query = """
+    query($login: String!) {
+      user(login: $login) {
+        contributionsCollection {
+          contributionCalendar {
+            totalContributions
+            weeks {
+              contributionDays {
+                contributionCount
+                date
+              }
+            }
+          }
+        }
+      }
+    }
+    """
+    try:
+        payload = json.dumps({"query": query, "variables": {"login": OWNER}}).encode("utf-8")
+        req = urllib.request.Request(
+            "https://api.github.com/graphql",
+            data=payload,
+            method="POST",
+            headers={
+                "Authorization": f"Bearer {tok}",
+                "Content-Type": "application/json",
+                "User-Agent": "DonMatteo-HUD-Portal",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode())
+        cal = (((data.get("data") or {}).get("user") or {}).get("contributionsCollection") or {}).get("contributionCalendar")
+        if not cal:
+            return None
+        total = int(cal.get("totalContributions", 0))
+        days = []
+        for w in cal.get("weeks") or []:
+            for d in w.get("contributionDays") or []:
+                days.append((d.get("date", ""), int(d.get("contributionCount", 0))))
+        days.sort(key=lambda x: x[0])
+
+        streak = 0
+        if days:
+            idx = len(days) - 1
+            if days[idx][1] == 0 and idx > 0:
+                idx -= 1
+            while idx >= 0 and days[idx][1] > 0:
+                streak += 1
+                idx -= 1
+
+        print(f"[stats] GraphQL contributions: total_year={total}, streak={streak}")
+        return {"total_year": total, "streak": streak}
+    except Exception as e:
+        print(f"[stats] GraphQL error: {type(e).__name__} {getattr(e, 'code', '')}")
+        return None
 
 
 def fetch_language_bytes(repos: dict, priv_repos: list) -> dict:
@@ -297,7 +388,6 @@ def resolve_private_entry(raw_name: str, shop_private: list):
 
 
 def classify_private_update(commit_msgs: list, disp_name: str, entry: dict):
-    """Безопасно определяет суть обновления без утечки текстов приватных коммитов."""
     blob = " ".join(commit_msgs).lower()
     rules = [
         (("fix", "bug", "hotfix", "исправ", "фикс", "ошибк", "patch"), "исправления и повышение стабильности", "bugfixes & stability improvements"),
@@ -324,9 +414,9 @@ def classify_private_update(commit_msgs: list, disp_name: str, entry: dict):
     if "node" in dn:
         return "обновление деплоя и тюнинга VPN-нод", "VPN node deployment & tuning update"
     if "cabinet" in dn:
-        return "развитие веб-кабинета и бота Bedolaga", "Bedolaga web cabinet & bot upgrades"
+        return "развитие внутреннего форка бота и кабинета", "internal bot & web cabinet upgrades"
     if "bot" in dn:
-        return "апдейт установщика бота и бэкенда", "bot & backend auto-installer update"
+        return "апдейт автоустановщика бота и кабинета", "bot & cabinet auto-installer update"
     if "skaner" in dn or "myremnawave" in dn:
         return "обновление скриптов и сетевого сканера", "automation scripts & scanner update"
     return "развитие приватного модуля экосистемы", "private ecosystem module enhancements"
@@ -364,12 +454,8 @@ def inspect_private_repo_activity(r: dict, disp_name: str, entry: dict):
         try:
             rel = api_get(f"https://api.github.com/repos/{full_name}/releases/latest", token_override=PRIVATE_TOKEN)
             rel_tag = rel.get("tag_name") or ""
-            rel_ts = rel.get("published_at") or ""
-            if rel_tag and rel_ts and iso_ts:
-                rel_dt = datetime.fromisoformat(rel_ts.replace("Z", "+00:00"))
-                push_dt = datetime.fromisoformat(iso_ts.replace("Z", "+00:00"))
-                if abs((push_dt - rel_dt).total_seconds()) <= 7 * 86400:
-                    release_tag = rel_tag
+            if rel_tag:
+                release_tag = rel_tag
         except Exception:
             pass
 
@@ -383,11 +469,61 @@ def inspect_private_repo_activity(r: dict, disp_name: str, entry: dict):
         badge_ru = "ЯДРО"
         badge_en = "CORE"
 
-    return iso_ts, msg_ru, msg_en, badge_ru, badge_en
+    return {
+        "iso_ts": iso_ts,
+        "msg_ru": msg_ru,
+        "msg_en": msg_en,
+        "badge_ru": badge_ru,
+        "badge_en": badge_en,
+        "release_tag": release_tag,
+        "lang": r.get("language") or "Core",
+    }
 
 
-def fetch_activity_log(repos: dict, priv_repos: list, cfg: dict, limit: int = 5):
+def collect_private_telemetry(priv_repos: list, cfg: dict):
+    """Один проход по приватным репам: собирает данные и для карточек shop_private, и для терминала."""
     shop_private = cfg.get("shop_private") or []
+    card_meta = {}
+    priv_log_entries = []
+    now_utc = datetime.now(timezone.utc)
+
+    for r in priv_repos[:10]:
+        entry = resolve_private_entry(r.get("name", ""), shop_private)
+        disp_name = entry["name"] if entry else "DonMatteo Private Core"
+        info = inspect_private_repo_activity(r, disp_name, entry)
+        iso_ts = info["iso_ts"]
+        if not iso_ts:
+            continue
+        dt_part = iso_ts[:10]
+        date_fmt = f"{dt_part[8:10]}.{dt_part[5:7]}" if len(dt_part) == 10 else "--.--"
+        is_fresh = False
+        try:
+            push_dt = datetime.fromisoformat(iso_ts.replace("Z", "+00:00"))
+            is_fresh = (now_utc - push_dt).total_seconds() <= 7 * 86400
+        except Exception:
+            pass
+
+        if entry:
+            key = entry["name"].lower()
+            prev = card_meta.get(key)
+            if not prev or iso_ts > prev["iso_ts"]:
+                card_meta[key] = {
+                    "iso_ts": iso_ts,
+                    "date_short": date_fmt,
+                    "release_tag": info["release_tag"],
+                    "is_fresh": is_fresh,
+                }
+
+        priv_log_entries.append({
+            "ts": iso_ts, "date": date_fmt, "repo": disp_name, "lang": info["lang"],
+            "is_private": True, "msg_ru": info["msg_ru"], "msg_en": info["msg_en"],
+            "badge_ru": info["badge_ru"], "badge_en": info["badge_en"],
+        })
+
+    return card_meta, priv_log_entries
+
+
+def fetch_activity_log(repos: dict, priv_log_entries: list, cfg: dict, limit: int = 5):
     manual_entries = []
     for m in cfg.get("manual_log") or []:
         manual_entries.append({
@@ -402,26 +538,9 @@ def fetch_activity_log(repos: dict, priv_repos: list, cfg: dict, limit: int = 5)
             "badge_en": str(m.get("badge_en") or "RELEASE"),
         })
 
-    auto_entries = []
-    print(f"[activity] PRIVATE_STATS_TOKEN set: {bool(PRIVATE_TOKEN)}, private repos: {len(priv_repos)}")
+    auto_entries = list(priv_log_entries)
+    print(f"[activity] PRIVATE_STATS_TOKEN set: {bool(PRIVATE_TOKEN)}, private entries: {len(priv_log_entries)}")
 
-    # 1. Приватные репозитории (имена берутся только из shop_private, описания — безопасная сводка)
-    for r in priv_repos[:8]:
-        entry = resolve_private_entry(r.get("name", ""), shop_private)
-        disp_name = entry["name"] if entry else "DonMatteo Private Core"
-        iso_ts, msg_ru, msg_en, badge_ru, badge_en = inspect_private_repo_activity(r, disp_name, entry)
-        if not iso_ts:
-            continue
-        dt = iso_ts[:10]
-        date_fmt = f"{dt[8:10]}.{dt[5:7]}" if len(dt) == 10 else "--.--"
-        lg = r.get("language") or "Core"
-        auto_entries.append({
-            "ts": iso_ts, "date": date_fmt, "repo": disp_name, "lang": lg,
-            "is_private": True, "msg_ru": msg_ru, "msg_en": msg_en,
-            "badge_ru": badge_ru, "badge_en": badge_en,
-        })
-
-    # 2. Публичные события (исключая сам DonMatteoVPN)
     try:
         events = api_get(f"https://api.github.com/users/{OWNER}/events/public?per_page=30")
         for ev in events:
@@ -504,7 +623,7 @@ def check_services_and_history(checks_cfg: list, hist_path: str = "assets/uptime
 
     results = []
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    for idx, item in enumerate(checks_cfg[:2]):
+    for idx, item in enumerate(checks_cfg[:4]):
         url = item.get("url", "")
         sid = item.get("id") or f"svc_{idx}"
         ok, ms = False, 0
@@ -544,6 +663,7 @@ def check_services_and_history(checks_cfg: list, hist_path: str = "assets/uptime
             "id": sid,
             "name_ru": item.get("name_ru", "Сервис"),
             "name_en": item.get("name_en", "Service"),
+            "url": url,
             "ok": ok,
             "ms": ms,
             "uptime": uptime_pct,
@@ -767,66 +887,58 @@ def generate_announcement_svg(ann_cfg: dict, t: dict, lang: str, mode: str):
         f.write(svg)
 
 
-def generate_live_status_svg(results: list, t: dict, lang: str, mode: str):
-    out_path = f"assets/status_{lang}_{mode}.svg"
+def generate_live_status_card_svg(idx: int, r: dict, t: dict, lang: str, mode: str) -> str:
+    """Адаптивная карточка аптайма 440px (2 в ряд на ПК -> 1 колонка на телефоне)."""
+    base = f"status_{idx}_{lang}"
+    out_path = f"assets/{base}_{mode}.svg"
     now_msk = datetime.now(timezone(timedelta(hours=3)))
     if lang == "ru":
-        stamp = f"Проверено: {now_msk.strftime('%d.%m %H:%M')} МСК  •  24 замера"
-        label_hdr = "ЖИВОЙ МОНИТОРИНГ И АПТАЙМ"
+        stamp = f"{now_msk.strftime('%d.%m %H:%M')} МСК"
+        sub_lbl = "ЖИВОЙ АПТАЙМ • 24 ЗАМЕРА"
+        ping_txt = f"{r['ms']} мс" if r["ok"] else "Офлайн"
     else:
-        stamp = f"Checked: {now_msk.strftime('%b %d, %H:%M')} UTC+3  •  24 checks"
-        label_hdr = "LIVE UPTIME MONITOR"
+        stamp = f"{now_msk.strftime('%b %d, %H:%M')} UTC+3"
+        sub_lbl = "LIVE UPTIME • 24 CHECKS"
+        ping_txt = f"{r['ms']} ms" if r["ok"] else "Offline"
 
-    panels = []
-    n = max(1, min(len(results), 2))
-    panel_w = 860 if n == 1 else 422
-    xs = [20] if n == 1 else [20, 458]
+    col = t["green"] if r["ok"] else t["red"]
+    nm = html.escape(r[f"name_{lang}"])
+    right_txt = f"{ping_txt}  •  {r['uptime']}%"
 
-    for idx, r in enumerate(results[:2]):
-        x = xs[idx]
-        col = t["green"] if r["ok"] else t["red"]
-        ping_txt = (f"{r['ms']} мс" if lang == "ru" else f"{r['ms']} ms") if r["ok"] else ("Офлайн" if lang == "ru" else "Offline")
-        right_txt = f"{ping_txt}  •  {r['uptime']}%"
-        nm = html.escape(r[f"name_{lang}"])
+    bars_data = r.get("bars", [])
+    total_slots = 24
+    pad_slots = max(0, total_slots - len(bars_data))
+    inner_w = 400
+    step = inner_w / total_slots
+    bw = round(step - 4.8, 1)
+    bar_svgs = []
+    for s_idx in range(total_slots):
+        bx = round(20 + s_idx * step, 1)
+        if s_idx < pad_slots:
+            bcol, bop = t["border"], "0.55"
+        else:
+            entry = bars_data[s_idx - pad_slots]
+            bcol, bop = (t["green"], "0.92") if entry.get("ok") else (t["red"], "0.95")
+        bar_svgs.append(f'<rect x="{bx}" y="48" width="{bw}" height="28" rx="3.5" fill="{bcol}" fill-opacity="{bop}"/>')
 
-        bars_data = r.get("bars", [])
-        total_slots = 24
-        pad_slots = max(0, total_slots - len(bars_data))
-        inner_w = panel_w - 28
-        step = inner_w / total_slots
-        bw = max(6, round(step - 4.5, 1))
-        bar_svgs = []
-        for s_idx in range(total_slots):
-            bx = round(x + 14 + s_idx * step, 1)
-            if s_idx < pad_slots:
-                bcol, bop = t["border"], "0.55"
-            else:
-                entry = bars_data[s_idx - pad_slots]
-                bcol, bop = (t["green"], "0.92") if entry.get("ok") else (t["red"], "0.95")
-            bar_svgs.append(f'<rect x="{bx}" y="78" width="{bw}" height="20" rx="3" fill="{bcol}" fill-opacity="{bop}"/>')
-
-        panels.append(
-            f'<rect x="{x}" y="46" width="{panel_w}" height="62" rx="11" fill="{t["sub_bg"]}" stroke="{t["border"]}" stroke-width="1.2"/>'
-            f'<circle class="sp" cx="{x + 16}" cy="63" r="4" fill="{col}"/>'
-            f'<text x="{x + 28}" y="67.5" fill="{t["text_main"]}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700">{nm}</text>'
-            f'<text x="{x + panel_w - 14}" y="67.5" text-anchor="end" fill="{col}" font-family="Consolas, monospace" font-size="12" font-weight="700">{html.escape(right_txt)}</text>'
-            + "".join(bar_svgs)
-        )
-
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="122" viewBox="0 0 900 122" fill="none">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="440" height="114" viewBox="0 0 440 114" fill="none">
   <style>
     @keyframes spPulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
     .sp {{ animation: spPulse 2s ease-in-out infinite; }}
   </style>
-  <rect width="900" height="122" rx="14" fill="{t['card_bg']}"/>
-  <rect x="0.75" y="0.75" width="898.5" height="120.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
-  <rect x="0" y="14" width="3.5" height="24" rx="1.75" fill="{t['green']}"/>
-  <text x="20" y="29" fill="{t['primary']}" font-family="Segoe UI, Consolas, sans-serif" font-size="12" font-weight="800" letter-spacing="0.8">{label_hdr}</text>
-  <text x="880" y="29" text-anchor="end" fill="{t['text_muted']}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5">{html.escape(stamp)}</text>
-  {"".join(panels)}
+  <rect width="440" height="114" rx="14" fill="{t['card_bg']}"/>
+  <rect x="0.75" y="0.75" width="438.5" height="112.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
+  <rect x="0" y="18" width="3.5" height="78" rx="1.75" fill="{col}"/>
+  <circle class="sp" cx="22" cy="26" r="4.5" fill="{col}"/>
+  <text x="35" y="31" fill="{t['text_main']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="800">{nm}</text>
+  <text x="420" y="30.5" text-anchor="end" fill="{col}" font-family="Consolas, monospace" font-size="12.5" font-weight="700">{html.escape(right_txt)}</text>
+  {"".join(bar_svgs)}
+  <text x="20" y="96" fill="{t['text_muted']}" font-family="Segoe UI, Consolas, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.5">{sub_lbl}</text>
+  <text x="420" y="96" text-anchor="end" fill="{t['text_muted']}" font-family="Segoe UI, Consolas, sans-serif" font-size="10.5">{html.escape(stamp)}</text>
 </svg>'''
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(svg)
+    return base
 
 
 def generate_top_button_svg(idx: int, icon_type: str, label: str, accent: str, t: dict, lang: str, mode: str) -> str:
@@ -878,7 +990,7 @@ def generate_architecture_svg(arch_cfg: dict, t: dict, lang: str, mode: str):
     else:
         nodes = [
             ("01 • КЛИЕНТЫ", "Пользователи", "iOS • Android • ПК", "Подписка в 1 клик", t["primary"]),
-            ("02 • ВИТРИНА", "Бот и Кабинет", "Bedolaga Fork (TS/Py)", "Оплаты • Тарифы", t["green"]),
+            ("02 • ВИТРИНА", "Бот и Кабинет", "Оригинал / форк (.env)", "Автодеплой и тюнинг", t["green"]),
             ("03 • ЯДРО", "Панель Remnawave", "Go + Shell Deploy", "API • Лимиты • Учёт", t["secondary"]),
             ("04 • СЕТЬ", "VPN-Ноды", "VLESS • Reality • XHTTP", "RU / EU / US кластер", t["accent"]),
         ]
@@ -1079,12 +1191,14 @@ def generate_repo_card(prefix: str, idx: int, slug: str, meta: dict, item: dict,
     scope_override = item.get(f"scope_{lang}") or item.get("scope")
     meta_str = scope_override if scope_override else (stack + (f" • {' • '.join(tags)}" if tags else ""))
     if len(meta_str) > 36:
-        meta_str = meta_str[:33] + "..."
+        meta_str = meta_str[:33] + "…"
 
     desc_raw = item.get(f"desc_{lang}") or item.get(f"note_{lang}") or item.get("desc") or item.get("note") or meta.get("description") or "—"
-    desc_lines = textwrap.wrap(desc_raw, width=48)[:2]
-    l1 = html.escape(desc_lines[0]) if len(desc_lines) > 0 else ""
-    l2 = html.escape(desc_lines[1]) if len(desc_lines) > 1 else ""
+    lines, fsize, lstep, y0 = wrap_card_desc(desc_raw)
+    desc_svg = "".join(
+        f'<text x="20" y="{y0 + i * lstep}" fill="{t["text_sub"]}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="{fsize}">{html.escape(ln)}</text>'
+        for i, ln in enumerate(lines)
+    )
 
     stars = meta.get("stargazers_count", 0)
     forks = meta.get("forks_count", 0)
@@ -1093,7 +1207,7 @@ def generate_repo_card(prefix: str, idx: int, slug: str, meta: dict, item: dict,
     lang_dot = LANG_COLORS.get(stack.split("/")[0].strip(), col)
     delay = round((idx % 4) * 0.5, 1)
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="440" height="162" viewBox="0 0 440 162" fill="none">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="440" height="176" viewBox="0 0 440 176" fill="none">
   <style>
     @keyframes rPulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
     @keyframes rScan {{ 0% {{ transform: translateX(-120px); opacity: 0; }} 20% {{ opacity: 0.85; }} 80% {{ opacity: 0.85; }} 100% {{ transform: translateX(440px); opacity: 0; }} }}
@@ -1107,32 +1221,31 @@ def generate_repo_card(prefix: str, idx: int, slug: str, meta: dict, item: dict,
     <linearGradient id="rsg" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="{col}" stop-opacity="0"/><stop offset="50%" stop-color="{col}" stop-opacity="1"/><stop offset="100%" stop-color="{col}" stop-opacity="0"/>
     </linearGradient>
-    <clipPath id="rClip"><rect width="440" height="162" rx="14"/></clipPath>
+    <clipPath id="rClip"><rect width="440" height="176" rx="14"/></clipPath>
   </defs>
   <g clip-path="url(#rClip)">
-    <rect width="440" height="162" fill="{t['card_bg']}"/>
-    <rect width="440" height="162" fill="url(#rg)"/>
+    <rect width="440" height="176" fill="{t['card_bg']}"/>
+    <rect width="440" height="176" fill="url(#rg)"/>
     <rect class="rscan" x="0" y="0" width="120" height="2" fill="url(#rsg)"/>
   </g>
-  <rect x="0.75" y="0.75" width="438.5" height="160.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
-  <rect x="0" y="24" width="3.5" height="114" rx="1.75" fill="{col}"/>
+  <rect x="0.75" y="0.75" width="438.5" height="174.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
+  <rect x="0" y="24" width="3.5" height="128" rx="1.75" fill="{col}"/>
   <circle cx="24" cy="27" r="4" fill="{lang_dot}"/>
   <text x="36" y="31" fill="{t['text_sub']}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">{html.escape(meta_str)}</text>
   <rect x="326" y="16" width="96" height="21" rx="10.5" fill="{col}" fill-opacity="0.14" stroke="{col}" stroke-opacity="0.45" stroke-width="1"/>
   <circle class="rdot" cx="338" cy="26.5" r="3" fill="{col}"/>
   <text x="379" y="30" text-anchor="middle" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="9.5" font-weight="800">{html.escape(status_txt)}</text>
-  <text x="20" y="62" fill="{t['text_main']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="800">{html.escape(slug)}</text>
-  <text x="20" y="91" fill="{t['text_sub']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">{l1}</text>
-  <text x="20" y="110" fill="{t['text_sub']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">{l2}</text>
-  <text x="20" y="144" fill="{t['text_muted']}" font-family="Consolas, monospace" font-size="11.5" font-weight="700">{html.escape(metrics_str)}</text>
-  <text x="420" y="144" text-anchor="end" fill="{t['primary']}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">{txt['open_cta']}</text>
+  <text x="20" y="61" fill="{t['text_main']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="800">{html.escape(slug)}</text>
+  {desc_svg}
+  <text x="20" y="157" fill="{t['text_muted']}" font-family="Consolas, monospace" font-size="11.5" font-weight="700">{html.escape(metrics_str)}</text>
+  <text x="420" y="157" text-anchor="end" fill="{t['primary']}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">{txt['open_cta']}</text>
 </svg>'''
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(svg)
     return base
 
 
-def generate_private_card(idx: int, item: dict, t: dict, lang: str, mode: str) -> str:
+def generate_private_card(idx: int, item: dict, live_meta: dict, t: dict, lang: str, mode: str) -> str:
     base = f"private_{idx}_{lang}"
     out_path = f"assets/{base}_{mode}.svg"
     palette = [t["primary"], t["secondary"], t["accent"], t["green"]]
@@ -1142,13 +1255,35 @@ def generate_private_card(idx: int, item: dict, t: dict, lang: str, mode: str) -
     name = html.escape(item.get("name", "Module"))
     scope = html.escape(item.get(f"scope_{lang}") or item.get("scope", ""))
     access = html.escape(item.get(f"access_{lang}") or item.get("access", "PRIVATE"))
-    desc_raw = item.get(f"desc_{lang}") or item.get("desc", "")
-    desc_lines = textwrap.wrap(desc_raw, width=48)[:2]
-    l1 = html.escape(desc_lines[0]) if len(desc_lines) > 0 else ""
-    l2 = html.escape(desc_lines[1]) if len(desc_lines) > 1 else ""
-    cta = I18N[lang]["open_cta"]
+    cta = html.escape(item.get(f"cta_{lang}") or item.get("cta") or I18N[lang]["open_cta"])
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="440" height="162" viewBox="0 0 440 162" fill="none">
+    desc_raw = item.get(f"desc_{lang}") or item.get("desc", "")
+    lines, fsize, lstep, y0 = wrap_card_desc(desc_raw)
+    desc_svg = "".join(
+        f'<text x="20" y="{y0 + i * lstep}" fill="{t["text_sub"]}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="{fsize}">{html.escape(ln)}</text>'
+        for i, ln in enumerate(lines)
+    )
+
+    live_svg = ""
+    if live_meta:
+        lx = 20
+        if live_meta.get("is_fresh"):
+            fb = I18N[lang]["fresh_badge"]
+            live_svg += (
+                f'<rect x="{lx}" y="143" width="64" height="20" rx="10" fill="{t["green"]}" fill-opacity="0.15" stroke="{t["green"]}" stroke-opacity="0.5" stroke-width="1"/>'
+                f'<circle class="pdot" cx="{lx + 11}" cy="153" r="3" fill="{t["green"]}"/>'
+                f'<text x="{lx + 38}" y="156.5" text-anchor="middle" fill="{t["green"]}" font-family="Segoe UI, Consolas, sans-serif" font-size="9.5" font-weight="800">{fb}</text>'
+            )
+            lx += 72
+        parts_txt = []
+        if live_meta.get("release_tag"):
+            parts_txt.append(live_meta["release_tag"][:10])
+        if live_meta.get("date_short"):
+            parts_txt.append(f"upd {live_meta['date_short']}")
+        if parts_txt:
+            live_svg += f'<text x="{lx}" y="157" fill="{t["text_muted"]}" font-family="Consolas, monospace" font-size="11.5" font-weight="700">{html.escape(" • ".join(parts_txt))}</text>'
+
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="440" height="176" viewBox="0 0 440 176" fill="none">
   <style>
     @keyframes glowPulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
     @keyframes pScan {{ 0% {{ transform: translateX(-120px); opacity: 0; }} 20% {{ opacity: 0.85; }} 80% {{ opacity: 0.85; }} 100% {{ transform: translateX(440px); opacity: 0; }} }}
@@ -1162,23 +1297,23 @@ def generate_private_card(idx: int, item: dict, t: dict, lang: str, mode: str) -
     <linearGradient id="psg" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="{col}" stop-opacity="0"/><stop offset="50%" stop-color="{col}" stop-opacity="1"/><stop offset="100%" stop-color="{col}" stop-opacity="0"/>
     </linearGradient>
-    <clipPath id="pClip"><rect width="440" height="162" rx="14"/></clipPath>
+    <clipPath id="pClip"><rect width="440" height="176" rx="14"/></clipPath>
   </defs>
   <g clip-path="url(#pClip)">
-    <rect width="440" height="162" fill="{t['card_bg']}"/>
-    <rect width="440" height="162" fill="url(#pg)"/>
+    <rect width="440" height="176" fill="{t['card_bg']}"/>
+    <rect width="440" height="176" fill="url(#pg)"/>
     <rect class="pscan" x="0" y="0" width="120" height="2" fill="url(#psg)"/>
   </g>
-  <rect x="0.75" y="0.75" width="438.5" height="160.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
-  <rect x="0" y="24" width="3.5" height="114" rx="1.75" fill="{col}"/>
+  <rect x="0.75" y="0.75" width="438.5" height="174.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
+  <rect x="0" y="24" width="3.5" height="128" rx="1.75" fill="{col}"/>
   <text x="20" y="31" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">{scope}</text>
-  <rect x="292" y="16" width="130" height="21" rx="10.5" fill="{col}" fill-opacity="0.14" stroke="{col}" stroke-opacity="0.45" stroke-width="1"/>
-  <circle class="pdot" cx="304" cy="26.5" r="3" fill="{col}"/>
-  <text x="362" y="30" text-anchor="middle" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="9.5" font-weight="700">{access}</text>
-  <text x="20" y="62" fill="{t['text_main']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="800">{name}</text>
-  <text x="20" y="92" fill="{t['text_sub']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">{l1}</text>
-  <text x="20" y="111" fill="{t['text_sub']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">{l2}</text>
-  <text x="420" y="144" text-anchor="end" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">{cta}</text>
+  <rect x="284" y="16" width="138" height="21" rx="10.5" fill="{col}" fill-opacity="0.14" stroke="{col}" stroke-opacity="0.45" stroke-width="1"/>
+  <circle class="pdot" cx="296" cy="26.5" r="3" fill="{col}"/>
+  <text x="357" y="30" text-anchor="middle" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="9.5" font-weight="700">{access}</text>
+  <text x="20" y="61" fill="{t['text_main']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="800">{name}</text>
+  {desc_svg}
+  {live_svg}
+  <text x="420" y="157" text-anchor="end" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">{cta}</text>
 </svg>'''
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(svg)
@@ -1227,34 +1362,50 @@ def generate_tech_stack_svg(tech_cfg, t: dict, lang: str, mode: str):
         f.write(svg)
 
 
-def generate_stats_svg(profile, repos, t: dict, lang: str, mode: str):
+def generate_stats_svg(profile, repos, priv_count: int, contrib_stats: dict, t: dict, lang: str, mode: str):
     out_path = f"assets/stats_{lang}_{mode}.svg"
     txt = I18N[lang]
     total_stars = sum(r.get("stargazers_count", 0) for r in repos.values())
     total_forks = sum(r.get("forks_count", 0) for r in repos.values())
     public_repos = profile.get("public_repos", len(repos))
     followers = profile.get("followers", 0)
-    metrics = [
-        (txt["m_stars"], str(total_stars), "#eab308"),
-        (txt["m_forks"], str(total_forks), t["primary"]),
-        (txt["m_repos"], str(public_repos), t["green"]),
-        (txt["m_followers"], str(followers), t["accent"]),
-    ]
+
+    if contrib_stats:
+        streak_str = f"{contrib_stats['streak']} дн." if lang == "ru" else f"{contrib_stats['streak']} d"
+        repo_lbl = txt["m_repos_mix"] if priv_count > 0 else txt["m_repos"]
+        repo_val = f"{public_repos} + {priv_count}" if priv_count > 0 else str(public_repos)
+        metrics = [
+            (txt["m_contribs"], str(contrib_stats["total_year"]), t["green"]),
+            (txt["m_streak"], streak_str, t["accent"]),
+            (txt["m_stars"], str(total_stars), "#eab308"),
+            (txt["m_forks"], str(total_forks), t["primary"]),
+            (repo_lbl, repo_val, t["secondary"]),
+        ]
+        y_start, y_step = 76, 26
+    else:
+        metrics = [
+            (txt["m_stars"], str(total_stars), "#eab308"),
+            (txt["m_forks"], str(total_forks), t["primary"]),
+            (txt["m_repos_mix"] if priv_count > 0 else txt["m_repos"], f"{public_repos} + {priv_count}" if priv_count > 0 else str(public_repos), t["green"]),
+            (txt["m_followers"], str(followers), t["accent"]),
+        ]
+        y_start, y_step = 82, 30
+
     rows = []
     for i, (label, val, col) in enumerate(metrics):
-        y = 82 + i * 30
+        y = y_start + i * y_step
         rows.append(
-            f'<rect x="22" y="{y - 11}" width="8" height="8" rx="2" fill="{col}"/>'
-            f'<text x="40" y="{y}" fill="{t["text_body"]}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5">{html.escape(label)}</text>'
-            f'<text x="418" y="{y}" text-anchor="end" fill="{t["text_main"]}" font-family="Consolas, monospace" font-size="14.5" font-weight="700">{html.escape(val)}</text>'
+            f'<rect x="22" y="{y - 10}" width="8" height="8" rx="2" fill="{col}"/>'
+            f'<text x="40" y="{y}" fill="{t["text_body"]}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">{html.escape(label)}</text>'
+            f'<text x="418" y="{y}" text-anchor="end" fill="{t["text_main"]}" font-family="Consolas, monospace" font-size="14" font-weight="700">{html.escape(val)}</text>'
         )
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="440" height="205" viewBox="0 0 440 205" fill="none">
   <defs><linearGradient id="topLineS" x1="0" y1="0" x2="440" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="{t['primary']}"/><stop offset="100%" stop-color="{t['secondary']}"/></linearGradient></defs>
   <rect width="440" height="205" rx="16" fill="{t['card_bg']}"/>
   <rect x="0.75" y="0.75" width="438.5" height="203.5" rx="15.25" stroke="{t['border']}" stroke-width="1.5"/>
   <rect x="22" y="0" width="130" height="3" rx="1.5" fill="url(#topLineS)"/>
-  <text x="22" y="38" fill="{t['primary']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="800">{txt['stats_title']}</text>
-  <line x1="22" y1="52" x2="418" y2="52" stroke="{t['border']}" stroke-width="1"/>
+  <text x="22" y="36" fill="{t['primary']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="800">{txt['stats_title']}</text>
+  <line x1="22" y1="49" x2="418" y2="49" stroke="{t['border']}" stroke-width="1"/>
   {"".join(rows)}
 </svg>'''
     with open(out_path, "w", encoding="utf-8") as f:
@@ -1313,6 +1464,55 @@ def generate_langs_svg(auto_langs: dict, has_private: bool, core_langs_cfg, t: d
         f.write(svg)
 
 
+def generate_cta_svg(cta_cfg: dict, t: dict, lang: str, mode: str):
+    out_path = f"assets/cta_{lang}_{mode}.svg"
+    badge = html.escape(cta_cfg.get(f"badge_{lang}", "DONMATTEO-SHOP • ЛИЦЕНЗИИ И ПОДДЕРЖКА" if lang == "ru" else "DONMATTEO-SHOP • LICENSES & SUPPORT"))
+    title = html.escape(cta_cfg.get(f"title_{lang}", "Готовые автоустановщики под продакшен" if lang == "ru" else "Production-Ready Server Auto-Installers"))
+    btn = html.escape(cta_cfg.get(f"btn_{lang}", "ОТКРЫТЬ SHOP ↗" if lang == "ru" else "OPEN SHOP ↗"))
+    points = cta_cfg.get(f"points_{lang}") or (
+        ["Полная настройка серверов", "Оригинал и любые форки (.env)", "Поддержка в Shop (сайт и бот)"]
+        if lang == "ru"
+        else ["Full Server Provisioning", "Original & Any Fork (.env)", "Support in Shop (Web & Bot)"]
+    )
+    pts_line = "   •   ".join(str(p) for p in points[:3])
+
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="138" viewBox="0 0 900 138" fill="none">
+  <style>
+    @keyframes ctaScan {{ 0% {{ transform: translateX(-220px); opacity: 0; }} 20% {{ opacity: 0.9; }} 80% {{ opacity: 0.9; }} 100% {{ transform: translateX(900px); opacity: 0; }} }}
+    @keyframes ctaDot {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+    .cscan {{ animation: ctaScan 4.6s linear infinite; }}
+    .cdot {{ animation: ctaDot 2s ease-in-out infinite; }}
+  </style>
+  <defs>
+    <radialGradient id="ctaGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(810 69) scale(360 150)">
+      <stop offset="0%" stop-color="{t['primary']}" stop-opacity="{t['glow_op']}"/><stop offset="100%" stop-color="{t['primary']}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ctaBtn" x1="654" y1="43" x2="870" y2="95" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{t['primary']}"/><stop offset="100%" stop-color="{t['secondary']}"/>
+    </linearGradient>
+    <linearGradient id="ctaLine" x1="0" y1="0" x2="220" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{t['primary']}" stop-opacity="0"/><stop offset="50%" stop-color="{t['primary']}" stop-opacity="1"/><stop offset="100%" stop-color="{t['accent']}" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="ctaClip"><rect width="900" height="138" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#ctaClip)">
+    <rect width="900" height="138" fill="{t['card_bg']}"/>
+    <rect width="900" height="138" fill="url(#ctaGlow)"/>
+    <rect class="cscan" x="0" y="0" width="220" height="2.5" fill="url(#ctaLine)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="898.5" height="136.5" rx="15.25" stroke="{t['primary']}" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="0" y="22" width="4" height="94" rx="2" fill="{t['primary']}"/>
+  <circle class="cdot" cx="28" cy="34" r="3.5" fill="{t['green']}"/>
+  <text x="40" y="38" fill="{t['primary']}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.8">{badge}</text>
+  <text x="26" y="75" fill="{t['text_main']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" font-weight="900">{title}</text>
+  <text x="26" y="108" fill="{t['text_sub']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600">{html.escape(pts_line)}</text>
+  <rect x="656" y="43" width="216" height="52" rx="14" fill="url(#ctaBtn)"/>
+  <text x="764" y="74.5" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Consolas, sans-serif" font-size="14" font-weight="800" letter-spacing="0.6">{btn}</text>
+</svg>'''
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(svg)
+
+
 def generate_footer_svg(t: dict, lang: str, mode: str):
     out_path = f"assets/footer_{lang}_{mode}.svg"
     txt = I18N[lang]
@@ -1354,7 +1554,7 @@ def resolve_repo_url(slug: str, links: dict) -> str:
 
 def build_top_buttons(links: dict, display: dict, theme_pair: dict, lang: str) -> str:
     items = [
-        ("globe", links.get(f"cabinet_label_{lang}", "Личный кабинет"), links.get("cabinet_url", "#"), "primary"),
+        ("globe", links.get(f"cabinet_label_{lang}", "DonMatteo-Shop"), links.get("cabinet_url", "#"), "primary"),
         ("bot", links.get(f"bot_label_{lang}", "Telegram-Магазин"), links.get("bot_url", "#"), "green"),
     ]
     if display.get("show_web_vpn", True):
@@ -1402,17 +1602,17 @@ def build_showcase_cards(links: dict, counts: dict, theme_pair: dict, lang: str)
         t = theme_pair[mode]
         if lang == "ru":
             cards = [
-                (f"card_shop_{lang}", "МАГАЗИН И КАБИНЕТ", "Магазин, Telegram-бот и портал", "Автовыдача подписок, управление устройствами", "и тарифами в единой экосистеме DonMatteo.", "ОТКРЫТЬ ЛИЧНЫЙ КАБИНЕТ ↗", t["primary"]),
-                (f"card_own_{lang}", f"ПРИВАТНОЕ ЯДРО • {counts['private']}", "Закрытое ядро (Go / Python / Shell)", "Глубоко переработанный форк бота и кабинета", "Bedolaga, автоустановщики Remnawave и нод.", "СМОТРЕТЬ МОДУЛИ ↓", t["green"]),
+                (f"card_shop_{lang}", "МАГАЗИН И ПОДДЕРЖКА", "DonMatteo-Shop (сайт и бот)", "Автоустановщики, лицензии и техподдержка", "напрямую внутри сайта и Telegram-бота.", "ОТКРЫТЬ DONMATTEO-SHOP ↗", t["primary"]),
+                (f"card_own_{lang}", f"ПРИВАТНОЕ ЯДРО • {counts['private']}", "Автоустановщики под продакшен", "Панель Remnawave, VPN-ноды и бот+кабинет", "Bedolaga (оригинал и любые форки в .env).", "СМОТРЕТЬ МОДУЛИ ↓", t["green"]),
                 (f"card_forks_{lang}", f"ДОРАБОТАННЫЕ ФОРКИ • {counts['forks']}", "Форки (Remnawave и VPN)", "Только те форки, в которые вносились правки —", "все нетронутые копии убраны с витрины.", "ОТКРЫТЬ ФОРКИ ↓", t["secondary"]),
-                (f"card_archive_{lang}", "СООБЩЕСТВО И АРХИВ", "Сообщество Telegram и Архив", "Архивные проекты аккуратно сгруппированы,", "а свежие релизы и новости — в Telegram.", "ОТКРЫТЬ ГРУППУ TELEGRAM ↗", t["accent"]),
+                (f"card_archive_{lang}", "НОВОСТИ И АРХИВ", "Сообщество Telegram и Архив", "Архивные проекты аккуратно сгруппированы,", "а свежие релизы и новости — в Telegram.", "ОТКРЫТЬ ГРУППУ TELEGRAM ↗", t["accent"]),
             ]
         else:
             cards = [
-                (f"card_shop_{lang}", "SHOP & PORTAL", "Shop, Telegram Bot & Portal", "Automated subscriptions, device management,", "and plans inside the DonMatteo ecosystem.", "OPEN CLIENT PORTAL ↗", t["primary"]),
-                (f"card_own_{lang}", f"PRIVATE CORE • {counts['private']}", "Private Core (Go / Python / Shell)", "Heavily reworked fork of Bedolaga bot & web,", "plus custom Remnawave panel & node installers.", "VIEW MODULES ↓", t["green"]),
+                (f"card_shop_{lang}", "SHOP & SUPPORT", "DonMatteo-Shop (Web & Bot)", "Auto-installers, licenses, and direct tech", "support inside both the website and bot.", "OPEN DONMATTEO-SHOP ↗", t["primary"]),
+                (f"card_own_{lang}", f"PRIVATE CORE • {counts['private']}", "Production Auto-Installers", "Remnawave panel, VPN nodes, and Bedolaga", "bot+cabinet (original & any fork via .env).", "VIEW MODULES ↓", t["green"]),
                 (f"card_forks_{lang}", f"EDITED FORKS • {counts['forks']}", "Customized Forks (Remnawave / VPN)", "Only forks with real modifications are shown —", "untouched copies are hidden from showcase.", "VIEW FORKS ↓", t["secondary"]),
-                (f"card_archive_{lang}", "COMMUNITY & ARCHIVE", "Telegram Community & Archive", "Deprecated projects are neatly collapsed,", "while updates and releases live in Telegram.", "OPEN TELEGRAM GROUP ↗", t["accent"]),
+                (f"card_archive_{lang}", "NEWS & ARCHIVE", "Telegram Community & Archive", "Deprecated projects are neatly collapsed,", "while updates and releases live in Telegram.", "OPEN TELEGRAM GROUP ↗", t["accent"]),
             ]
         for c in cards:
             generate_bento_card(*c, t, mode)
@@ -1474,15 +1674,16 @@ def build_repo_cards_section(prefix, sec_key, emoji, items, repos, links, theme_
 </div>"""
 
 
-def build_shop_private_section(items, links: dict, theme_pair: dict, lang: str):
+def build_shop_private_section(items, priv_card_meta: dict, links: dict, theme_pair: dict, lang: str):
     txt = I18N[lang]
     title, subtitle = txt["sec_private"]
     default_url = links.get("cabinet_url", "https://reshala-app-portal.ru/")
     cards_html = []
     for idx, item in enumerate(items):
+        lmeta = priv_card_meta.get((item.get("name") or "").lower())
         for mode in ("dark", "light"):
-            base = generate_private_card(idx, item, theme_pair[mode], lang, mode)
-        target_url = html.escape(item.get("url") or default_url)
+            base = generate_private_card(idx, item, lmeta, theme_pair[mode], lang, mode)
+        target_url = html.escape(item.get(f"url_{lang}") or item.get("url") or default_url)
         cards_html.append(f'  <a href="{target_url}">{picture_tag(base, "405", item["name"])}</a>')
 
     return f"""{divider_block(lang)}
@@ -1568,11 +1769,12 @@ def build_telemetry_section(lang: str):
 </div>"""
 
 
-def render_page(cfg, profile, repos, auto_langs, has_private, counts, status_res, log_entries, theme_pair, lang: str) -> str:
+def render_page(cfg, profile, repos, priv_count, priv_card_meta, contrib_stats, auto_langs, counts, status_res, log_entries, theme_pair, lang: str) -> str:
     txt = I18N[lang]
     display = cfg.get("display", {})
     links = cfg.get("links", {})
     ann_cfg = cfg.get("announcement", {})
+    cta_cfg = cfg.get("cta", {})
     cabinet_url = html.escape(links.get("cabinet_url", "https://reshala-app-portal.ru/"))
     repos_url = html.escape(links.get("repos_url", f"https://github.com/{OWNER}?tab=repositories"))
     tech_stack = cfg.get("tech_stack", ["Go", "Python", "TypeScript", "Docker", "Nginx", "Remnawave"])
@@ -1581,8 +1783,8 @@ def render_page(cfg, profile, repos, auto_langs, has_private, counts, status_res
     for mode in ("dark", "light"):
         t = theme_pair[mode]
         generate_hero_svg(cfg.get("hero", {}), counts, t, lang, mode)
-        generate_stats_svg(profile, repos, t, lang, mode)
-        generate_langs_svg(auto_langs, has_private, core_langs_cfg, t, lang, mode)
+        generate_stats_svg(profile, repos, priv_count, contrib_stats, t, lang, mode)
+        generate_langs_svg(auto_langs, priv_count > 0, core_langs_cfg, t, lang, mode)
         generate_tech_stack_svg(tech_stack, t, lang, mode)
         generate_footer_svg(t, lang, mode)
 
@@ -1598,9 +1800,13 @@ def render_page(cfg, profile, repos, auto_langs, has_private, counts, status_res
         parts.append(f'<div align="center">\n  <a href="{ann_url}">{picture_tag(f"news_{lang}", "100%", "Announcement")}</a>\n</div>')
 
     if display.get("live_status", True) and status_res:
-        for mode in ("dark", "light"):
-            generate_live_status_svg(status_res, theme_pair[mode], lang, mode)
-        parts.append(f'<div align="center">\n  <a href="{cabinet_url}">{picture_tag(f"status_{lang}", "100%", "Service Status")}</a>\n</div>')
+        status_cards = []
+        for idx, sr in enumerate(status_res):
+            for mode in ("dark", "light"):
+                base = generate_live_status_card_svg(idx, sr, theme_pair[mode], lang, mode)
+            target = html.escape(sr.get("url") or cabinet_url)
+            status_cards.append(f'  <a href="{target}">{picture_tag(base, "405", sr[f"name_{lang}"])}</a>')
+        parts.append('<div align="center">\n' + "\n".join(status_cards) + '\n</div>')
 
     if display.get("top_buttons", True):
         parts.append(build_top_buttons(links, display, theme_pair, lang))
@@ -1626,7 +1832,7 @@ def render_page(cfg, profile, repos, auto_langs, has_private, counts, status_res
             parts.append(sec)
 
     if display.get("shop_private", True) and cfg.get("shop_private"):
-        parts.append(build_shop_private_section(cfg["shop_private"], links, theme_pair, lang))
+        parts.append(build_shop_private_section(cfg["shop_private"], priv_card_meta, links, theme_pair, lang))
 
     if display.get("faq", True) and cfg.get("faq"):
         sec_faq = build_faq_section(cfg["faq"], lang)
@@ -1654,14 +1860,20 @@ def render_page(cfg, profile, repos, auto_langs, has_private, counts, status_res
     if display.get("telemetry", True):
         parts.append(build_telemetry_section(lang))
 
-    parts.append(f'<br>\n\n<div align="center">\n  <a href="{cabinet_url}">{picture_tag(f"footer_{lang}", "100%", "Footer")}</a>\n</div>\n')
+    if display.get("cta", True):
+        for mode in ("dark", "light"):
+            generate_cta_svg(cta_cfg, theme_pair[mode], lang, mode)
+        cta_url = html.escape(cta_cfg.get("url") or cabinet_url)
+        parts.append(f'<br>\n\n<div align="center">\n  <a href="{cta_url}">{picture_tag(f"cta_{lang}", "100%", "DonMatteo-Shop")}</a>\n</div>')
+
+    parts.append(f'<div align="center">\n  <a href="{cabinet_url}">{picture_tag(f"footer_{lang}", "100%", "Footer")}</a>\n</div>\n')
     return "\n\n".join(parts)
 
 
 def main():
     os.makedirs("assets", exist_ok=True)
     for old_svg in glob.glob("assets/*.svg"):
-        if os.path.basename(old_svg) not in ("snake.svg", "snake_dark.svg", "snake_light.svg"):
+        if os.path.basename(old_svg) not in ("snake_dark.svg", "snake_light.svg"):
             os.remove(old_svg)
 
     with open("catalog.yml", "r", encoding="utf-8") as f:
@@ -1671,9 +1883,11 @@ def main():
     profile = fetch_user_profile()
     repos = fetch_repos()
     priv_repos = fetch_private_repos()
+    contrib_stats = fetch_contribution_stats()
     auto_langs = fetch_language_bytes(repos, priv_repos)
+    priv_card_meta, priv_log_entries = collect_private_telemetry(priv_repos, cfg)
     status_res = check_services_and_history(cfg.get("status_checks", [])) if cfg.get("display", {}).get("live_status", True) else []
-    log_entries = fetch_activity_log(repos, priv_repos, cfg, limit=5) if cfg.get("display", {}).get("terminal_log", True) else []
+    log_entries = fetch_activity_log(repos, priv_log_entries, cfg, limit=5) if cfg.get("display", {}).get("terminal_log", True) else []
 
     counts = {
         "own": len(cfg.get("own_projects", [])),
@@ -1688,8 +1902,8 @@ def main():
         generate_lang_bar_svg(t, "ru", mode)
         generate_lang_bar_svg(t, "en", mode)
 
-    ru_content = render_page(cfg, profile, repos, auto_langs, bool(priv_repos), counts, status_res, log_entries, theme_pair, "ru")
-    en_content = render_page(cfg, profile, repos, auto_langs, bool(priv_repos), counts, status_res, log_entries, theme_pair, "en")
+    ru_content = render_page(cfg, profile, repos, len(priv_repos), priv_card_meta, contrib_stats, auto_langs, counts, status_res, log_entries, theme_pair, "ru")
+    en_content = render_page(cfg, profile, repos, len(priv_repos), priv_card_meta, contrib_stats, auto_langs, counts, status_res, log_entries, theme_pair, "en")
 
     full_readme = f"""<details open>
 <summary>{picture_tag("lang_ru", "94%", "Русская версия", align="absmiddle")}</summary>
