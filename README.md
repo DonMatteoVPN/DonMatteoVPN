@@ -15,7 +15,7 @@
 </div>
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_0_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_0_ru_dark.svg" /><img src="./assets/btn_0_ru_dark.svg" width="195" alt="Личный кабинет" /></picture></a>
+  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_0_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_0_ru_dark.svg" /><img src="./assets/btn_0_ru_dark.svg" width="195" alt="DonMatteo-Shop" /></picture></a>
   <a href="https://t.me/DonMatteoEcoSystem_bot"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_1_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_1_ru_dark.svg" /><img src="./assets/btn_1_ru_dark.svg" width="195" alt="Telegram-Магазин" /></picture></a>
   <a href="https://t.me/reshala_prod"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_2_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_2_ru_dark.svg" /><img src="./assets/btn_2_ru_dark.svg" width="195" alt="Группа Telegram" /></picture></a>
   <a href="https://github.com/DonMatteoVPN?tab=repositories"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_3_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_3_ru_dark.svg" /><img src="./assets/btn_3_ru_dark.svg" width="195" alt="Все репозитории" /></picture></a>
@@ -183,7 +183,7 @@
 </div>
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_0_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_0_en_dark.svg" /><img src="./assets/btn_0_en_dark.svg" width="195" alt="Client Portal" /></picture></a>
+  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_0_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_0_en_dark.svg" /><img src="./assets/btn_0_en_dark.svg" width="195" alt="DonMatteo-Shop" /></picture></a>
   <a href="https://t.me/DonMatteoEcoSystem_bot"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_1_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_1_en_dark.svg" /><img src="./assets/btn_1_en_dark.svg" width="195" alt="Telegram Shop" /></picture></a>
   <a href="https://t.me/reshala_prod"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_2_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_2_en_dark.svg" /><img src="./assets/btn_2_en_dark.svg" width="195" alt="Telegram Group" /></picture></a>
   <a href="https://github.com/DonMatteoVPN?tab=repositories"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_3_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_3_en_dark.svg" /><img src="./assets/btn_3_en_dark.svg" width="195" alt="All Repositories" /></picture></a>

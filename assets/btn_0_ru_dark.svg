@@ -9,5 +9,5 @@
   <rect x="0.75" y="0.75" width="208.5" height="44.5" rx="11.25" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.4"/>
   <rect x="20" y="0" width="54" height="2.2" rx="1.1" fill="#38bdf8"/>
   <circle cx="24" cy="23" r="8" stroke="#38bdf8" stroke-width="1.8"/><ellipse cx="24" cy="23" rx="3.8" ry="8" stroke="#38bdf8" stroke-width="1.5"/><line x1="16" y1="23" x2="32" y2="23" stroke="#38bdf8" stroke-width="1.5"/>
-  <text x="44" y="28" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700">Личный кабинет</text>
+  <text x="44" y="28" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700">DonMatteo-Shop</text>
 </svg>
