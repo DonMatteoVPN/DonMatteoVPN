@@ -158,7 +158,7 @@ jobs:
                   applied.append(f"ann.expires={ann['expires']}")
 
           def update_roadmap_card(rm_list, idx, prog_val, status_val):
-              nonlocal changed
+              global changed
               if not isinstance(rm_list, list) or not (0 <= idx < len(rm_list)):
                   return
               card = rm_list[idx]
