@@ -2,9 +2,9 @@
   "priv_count": 6,
   "priv_card_meta": {
     "donmatteo-bot (bedolaga)": {
-      "iso_ts": "2026-12-07T21:05:20Z",
-      "date_short": "07.12",
-      "release_tag": "v2.5.48",
+      "iso_ts": "2026-12-13T09:22:04Z",
+      "date_short": "13.12",
+      "release_tag": "v2.5.52",
       "is_fresh": true
     },
     "bot+cabinet (forks bedolaga)": {
@@ -17,26 +17,26 @@
       "iso_ts": "2026-12-04T09:29:20Z",
       "date_short": "04.12",
       "release_tag": "v2.3.35",
-      "is_fresh": true
+      "is_fresh": false
     },
     "donmatteo-node (remnawave)": {
       "iso_ts": "2026-12-04T09:22:35Z",
       "date_short": "04.12",
       "release_tag": "v2.5.47",
-      "is_fresh": true
+      "is_fresh": false
     }
   },
   "priv_log_entries": [
     {
-      "ts": "2026-12-07T21:05:20Z",
-      "date": "07.12",
+      "ts": "2026-12-13T09:22:04Z",
+      "date": "13.12",
       "repo": "donmatteo-bot (Bedolaga)",
       "lang": "Go",
       "is_private": true,
-      "msg_ru": "исправления и повышение стабильности",
-      "msg_en": "bugfixes & stability improvements",
-      "badge_ru": "v2.5.48",
-      "badge_en": "v2.5.48"
+      "msg_ru": "новые функции и доработка ядра",
+      "msg_en": "new features & core enhancements",
+      "badge_ru": "v2.5.52",
+      "badge_en": "v2.5.52"
     },
     {
       "ts": "2026-10-22T16:16:18Z",
@@ -95,21 +95,23 @@
     }
   ],
   "auto_langs": {
-    "Go": 1638557,
-    "Shell": 1744411,
+    "Go": 1639793,
+    "Shell": 1755199,
     "Python": 29611045,
-    "Dockerfile": 15631,
+    "Dockerfile": 16714,
     "TypeScript": 13161771,
-    "CSS": 64349,
-    "HTML": 411117,
-    "JavaScript": 173862,
+    "CSS": 141401,
+    "HTML": 544809,
+    "JavaScript": 874236,
     "Makefile": 4330,
     "Mako": 635,
     "Standard ML": 302,
+    "PowerShell": 8635,
+    "Batchfile": 7238,
     "C": 10558
   },
   "contrib_stats": {
-    "total_year": 603,
-    "streak": 3
+    "total_year": 668,
+    "streak": 0
   }
 }
