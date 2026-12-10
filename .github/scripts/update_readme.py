@@ -689,14 +689,16 @@ def fetch_activity_log(repos: dict, priv_log_entries: list, cfg: dict, limit: in
         })
 
     auto_entries = list(priv_log_entries)
-    print(f"[activity] PRIVATE_STATS_TOKEN set: {bool(PRIVATE_TOKEN)}, private entries: {len(priv_log_entries)}")
+    ignore_set = {OWNER.lower()}
+    for ig in (cfg.get("discovery") or {}).get("ignore_repos") or []:
+        ignore_set.add(str(ig).strip().lower())
 
     try:
         events = api_get(f"https://api.github.com/users/{OWNER}/events/public?per_page=30")
         for ev in events:
             repo_full = ev.get("repo", {}).get("name", "")
             repo_name = repo_full.split("/")[-1] if repo_full else OWNER
-            if repo_name.lower() == OWNER.lower():
+            if repo_name.lower() in ignore_set:
                 continue
             iso_ts = ev.get("created_at") or ""
             dt = iso_ts[:10]
@@ -714,17 +716,47 @@ def fetch_activity_log(repos: dict, priv_log_entries: list, cfg: dict, limit: in
                 msg = f"выпущен релиз {tag}"
                 b_ru = b_en = tag[:11]
             elif etype == "CreateEvent":
-                msg = f"created {payload.get('ref_type', 'branch')} {payload.get('ref') or ''}".strip()
+                ref_type = payload.get("ref_type", "repository")
+                if ref_type == "repository":
+                    msg_ru, msg_en = "публикация нового репозитория", "new repository published"
+                else:
+                    msg_ru = msg_en = f"created {ref_type} {payload.get('ref') or ''}".strip()
                 b_ru, b_en = "NEW", "NEW"
+            elif etype == "PublicEvent":
+                msg_ru, msg_en = "репозиторий открыт в публичный доступ", "repository made public"
+                b_ru, b_en = "PUBLIC", "PUBLIC"
             else:
                 continue
+            if etype in ("PushEvent", "ReleaseEvent"):
+                msg_ru = msg_en = msg
             auto_entries.append({
                 "ts": iso_ts, "date": date_fmt, "repo": repo_name, "lang": lg,
-                "is_private": False, "msg_ru": msg, "msg_en": msg,
+                "is_private": False, "msg_ru": msg_ru, "msg_en": msg_en,
                 "badge_ru": b_ru, "badge_en": b_en,
             })
     except Exception:
         pass
+
+    # Подмешиваем свежие публичные репозитории напрямую по дате pushed_at (на случай перевода из private в public)
+    for r in repos.values():
+        name = r.get("name") or ""
+        if not name or name.lower() in ignore_set or r.get("fork") or r.get("archived"):
+            continue
+        iso_ts = r.get("pushed_at") or r.get("created_at") or ""
+        if not iso_ts:
+            continue
+        dt = iso_ts[:10]
+        date_fmt = f"{dt[8:10]}.{dt[5:7]}" if len(dt) == 10 else "--.--"
+        lg = r.get("language") or "Code"
+        stars = r.get("stargazers_count", 0)
+        auto_entries.append({
+            "ts": iso_ts, "date": date_fmt, "repo": name, "lang": lg,
+            "is_private": False,
+            "msg_ru": "публикация и обновление репозитория",
+            "msg_en": "public repository published & updated",
+            "badge_ru": f"★ {stars}" if stars > 0 else "PUBLIC",
+            "badge_en": f"★ {stars}" if stars > 0 else "PUBLIC",
+        })
 
     auto_entries.sort(key=lambda x: x["ts"], reverse=True)
     result = list(manual_entries)
@@ -737,6 +769,9 @@ def fetch_activity_log(repos: dict, priv_log_entries: list, cfg: dict, limit: in
         result.append(e)
         if len(result) >= limit:
             break
+
+    print(f"[activity] terminal rows: {[(e['date'], e['repo'], e['badge_ru']) for e in result[:limit]]}")
+    return result[:limit]
 
     if len(result) < limit:
         seen_repos = {e["repo"].lower() for e in result}
