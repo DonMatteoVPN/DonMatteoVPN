@@ -17,13 +17,13 @@
       "iso_ts": "2026-12-04T09:29:20Z",
       "date_short": "04.12",
       "release_tag": "v2.3.35",
-      "is_fresh": true
+      "is_fresh": false
     },
     "donmatteo-node (remnawave)": {
       "iso_ts": "2026-12-04T09:22:35Z",
       "date_short": "04.12",
       "release_tag": "v2.5.47",
-      "is_fresh": true
+      "is_fresh": false
     }
   },
   "priv_log_entries": [
@@ -96,20 +96,22 @@
   ],
   "auto_langs": {
     "Go": 1638557,
-    "Shell": 1744411,
+    "Shell": 1755199,
     "Python": 29611045,
-    "Dockerfile": 15631,
+    "Dockerfile": 16714,
     "TypeScript": 13161771,
-    "CSS": 64349,
-    "HTML": 411117,
-    "JavaScript": 173862,
+    "CSS": 141401,
+    "HTML": 544809,
+    "JavaScript": 874236,
     "Makefile": 4330,
     "Mako": 635,
     "Standard ML": 302,
+    "PowerShell": 8635,
+    "Batchfile": 7238,
     "C": 10558
   },
   "contrib_stats": {
-    "total_year": 603,
-    "streak": 3
+    "total_year": 668,
+    "streak": 4
   }
 }

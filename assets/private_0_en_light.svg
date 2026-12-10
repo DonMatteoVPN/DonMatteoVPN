@@ -27,6 +27,6 @@
   <text x="357" y="30" text-anchor="middle" fill="#0284c7" font-family="Segoe UI, Consolas, sans-serif" font-size="9.5" font-weight="700">AUTO-INSTALLER</text>
   <text x="20" y="61" fill="#0f172a" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="800">donmatteo-panel (Remnawave)</text>
   <text x="20" y="88" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">Standalone Remnawave Go agent: TinyAuth SSO, Sub</text><text x="20" y="105" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">page, Mini-App, nftables shield &amp; flexible SSL</text><text x="20" y="122" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">(CertWarden hub, Certbot, or own certs)</text>
-  <rect x="20" y="143" width="64" height="20" rx="10" fill="#059669" fill-opacity="0.15" stroke="#059669" stroke-opacity="0.5" stroke-width="1"/><circle class="pdot" cx="31" cy="153" r="3" fill="#059669"/><text x="58" y="156.5" text-anchor="middle" fill="#059669" font-family="Segoe UI, Consolas, sans-serif" font-size="9.5" font-weight="800">FRESH</text><text x="92" y="157" fill="#64748b" font-family="Consolas, monospace" font-size="11.5" font-weight="700">v2.3.35 • upd 04.12</text>
+  <text x="20" y="157" fill="#64748b" font-family="Consolas, monospace" font-size="11.5" font-weight="700">v2.3.35 • upd 04.12</text>
   <text x="420" y="157" text-anchor="end" fill="#0284c7" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">OPEN ↗</text>
 </svg>

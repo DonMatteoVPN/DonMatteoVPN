@@ -57,9 +57,10 @@
 > Авторские открытые репозитории (архивные помечаются автоматически, сортировка по активности и ★):
 
 <div align="center">
-  <a href="https://github.com/DonMatteoVPN/DonMatteo-Flow-Bridge"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_0_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_0_ru_dark.svg" /><img src="./assets/own_0_ru_dark.svg" width="405" alt="DonMatteo-Flow-Bridge" /></picture></a>
-  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_1_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_1_ru_dark.svg" /><img src="./assets/own_1_ru_dark.svg" width="405" alt="DonMatteoVPN" /></picture></a>
-  <a href="https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_2_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_2_ru_dark.svg" /><img src="./assets/own_2_ru_dark.svg" width="405" alt="Reshala-Remnawave-Bedolaga" /></picture></a>
+  <a href="https://github.com/DonMatteoVPN/DonMatteo-VPN-Blacklist"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_0_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_0_ru_dark.svg" /><img src="./assets/own_0_ru_dark.svg" width="405" alt="DonMatteo-VPN-Blacklist" /></picture></a>
+  <a href="https://github.com/DonMatteoVPN/DonMatteo-Flow-Bridge"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_1_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_1_ru_dark.svg" /><img src="./assets/own_1_ru_dark.svg" width="405" alt="DonMatteo-Flow-Bridge" /></picture></a>
+  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_2_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_2_ru_dark.svg" /><img src="./assets/own_2_ru_dark.svg" width="405" alt="DonMatteoVPN" /></picture></a>
+  <a href="https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_3_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_3_ru_dark.svg" /><img src="./assets/own_3_ru_dark.svg" width="405" alt="Reshala-Remnawave-Bedolaga" /></picture></a>
 </div>
 
 <br>
@@ -251,9 +252,10 @@
 > Original public repositories (archived ones are tagged automatically, sorted by activity & ★):
 
 <div align="center">
-  <a href="https://github.com/DonMatteoVPN/DonMatteo-Flow-Bridge"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_0_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_0_en_dark.svg" /><img src="./assets/own_0_en_dark.svg" width="405" alt="DonMatteo-Flow-Bridge" /></picture></a>
-  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_1_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_1_en_dark.svg" /><img src="./assets/own_1_en_dark.svg" width="405" alt="DonMatteoVPN" /></picture></a>
-  <a href="https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_2_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_2_en_dark.svg" /><img src="./assets/own_2_en_dark.svg" width="405" alt="Reshala-Remnawave-Bedolaga" /></picture></a>
+  <a href="https://github.com/DonMatteoVPN/DonMatteo-VPN-Blacklist"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_0_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_0_en_dark.svg" /><img src="./assets/own_0_en_dark.svg" width="405" alt="DonMatteo-VPN-Blacklist" /></picture></a>
+  <a href="https://github.com/DonMatteoVPN/DonMatteo-Flow-Bridge"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_1_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_1_en_dark.svg" /><img src="./assets/own_1_en_dark.svg" width="405" alt="DonMatteo-Flow-Bridge" /></picture></a>
+  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_2_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_2_en_dark.svg" /><img src="./assets/own_2_en_dark.svg" width="405" alt="DonMatteoVPN" /></picture></a>
+  <a href="https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_3_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_3_en_dark.svg" /><img src="./assets/own_3_en_dark.svg" width="405" alt="Reshala-Remnawave-Bedolaga" /></picture></a>
 </div>
 
 <br>
