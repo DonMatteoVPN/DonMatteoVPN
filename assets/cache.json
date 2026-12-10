@@ -100,16 +100,16 @@
     "Python": 29611045,
     "Dockerfile": 15631,
     "TypeScript": 13161771,
-    "CSS": 55563,
-    "HTML": 404559,
-    "JavaScript": 24374,
+    "CSS": 64349,
+    "HTML": 411117,
+    "JavaScript": 173862,
     "Makefile": 4330,
     "Mako": 635,
     "Standard ML": 302,
     "C": 10558
   },
   "contrib_stats": {
-    "total_year": 594,
-    "streak": 2
+    "total_year": 603,
+    "streak": 3
   }
 }

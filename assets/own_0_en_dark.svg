@@ -21,13 +21,13 @@
   </g>
   <rect x="0.75" y="0.75" width="438.5" height="174.5" rx="13.25" stroke="#1e293b" stroke-width="1.5"/>
   <rect x="0" y="24" width="3.5" height="128" rx="1.75" fill="#10b981"/>
-  <circle cx="24" cy="27" r="4" fill="#10b981"/>
-  <text x="36" y="31" fill="#94a3b8" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">Портал • Экосистема • Портал</text>
+  <circle cx="24" cy="27" r="4" fill="#eab308"/>
+  <text x="36" y="31" fill="#94a3b8" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">JavaScript • Проект</text>
   <rect x="326" y="16" width="96" height="21" rx="10.5" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-opacity="0.45" stroke-width="1"/>
   <circle class="rdot" cx="338" cy="26.5" r="3" fill="#10b981"/>
   <text x="379" y="30" text-anchor="middle" fill="#10b981" font-family="Segoe UI, Consolas, sans-serif" font-size="9.5" font-weight="800">ACTIVE</text>
-  <text x="20" y="61" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="800">DonMatteoVPN</text>
-  <text x="20" y="88" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">Official DonMatteo Eco System portal: navigation</text><text x="20" y="105" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">across projects, architecture, auto-installers,</text><text x="20" y="122" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">and live service status</text>
-  <text x="20" y="157" fill="#64748b" font-family="Consolas, monospace" font-size="11.5" font-weight="700">★ 0   •   🍴 0   •   2026-12-09</text>
+  <text x="20" y="61" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="800">DonMatteo-Flow-Bridge</text>
+  <text x="20" y="92" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">Public project of the DonMatteo ecosystem</text>
+  <text x="20" y="157" fill="#64748b" font-family="Consolas, monospace" font-size="11.5" font-weight="700">★ 1   •   🍴 0   •   2026-12-10</text>
   <text x="420" y="157" text-anchor="end" fill="#38bdf8" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">OPEN ↗</text>
 </svg>
