@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="58" viewBox="0 0 900 58" fill="none">
+  <defs>
+    <linearGradient id="shBg_arch" x1="0" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.14"/><stop offset="45%" stop-color="#ffffff" stop-opacity="0.96"/><stop offset="100%" stop-color="#059669" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="shTop_arch" x1="0" y1="0" x2="360" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#059669" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="shClip_arch"><rect width="900" height="58" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#shClip_arch)">
+    <rect width="900" height="58" fill="#ffffff"/>
+    <rect width="900" height="58" fill="url(#shBg_arch)"/>
+    <rect x="0" y="0" width="360" height="2.5" fill="url(#shTop_arch)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="898.5" height="56.5" rx="13.25" stroke="#0284c7" stroke-opacity="0.42" stroke-width="1.3"/>
+  <rect x="16" y="11" width="36" height="36" rx="10" fill="#0284c7" fill-opacity="0.13" stroke="#0284c7" stroke-opacity="0.4" stroke-width="1.1"/>
+  <circle cx="28" cy="24" r="3" stroke="#0284c7" stroke-width="1.6"/><circle cx="40" cy="24" r="3" stroke="#0284c7" stroke-width="1.6"/><circle cx="34" cy="35.5" r="3" stroke="#0284c7" stroke-width="1.6"/><line x1="31" y1="24" x2="37" y2="24" stroke="#0284c7" stroke-width="1.4"/><line x1="29.5" y1="26.8" x2="32.5" y2="32.8" stroke="#0284c7" stroke-width="1.4"/><line x1="38.5" y1="26.8" x2="35.5" y2="32.8" stroke="#0284c7" stroke-width="1.4"/>
+  <text x="64" y="23.5" fill="#0284c7" font-family="Segoe UI, Consolas, sans-serif" font-size="9.8" font-weight="800" letter-spacing="1.1">TOPOLOGY • СХЕМА ИНФРАСТРУКТУРЫ</text>
+  <text x="64" y="43.5" fill="#0f172a" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17" font-weight="800">Архитектура экосистемы</text>
+  <rect x="774" y="17" width="108" height="24" rx="12" fill="#0284c7" fill-opacity="0.12" stroke="#0284c7" stroke-opacity="0.45" stroke-width="1"/><circle cx="788" cy="29" r="3" fill="#0284c7"/><text x="833.0" y="32.5" text-anchor="middle" fill="#0284c7" font-family="Segoe UI, Consolas, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.5">2 УРОВНЯ</text>
+</svg>
