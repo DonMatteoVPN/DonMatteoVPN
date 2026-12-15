@@ -100,19 +100,19 @@ TECH_ALIASES = {
 
 I18N = {
     "ru": {
-        "nav_cards": ("🧩 Направления", "#-направления-экосистемы"),
-        "nav_arch": ("🔗 Архитектура", "#-архитектура-экосистемы"),
-        "nav_own": ("🚀 Проекты", "#-свои-публичные-проекты"),
-        "nav_private": ("⚡ Ядро", "#-приватное-ядро-экосистемы"),
+        "nav_cards": ("🧩 Направления", "#sec-cards-ru"),
+        "nav_arch": ("🔗 Архитектура", "#sec-arch-ru"),
+        "nav_own": ("🚀 Проекты", "#sec-own-ru"),
+        "nav_private": ("⚡ Ядро", "#sec-private-ru"),
         "nav_roadmap": ("🗺️ Планы", "#roadmap-ru"),
         "nav_faq": ("❓ FAQ", "#-быстрый-старт-и-faq"),
-        "nav_forks": ("🍴 Форки", "#-доработанные-форки"),
-        "nav_archive": ("📦 Архив", "#-архив-и-неподдерживаемые-проекты"),
-        "nav_term": ("💻 Лог", "#-лента-активности"),
-        "nav_telemetry": ("📊 Статистика", "#-статистика-и-стек"),
+        "nav_forks": ("🍴 Форки", "#sec-forks-ru"),
+        "nav_archive": ("📦 Архив", "#sec-archive-ru"),
+        "nav_term": ("💻 Лог", "#sec-term-ru"),
+        "nav_telemetry": ("📊 Статистика", "#sec-telemetry-ru"),
         "sec_cards": "### 🧩 Направления экосистемы",
         "sec_arch": "### 🔗 Архитектура экосистемы",
-        "sec_own": ("Свои публичные проекты", "Авторские открытые репозитории (архивные помечаются автоматически, сортировка по активности и ★):"),
+        "sec_own": ("Свои публичные проекты", "Авторские открытые репозитории (архивные автоматически переносятся в Архив, сортировка по ★):"),
         "sec_private": ("Приватное ядро экосистемы", "Автоустановщики серверов под продакшен и закрытые модули экосистемы DonMatteo:"),
         "sec_roadmap": ("Дорожная карта и планы", "Ближайшие обновления экосистемы DonMatteo — развитие нод и централизация управления:"),
         "sec_faq": "### ❓ Быстрый старт и FAQ",
@@ -142,19 +142,19 @@ I18N = {
         "footer_sub": "VPN-ИНФРАСТРУКТУРА  •  АВТОУСТАНОВЩИКИ  •  DONMATTEO-SHOP",
     },
     "en": {
-        "nav_cards": ("🧩 Ecosystem", "#-ecosystem-overview"),
-        "nav_arch": ("🔗 Architecture", "#-ecosystem-architecture"),
-        "nav_own": ("🚀 Projects", "#-own-public-projects"),
-        "nav_private": ("⚡ Core", "#-private-ecosystem-core"),
+        "nav_cards": ("🧩 Ecosystem", "#sec-cards-en"),
+        "nav_arch": ("🔗 Architecture", "#sec-arch-en"),
+        "nav_own": ("🚀 Projects", "#sec-own-en"),
+        "nav_private": ("⚡ Core", "#sec-private-en"),
         "nav_roadmap": ("🗺️ Roadmap", "#roadmap-en"),
         "nav_faq": ("❓ FAQ", "#-quick-start--faq"),
-        "nav_forks": ("🍴 Forks", "#-customized-forks"),
-        "nav_archive": ("📦 Archive", "#-archive--deprecated"),
-        "nav_term": ("💻 Log", "#-activity-log"),
-        "nav_telemetry": ("📊 Telemetry", "#-telemetry--tech-stack"),
+        "nav_forks": ("🍴 Forks", "#sec-forks-en"),
+        "nav_archive": ("📦 Archive", "#sec-archive-en"),
+        "nav_term": ("💻 Log", "#sec-term-en"),
+        "nav_telemetry": ("📊 Telemetry", "#sec-telemetry-en"),
         "sec_cards": "### 🧩 Ecosystem Overview",
         "sec_arch": "### 🔗 Ecosystem Architecture",
-        "sec_own": ("Own Public Projects", "Original public repositories (archived ones are tagged automatically, sorted by activity & ★):"),
+        "sec_own": ("Own Public Projects", "Original public repositories (archived ones move to Archive automatically, sorted by ★):"),
         "sec_private": ("Private Ecosystem Core", "Production server auto-installers and closed-source DonMatteo ecosystem modules:"),
         "sec_roadmap": ("Roadmap & Upcoming Plans", "Upcoming DonMatteo ecosystem upgrades — smarter VPN nodes and centralized 1-click control:"),
         "sec_faq": "### ❓ Quick Start & FAQ",
@@ -499,7 +499,7 @@ def apply_auto_discover(cfg: dict, repos: dict) -> list:
         raw_desc = (r.get("description") or "").strip()
         discovered.append({
             "repo": name,
-            "tags": topics or ["Проект"],
+            "tags": topics,
             "desc_ru": raw_desc or "Открытый проект экосистемы DonMatteo",
             "desc_en": raw_desc or "Public project of the DonMatteo ecosystem",
         })
@@ -937,6 +937,62 @@ def generate_divider_svg(t: dict, mode: str):
 </svg>'''
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(svg)
+
+
+def generate_section_header_svg(key: str, icon_type: str, kicker: str, title: str, badge_txt: str, col: str, grad_end: str, t: dict, lang: str, mode: str, dashed: bool = False) -> str:
+    base = f"sechdr_{key}_{lang}"
+    out_path = f"assets/{base}_{mode}.svg"
+    icons = {
+        "layers": f'<polygon points="34,20 43,25 34,30 25,25" stroke="{col}" stroke-width="1.6" fill="{col}" fill-opacity="0.18"/><polyline points="25,29.5 34,34.5 43,29.5" stroke="{col}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="25,34 34,39 43,34" stroke="{col}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>',
+        "network": f'<circle cx="28" cy="24" r="3" stroke="{col}" stroke-width="1.6"/><circle cx="40" cy="24" r="3" stroke="{col}" stroke-width="1.6"/><circle cx="34" cy="35.5" r="3" stroke="{col}" stroke-width="1.6"/><line x1="31" y1="24" x2="37" y2="24" stroke="{col}" stroke-width="1.4"/><line x1="29.5" y1="26.8" x2="32.5" y2="32.8" stroke="{col}" stroke-width="1.4"/><line x1="38.5" y1="26.8" x2="35.5" y2="32.8" stroke="{col}" stroke-width="1.4"/>',
+        "rocket": f'<path d="M34 19 C38 22 40 27 40 31.5 L34 29 L28 31.5 C28 27 30 22 34 19 Z" stroke="{col}" stroke-width="1.6" fill="{col}" fill-opacity="0.18"/><circle cx="34" cy="25.5" r="2" fill="{col}"/><path d="M30.5 33.5 L34 38 L37.5 33.5" stroke="{col}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+        "lock": f'<rect x="27" y="27.5" width="14" height="10" rx="2.5" stroke="{col}" stroke-width="1.6" fill="{col}" fill-opacity="0.18"/><path d="M30 27.5 V24 C30 21.8 31.8 20 34 20 C36.2 20 38 21.8 38 24 V27.5" stroke="{col}" stroke-width="1.6" stroke-linecap="round"/><circle cx="34" cy="32.5" r="1.5" fill="{col}"/>',
+        "roadmap": f'<circle cx="27" cy="34" r="2.6" stroke="{col}" stroke-width="1.6" fill="{col}" fill-opacity="0.2"/><circle cx="41" cy="23" r="2.6" stroke="{col}" stroke-width="1.6" fill="{col}" fill-opacity="0.2"/><path d="M29.5 34 H35 C37 34 38 32.5 38 30.5 V26.5 C38 24.5 39 23 41 23" stroke="{col}" stroke-width="1.5" stroke-linecap="round"/>',
+        "fork": f'<circle cx="29" cy="23" r="2.6" stroke="{col}" stroke-width="1.6" fill="{col}" fill-opacity="0.2"/><circle cx="39" cy="23" r="2.6" stroke="{col}" stroke-width="1.6" fill="{col}" fill-opacity="0.2"/><circle cx="34" cy="35.5" r="2.6" stroke="{col}" stroke-width="1.6" fill="{col}" fill-opacity="0.2"/><path d="M29 25.6 V28.5 C29 30.8 34 30.5 34 33 M39 25.6 V28.5 C39 30.8 34 30.5 34 33" stroke="{col}" stroke-width="1.5" stroke-linecap="round"/>',
+        "archive": f'<rect x="25.5" y="21" width="17" height="4.5" rx="1.5" stroke="{col}" stroke-width="1.5" fill="{col}" fill-opacity="0.14"/><path d="M27 25.5 V35.5 C27 36.6 27.9 37.5 29 37.5 H39 C40.1 37.5 41 36.6 41 35.5 V25.5" stroke="{col}" stroke-width="1.5"/><line x1="31.5" y1="30" x2="36.5" y2="30" stroke="{col}" stroke-width="1.6" stroke-linecap="round"/>',
+        "terminal": f'<rect x="25.5" y="21" width="17" height="15.5" rx="2.5" stroke="{col}" stroke-width="1.5" fill="{col}" fill-opacity="0.14"/><polyline points="29,26 32.5,28.8 29,31.6" stroke="{col}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><line x1="34.5" y1="31.6" x2="39" y2="31.6" stroke="{col}" stroke-width="1.6" stroke-linecap="round"/>',
+        "chart": f'<rect x="26.5" y="30" width="3.5" height="7" rx="1" fill="{col}" opacity="0.7"/><rect x="32.2" y="25.5" width="3.5" height="11.5" rx="1" fill="{col}" opacity="0.88"/><rect x="38" y="21" width="3.5" height="16" rx="1" fill="{col}"/>',
+    }
+    border_attr = ' stroke-dasharray="6 4"' if dashed else ""
+    border_op = "0.55" if dashed else "0.42"
+    glow_op = "0.06" if dashed else t["glow_op"]
+    badge_w = max(108, min(176, len(badge_txt) * 7 + 34))
+    badge_x = 882 - badge_w
+    badge_svg = ""
+    if badge_txt:
+        dot_svg = "" if dashed else f'<circle cx="{badge_x + 14}" cy="29" r="3" fill="{col}"/>'
+        btx = badge_x + badge_w / 2 + (0 if dashed else 5)
+        badge_svg = (
+            f'<rect x="{badge_x}" y="17" width="{badge_w}" height="24" rx="12" fill="{col}" fill-opacity="0.12" stroke="{col}" stroke-opacity="0.45" stroke-width="1"{border_attr}/>'
+            f'{dot_svg}'
+            f'<text x="{btx}" y="32.5" text-anchor="middle" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.5">{html.escape(badge_txt)}</text>'
+        )
+
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="58" viewBox="0 0 900 58" fill="none">
+  <defs>
+    <linearGradient id="shBg_{key}" x1="0" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{col}" stop-opacity="{glow_op}"/><stop offset="45%" stop-color="{t['card_bg']}" stop-opacity="0.96"/><stop offset="100%" stop-color="{grad_end}" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="shTop_{key}" x1="0" y1="0" x2="360" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{col}"/><stop offset="100%" stop-color="{grad_end}" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="shClip_{key}"><rect width="900" height="58" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#shClip_{key})">
+    <rect width="900" height="58" fill="{t['card_bg']}"/>
+    <rect width="900" height="58" fill="url(#shBg_{key})"/>
+    <rect x="0" y="0" width="360" height="2.5" fill="url(#shTop_{key})"/>
+  </g>
+  <rect x="0.75" y="0.75" width="898.5" height="56.5" rx="13.25" stroke="{col}" stroke-opacity="{border_op}" stroke-width="1.3"{border_attr}/>
+  <rect x="16" y="11" width="36" height="36" rx="10" fill="{col}" fill-opacity="0.13" stroke="{col}" stroke-opacity="0.4" stroke-width="1.1"/>
+  {icons.get(icon_type, icons['rocket'])}
+  <text x="64" y="23.5" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="9.8" font-weight="800" letter-spacing="1.1">{html.escape(kicker)}</text>
+  <text x="64" y="43.5" fill="{t['text_main']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17" font-weight="800">{html.escape(title)}</text>
+  {badge_svg}
+</svg>'''
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(svg)
+    return base
 
 
 def generate_lang_bar_svg(t: dict, lang: str, mode: str):
@@ -1595,67 +1651,200 @@ def generate_repo_card(prefix: str, idx: int, slug: str, meta: dict, item: dict,
     out_path = f"assets/{base}_{mode}.svg"
     txt = I18N[lang]
 
-    if is_archived:
-        col, status_txt = t["text_muted"], txt["badge_archived"]
-    elif is_fork:
-        col, status_txt = t["secondary"], txt["badge_fork"]
-    else:
-        col, status_txt = t["green"], txt["badge_active"]
-
-    tags = item.get("tags", [])
+    tags = item.get("tags") or []
     stack = item.get("stack") or meta.get("language") or "Shell"
     scope_override = item.get(f"scope_{lang}") or item.get("scope")
-    meta_str = scope_override if scope_override else (stack + (f" • {' • '.join(tags)}" if tags else ""))
+    if scope_override:
+        meta_str = scope_override
+    elif tags:
+        meta_str = f"{stack} • {' • '.join(tags)}"
+    else:
+        fallback_tag = ("Форк" if is_fork else "Проект") if lang == "ru" else ("Fork" if is_fork else "Project")
+        meta_str = f"{stack} • {fallback_tag}"
     if len(meta_str) > 36:
         meta_str = meta_str[:33] + "…"
 
     desc_raw = item.get(f"desc_{lang}") or item.get(f"note_{lang}") or item.get("desc") or item.get("note") or meta.get("description") or "—"
-    lines, fsize, lstep, y0 = wrap_card_desc(desc_raw)
-    desc_svg = "".join(
-        f'<text x="20" y="{y0 + i * lstep}" fill="{t["text_sub"]}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="{fsize}">{html.escape(ln)}</text>'
-        for i, ln in enumerate(lines)
-    )
-
     stars = meta.get("stargazers_count", 0)
     forks = meta.get("forks_count", 0)
     upd = format_date(meta.get("pushed_at", ""), lang)
-    cta_txt = html.escape(item.get(f"cta_{lang}") or item.get("cta") or txt["open_cta"])
+    cta_raw = item.get(f"cta_{lang}") or item.get("cta") or (("АРХИВ ↗" if lang == "ru" else "ARCHIVE ↗") if is_archived else txt["open_cta"])
+    cta_txt = html.escape(cta_raw)
     metrics_str = f"★ {stars}   •   🍴 {forks}   •   {upd}"
-    lang_dot = LANG_COLORS.get(stack.split("/")[0].strip(), col)
     delay = round((idx % 4) * 0.5, 1)
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="440" height="176" viewBox="0 0 440 176" fill="none">
+    if is_archived:
+        col = t["text_muted"]
+        status_txt = "АРХИВ • READ-ONLY" if lang == "ru" else "ARCHIVED"
+        badge_w = 126 if lang == "ru" else 88
+        badge_x = 422 - badge_w
+        clean = " ".join((desc_raw or "—").split())
+        alines = textwrap.wrap(clean, width=48)
+        if len(alines) > 2:
+            alines = [alines[0], alines[1][:45].rstrip(" ,;:-") + "…"]
+        desc_svg = "".join(
+            f'<text x="20" y="{86 + i * 17}" fill="{t["text_muted"]}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">{html.escape(ln)}</text>'
+            for i, ln in enumerate(alines)
+        )
+        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="440" height="148" viewBox="0 0 440 148" fill="none">
+  <defs>
+    <pattern id="ah_{idx}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="{col}" stroke-width="3" stroke-opacity="0.28"/>
+    </pattern>
+    <clipPath id="aClip_{idx}"><rect width="440" height="148" rx="13"/></clipPath>
+  </defs>
+  <g clip-path="url(#aClip_{idx})">
+    <rect width="440" height="148" fill="{t['sub_bg'] if mode == 'dark' else t['card_bg']}"/>
+    <rect width="440" height="7" fill="url(#ah_{idx})"/>
+  </g>
+  <rect x="0.75" y="0.75" width="438.5" height="146.5" rx="12.25" stroke="{col}" stroke-opacity="0.52" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <rect x="20" y="18" width="22" height="22" rx="6" fill="{col}" fill-opacity="0.14" stroke="{col}" stroke-opacity="0.38" stroke-width="1"/>
+  <rect x="25" y="23.5" width="12" height="3.2" rx="1" stroke="{col}" stroke-width="1.2"/>
+  <path d="M26.2 26.8 V33.2 C26.2 33.9 26.8 34.5 27.5 34.5 H34.5 C35.2 34.5 35.8 33.9 35.8 33.2 V26.8" stroke="{col}" stroke-width="1.2"/>
+  <line x1="29.5" y1="30" x2="32.5" y2="30" stroke="{col}" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="50" y="33" fill="{t['text_muted']}" font-family="Segoe UI, Consolas, sans-serif" font-size="11" font-weight="700">{html.escape(meta_str)}</text>
+  <rect x="{badge_x}" y="18" width="{badge_w}" height="21" rx="10.5" fill="{col}" fill-opacity="0.12" stroke="{col}" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="{badge_x + badge_w / 2}" y="31.5" text-anchor="middle" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="9" font-weight="800" letter-spacing="0.4">{html.escape(status_txt)}</text>
+  <text x="20" y="63" fill="{t['text_body']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16.5" font-weight="800">{html.escape(slug)}</text>
+  {desc_svg}
+  <line x1="20" y1="115" x2="420" y2="115" stroke="{t['border']}" stroke-width="1" stroke-dasharray="3 3" opacity="0.8"/>
+  <text x="20" y="134" fill="{t['text_muted']}" font-family="Consolas, monospace" font-size="11" font-weight="700">{html.escape(metrics_str)}</text>
+  <text x="420" y="134" text-anchor="end" fill="{t['text_sub']}" font-family="Segoe UI, Consolas, sans-serif" font-size="11" font-weight="700">{cta_txt}</text>
+</svg>'''
+    elif is_fork:
+        col = t["accent"]
+        col2 = t["secondary"]
+        status_txt = "ДОРАБОТАН" if lang == "ru" else "CUSTOM FORK"
+        lang_dot = LANG_COLORS.get(stack.split("/")[0].strip(), col)
+        lines, fsize, lstep, _ = wrap_card_desc(desc_raw)
+        desc_svg = "".join(
+            f'<text x="46" y="{88 + i * lstep}" fill="{t["text_sub"]}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="{fsize}">{html.escape(ln)}</text>'
+            for i, ln in enumerate(lines)
+        )
+        pill_w = max(84, len(cta_raw) * 7 + 22)
+        pill_x = 422 - pill_w
+        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="440" height="172" viewBox="0 0 440 172" fill="none">
+  <style>
+    @keyframes fPulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+    .fdot {{ animation: fPulse 2.4s ease-in-out infinite {delay}s; }}
+  </style>
+  <defs>
+    <radialGradient id="fg_{idx}" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(22 86) scale(180 150)">
+      <stop offset="0%" stop-color="{col}" stop-opacity="{t['glow_op']}"/><stop offset="100%" stop-color="{col}" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="fClip_{idx}"><rect width="440" height="172" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#fClip_{idx})">
+    <rect width="440" height="172" fill="{t['card_bg']}"/>
+    <rect width="440" height="172" fill="url(#fg_{idx})"/>
+    <rect x="0" y="0" width="36" height="172" fill="{col}" fill-opacity="0.06"/>
+  </g>
+  <rect x="0.75" y="0.75" width="438.5" height="170.5" rx="13.25" stroke="{col}" stroke-opacity="0.45" stroke-width="1.4"/>
+  <line x1="18" y1="28" x2="18" y2="144" stroke="{col2}" stroke-width="2" stroke-opacity="0.75"/>
+  <path d="M18 52 C18 68 30 68 30 82 V108" stroke="{col}" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="18" cy="28" r="4.2" fill="{t['card_bg']}" stroke="{col2}" stroke-width="2"/>
+  <circle class="fdot" cx="30" cy="82" r="4.2" fill="{col}"/>
+  <circle cx="18" cy="144" r="3.6" fill="{col2}"/>
+  <circle cx="52" cy="26.5" r="4" fill="{lang_dot}"/>
+  <text x="63" y="30.5" fill="{t['text_sub']}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">{html.escape(meta_str)}</text>
+  <rect x="308" y="16" width="114" height="22" rx="11" fill="{col}" fill-opacity="0.14" stroke="{col}" stroke-opacity="0.5" stroke-width="1"/>
+  <circle cx="321" cy="24" r="2" stroke="{col}" stroke-width="1.3"/><circle cx="327" cy="24" r="2" stroke="{col}" stroke-width="1.3"/><circle cx="324" cy="30.5" r="2" stroke="{col}" stroke-width="1.3"/>
+  <path d="M321 26 V27.5 C321 28.5 324 28.5 324 28.5 M327 26 V27.5 C327 28.5 324 28.5 324 28.5" stroke="{col}" stroke-width="1.2"/>
+  <text x="373" y="30.5" text-anchor="middle" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="9.2" font-weight="800">{html.escape(status_txt)}</text>
+  <text x="46" y="61" fill="{t['text_main']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="800">{html.escape(slug)}</text>
+  {desc_svg}
+  <line x1="46" y1="134" x2="422" y2="134" stroke="{t['border']}" stroke-width="1" opacity="0.8"/>
+  <text x="46" y="155" fill="{t['text_muted']}" font-family="Consolas, monospace" font-size="11.5" font-weight="700">{html.escape(metrics_str)}</text>
+  <rect x="{pill_x}" y="141" width="{pill_w}" height="22" rx="11" fill="{col}" fill-opacity="0.14" stroke="{col}" stroke-opacity="0.5" stroke-width="1"/>
+  <text x="{pill_x + pill_w / 2}" y="155.5" text-anchor="middle" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="10.5" font-weight="800">{cta_txt}</text>
+</svg>'''
+    else:
+        col = t["green"]
+        col2 = t["primary"]
+        status_txt = txt["badge_active"]
+        lang_dot = LANG_COLORS.get(stack.split("/")[0].strip(), col)
+        sl = slug.lower()
+        if "blacklist" in sl:
+            icon_col = t["red"]
+            proj_icon = (
+                f'<path d="M34 50.5 L41 53.5 V58.8 C41 62.6 38 65.2 34 66.5 C30 65.2 27 62.6 27 58.8 V53.5 Z" stroke="{icon_col}" stroke-width="1.6" fill="{icon_col}" fill-opacity="0.16"/>'
+                f'<circle cx="34" cy="58.6" r="2.8" stroke="{icon_col}" stroke-width="1.3"/><line x1="32.1" y1="60.5" x2="35.9" y2="56.7" stroke="{icon_col}" stroke-width="1.3" stroke-linecap="round"/>'
+            )
+        elif "bridge" in sl or "flow" in sl:
+            icon_col = col2
+            proj_icon = (
+                f'<circle cx="29" cy="58.5" r="2.8" stroke="{icon_col}" stroke-width="1.5" fill="{icon_col}" fill-opacity="0.2"/>'
+                f'<circle cx="39" cy="58.5" r="2.8" stroke="{col}" stroke-width="1.5" fill="{col}" fill-opacity="0.2"/>'
+                f'<path d="M31.8 56.8 C33.2 54.5 34.8 54.5 36.2 56.8 M31.8 60.2 C33.2 62.5 34.8 62.5 36.2 60.2" stroke="{icon_col}" stroke-width="1.4" stroke-linecap="round"/>'
+            )
+        elif sl == OWNER.lower():
+            icon_col = col2
+            proj_icon = (
+                f'<circle cx="34" cy="58.5" r="7" stroke="{icon_col}" stroke-width="1.6"/>'
+                f'<ellipse cx="34" cy="58.5" rx="3.2" ry="7" stroke="{icon_col}" stroke-width="1.3"/>'
+                f'<line x1="27" y1="58.5" x2="41" y2="58.5" stroke="{icon_col}" stroke-width="1.3"/>'
+            )
+        else:
+            icon_col = col
+            proj_icon = (
+                f'<polyline points="30.5,55 27,58.5 30.5,62" stroke="{icon_col}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
+                f'<polyline points="37.5,55 41,58.5 37.5,62" stroke="{icon_col}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
+                f'<line x1="35.2" y1="53.5" x2="32.8" y2="63.5" stroke="{col2}" stroke-width="1.4" stroke-linecap="round"/>'
+            )
+
+        lines, fsize, lstep, _ = wrap_card_desc(desc_raw)
+        y_desc = 96 if len(lines) <= 2 else 91
+        desc_svg = "".join(
+            f'<text x="20" y="{y_desc + i * lstep}" fill="{t["text_sub"]}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="{fsize}">{html.escape(ln)}</text>'
+            for i, ln in enumerate(lines)
+        )
+        pill_w = max(92, len(cta_raw) * 7 + 24)
+        pill_x = 420 - pill_w
+        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="440" height="182" viewBox="0 0 440 182" fill="none">
   <style>
     @keyframes rPulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
-    @keyframes rScan {{ 0% {{ transform: translateX(-120px); opacity: 0; }} 20% {{ opacity: 0.85; }} 80% {{ opacity: 0.85; }} 100% {{ transform: translateX(440px); opacity: 0; }} }}
+    @keyframes rScan {{ 0% {{ transform: translateX(-120px); opacity: 0; }} 20% {{ opacity: 0.9; }} 80% {{ opacity: 0.9; }} 100% {{ transform: translateX(440px); opacity: 0; }} }}
     .rdot {{ animation: rPulse 2.2s ease-in-out infinite {delay}s; }}
     .rscan {{ animation: rScan 5.4s linear infinite {delay}s; }}
   </style>
   <defs>
-    <radialGradient id="rg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(410 15) rotate(135) scale(200 140)">
+    <linearGradient id="ogTop_{idx}" x1="0" y1="0" x2="440" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{col}"/><stop offset="65%" stop-color="{col2}"/><stop offset="100%" stop-color="{col2}" stop-opacity="0.25"/>
+    </linearGradient>
+    <radialGradient id="rg_{idx}" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(410 18) rotate(135) scale(210 140)">
       <stop offset="0%" stop-color="{col}" stop-opacity="{t['glow_op']}"/><stop offset="100%" stop-color="{col}" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="rsg" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="{col}" stop-opacity="0"/><stop offset="50%" stop-color="{col}" stop-opacity="1"/><stop offset="100%" stop-color="{col}" stop-opacity="0"/>
+    <linearGradient id="rsg_{idx}" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{col}" stop-opacity="0"/><stop offset="50%" stop-color="{col2}" stop-opacity="1"/><stop offset="100%" stop-color="{col}" stop-opacity="0"/>
     </linearGradient>
-    <clipPath id="rClip"><rect width="440" height="176" rx="14"/></clipPath>
+    <pattern id="oDots_{idx}" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="{col}" fill-opacity="0.18"/>
+    </pattern>
+    <clipPath id="rClip_{idx}"><rect width="440" height="182" rx="15"/></clipPath>
   </defs>
-  <g clip-path="url(#rClip)">
-    <rect width="440" height="176" fill="{t['card_bg']}"/>
-    <rect width="440" height="176" fill="url(#rg)"/>
-    <rect class="rscan" x="0" y="0" width="120" height="2" fill="url(#rsg)"/>
+  <g clip-path="url(#rClip_{idx})">
+    <rect width="440" height="182" fill="{t['card_bg']}"/>
+    <rect width="440" height="182" fill="url(#rg_{idx})"/>
+    <rect x="280" y="0" width="160" height="76" fill="url(#oDots_{idx})"/>
+    <rect x="0" y="0" width="440" height="3.5" fill="url(#ogTop_{idx})"/>
+    <rect class="rscan" x="0" y="0" width="120" height="3.5" fill="url(#rsg_{idx})"/>
   </g>
-  <rect x="0.75" y="0.75" width="438.5" height="174.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
-  <rect x="0" y="24" width="3.5" height="128" rx="1.75" fill="{col}"/>
-  <circle cx="24" cy="27" r="4" fill="{lang_dot}"/>
-  <text x="36" y="31" fill="{t['text_sub']}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">{html.escape(meta_str)}</text>
-  <rect x="326" y="16" width="96" height="21" rx="10.5" fill="{col}" fill-opacity="0.14" stroke="{col}" stroke-opacity="0.45" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="438.5" height="180.5" rx="14.25" stroke="{t['border']}" stroke-width="1.5"/>
+  <path d="M 12 22 L 12 12 L 22 12" stroke="{col}" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+  <path d="M 418 170 L 428 170 L 428 160" stroke="{col2}" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+  <circle cx="24" cy="26.5" r="4" fill="{lang_dot}"/>
+  <text x="35" y="30.5" fill="{t['text_sub']}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">{html.escape(meta_str)}</text>
+  <rect x="326" y="16" width="96" height="21" rx="10.5" fill="{col}" fill-opacity="0.14" stroke="{col}" stroke-opacity="0.48" stroke-width="1"/>
   <circle class="rdot" cx="338" cy="26.5" r="3" fill="{col}"/>
   <text x="379" y="30" text-anchor="middle" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="9.5" font-weight="800">{html.escape(status_txt)}</text>
-  <text x="20" y="61" fill="{t['text_main']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="800">{html.escape(slug)}</text>
+  <rect x="20" y="44" width="28" height="28" rx="8" fill="{icon_col}" fill-opacity="0.13" stroke="{icon_col}" stroke-opacity="0.42" stroke-width="1.1"/>
+  {proj_icon}
+  <text x="58" y="64.5" fill="{t['text_main']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="800">{html.escape(slug)}</text>
   {desc_svg}
-  <text x="20" y="157" fill="{t['text_muted']}" font-family="Consolas, monospace" font-size="11.5" font-weight="700">{html.escape(metrics_str)}</text>
-  <text x="420" y="157" text-anchor="end" fill="{t['primary']}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">{cta_txt}</text>
+  <line x1="20" y1="140" x2="420" y2="140" stroke="{t['border']}" stroke-width="1" opacity="0.85"/>
+  <text x="20" y="162" fill="{t['text_muted']}" font-family="Consolas, monospace" font-size="11.5" font-weight="700">{html.escape(metrics_str)}</text>
+  <rect x="{pill_x}" y="148" width="{pill_w}" height="23" rx="11.5" fill="{col2}" fill-opacity="0.14" stroke="{col2}" stroke-opacity="0.52" stroke-width="1"/>
+  <text x="{pill_x + pill_w / 2}" y="163" text-anchor="middle" fill="{col2}" font-family="Segoe UI, Consolas, sans-serif" font-size="10.5" font-weight="800">{cta_txt}</text>
 </svg>'''
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(svg)
@@ -1687,20 +1876,20 @@ def generate_private_card(idx: int, item: dict, live_meta: dict, t: dict, lang: 
         if live_meta.get("is_fresh"):
             fb = I18N[lang]["fresh_badge"]
             live_svg += (
-                f'<rect x="{lx}" y="143" width="64" height="20" rx="10" fill="{t["green"]}" fill-opacity="0.15" stroke="{t["green"]}" stroke-opacity="0.5" stroke-width="1"/>'
-                f'<circle class="pdot" cx="{lx + 11}" cy="153" r="3" fill="{t["green"]}"/>'
-                f'<text x="{lx + 38}" y="156.5" text-anchor="middle" fill="{t["green"]}" font-family="Segoe UI, Consolas, sans-serif" font-size="9.5" font-weight="800">{fb}</text>'
+                f'<rect x="{lx}" y="144" width="62" height="20" rx="10" fill="{t["green"]}" fill-opacity="0.16" stroke="{t["green"]}" stroke-opacity="0.55" stroke-width="1"/>'
+                f'<circle class="pdot" cx="{lx + 11}" cy="154" r="2.8" fill="{t["green"]}"/>'
+                f'<text x="{lx + 37}" y="157.5" text-anchor="middle" fill="{t["green"]}" font-family="Segoe UI, Consolas, sans-serif" font-size="9.2" font-weight="800">{fb}</text>'
             )
-            lx += 72
+            lx += 70
         parts_txt = []
         if live_meta.get("release_tag"):
             parts_txt.append(live_meta["release_tag"][:10])
         if live_meta.get("date_short"):
             parts_txt.append(f"upd {live_meta['date_short']}")
         if parts_txt:
-            live_svg += f'<text x="{lx}" y="157" fill="{t["text_muted"]}" font-family="Consolas, monospace" font-size="11.5" font-weight="700">{html.escape(" • ".join(parts_txt))}</text>'
+            live_svg += f'<text x="{lx}" y="158" fill="{t["text_muted"]}" font-family="Consolas, monospace" font-size="11.2" font-weight="700">{html.escape(" • ".join(parts_txt))}</text>'
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="440" height="176" viewBox="0 0 440 176" fill="none">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="440" height="180" viewBox="0 0 440 180" fill="none">
   <style>
     @keyframes glowPulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
     @keyframes pScan {{ 0% {{ transform: translateX(-120px); opacity: 0; }} 20% {{ opacity: 0.85; }} 80% {{ opacity: 0.85; }} 100% {{ transform: translateX(440px); opacity: 0; }} }}
@@ -1708,29 +1897,35 @@ def generate_private_card(idx: int, item: dict, live_meta: dict, t: dict, lang: 
     .pscan {{ animation: pScan 5.2s linear infinite {delay}s; }}
   </style>
   <defs>
-    <radialGradient id="pg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(410 15) rotate(135) scale(200 140)">
+    <radialGradient id="pg_{idx}" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(410 15) rotate(135) scale(210 145)">
       <stop offset="0%" stop-color="{col}" stop-opacity="{t['glow_op']}"/><stop offset="100%" stop-color="{col}" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="psg" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse">
+    <linearGradient id="psg_{idx}" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="{col}" stop-opacity="0"/><stop offset="50%" stop-color="{col}" stop-opacity="1"/><stop offset="100%" stop-color="{col}" stop-opacity="0"/>
     </linearGradient>
-    <clipPath id="pClip"><rect width="440" height="176" rx="14"/></clipPath>
+    <pattern id="pHatch_{idx}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="{col}" stroke-width="1" stroke-opacity="0.14"/>
+    </pattern>
+    <clipPath id="pClip_{idx}"><rect width="440" height="180" rx="14"/></clipPath>
   </defs>
-  <g clip-path="url(#pClip)">
-    <rect width="440" height="176" fill="{t['card_bg']}"/>
-    <rect width="440" height="176" fill="url(#pg)"/>
-    <rect class="pscan" x="0" y="0" width="120" height="2" fill="url(#psg)"/>
+  <g clip-path="url(#pClip_{idx})">
+    <rect width="440" height="180" fill="{t['card_bg']}"/>
+    <rect width="440" height="180" fill="url(#pg_{idx})"/>
+    <rect x="300" y="0" width="140" height="62" fill="url(#pHatch_{idx})"/>
+    <rect class="pscan" x="0" y="0" width="120" height="2" fill="url(#psg_{idx})"/>
   </g>
-  <rect x="0.75" y="0.75" width="438.5" height="174.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
-  <rect x="0" y="24" width="3.5" height="128" rx="1.75" fill="{col}"/>
-  <text x="20" y="31" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">{scope}</text>
-  <rect x="284" y="16" width="138" height="21" rx="10.5" fill="{col}" fill-opacity="0.14" stroke="{col}" stroke-opacity="0.45" stroke-width="1"/>
-  <circle class="pdot" cx="296" cy="26.5" r="3" fill="{col}"/>
-  <text x="357" y="30" text-anchor="middle" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="9.5" font-weight="700">{access}</text>
+  <rect x="0.75" y="0.75" width="438.5" height="178.5" rx="13.25" stroke="{col}" stroke-opacity="0.38" stroke-width="1.4"/>
+  <rect x="0" y="18" width="4.5" height="108" rx="2.25" fill="{col}"/>
+  <text x="20" y="30.5" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.2" font-weight="800">{scope}</text>
+  <rect x="278" y="15" width="144" height="22" rx="11" fill="{col}" fill-opacity="0.14" stroke="{col}" stroke-opacity="0.48" stroke-width="1"/>
+  <rect x="287.5" y="24.5" width="8.5" height="6.2" rx="1.4" stroke="{col}" stroke-width="1.2" fill="{col}" fill-opacity="0.2"/>
+  <path d="M289.5 24.5 V22.4 C289.5 21.1 290.5 20.2 291.75 20.2 C293 20.2 294 21.1 294 22.4 V24.5" stroke="{col}" stroke-width="1.2"/>
+  <text x="357" y="29.5" text-anchor="middle" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="9.2" font-weight="800">{access}</text>
   <text x="20" y="61" fill="{t['text_main']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="800">{name}</text>
   {desc_svg}
+  <rect x="10" y="137" width="420" height="33" rx="9" fill="{t['sub_bg']}" stroke="{t['border']}" stroke-width="1"/>
   {live_svg}
-  <text x="420" y="157" text-anchor="end" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">{cta}</text>
+  <text x="418" y="158" text-anchor="end" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.2" font-weight="800">{cta}</text>
 </svg>'''
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(svg)
@@ -1768,17 +1963,17 @@ def generate_roadmap_card(idx: int, item: dict, t: dict, lang: str, mode: str) -
         bottom_left_svg = (
             f'<rect x="20" y="149" width="146" height="8" rx="4" fill="{t["border"]}"/>'
             f'{bar_fill}'
-            f'<text x="174" y="157" fill="{col}" font-family="Consolas, monospace" font-size="11.5" font-weight="700">{pct}%</text>'
+            f'<text x="174" y="157.5" fill="{col}" font-family="Consolas, monospace" font-size="11.5" font-weight="800">{pct}%</text>'
         )
     else:
         eta = item.get(f"eta_{lang}") or item.get("eta") or ""
         if eta:
             bottom_left_svg = (
-                f'<circle cx="24" cy="153" r="3.2" fill="{col}" opacity="0.85"/>'
-                f'<text x="35" y="157" fill="{t["text_muted"]}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">{html.escape(str(eta))}</text>'
+                f'<polygon points="24,149 28,153 24,157 20,153" fill="{col}" opacity="0.9"/>'
+                f'<text x="35" y="157.5" fill="{t["text_muted"]}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">{html.escape(str(eta))}</text>'
             )
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="440" height="176" viewBox="0 0 440 176" fill="none">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="440" height="178" viewBox="0 0 440 178" fill="none">
   <style>
     @keyframes rmPulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
     @keyframes rmScan {{ 0% {{ transform: translateX(-120px); opacity: 0; }} 20% {{ opacity: 0.85; }} 80% {{ opacity: 0.85; }} 100% {{ transform: translateX(440px); opacity: 0; }} }}
@@ -1786,29 +1981,34 @@ def generate_roadmap_card(idx: int, item: dict, t: dict, lang: str, mode: str) -
     .rmscan {{ animation: rmScan 5.0s linear infinite {delay}s; }}
   </style>
   <defs>
-    <radialGradient id="rmg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(410 15) rotate(135) scale(210 145)">
+    <radialGradient id="rmg_{idx}" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(410 15) rotate(135) scale(210 145)">
       <stop offset="0%" stop-color="{col}" stop-opacity="{t['glow_op']}"/><stop offset="100%" stop-color="{col}" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="rmsg" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse">
+    <linearGradient id="rmsg_{idx}" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="{col}" stop-opacity="0"/><stop offset="50%" stop-color="{col}" stop-opacity="1"/><stop offset="100%" stop-color="{col}" stop-opacity="0"/>
     </linearGradient>
-    <clipPath id="rmClip"><rect width="440" height="176" rx="14"/></clipPath>
+    <pattern id="rmGrid_{idx}" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M 16 0 L 0 0 0 16" fill="none" stroke="{col}" stroke-width="0.7" stroke-opacity="0.16"/>
+    </pattern>
+    <clipPath id="rmClip_{idx}"><rect width="440" height="178" rx="14"/></clipPath>
   </defs>
-  <g clip-path="url(#rmClip)">
-    <rect width="440" height="176" fill="{t['card_bg']}"/>
-    <rect width="440" height="176" fill="url(#rmg)"/>
-    <rect class="rmscan" x="0" y="0" width="120" height="2" fill="url(#rmsg)"/>
+  <g clip-path="url(#rmClip_{idx})">
+    <rect width="440" height="178" fill="{t['card_bg']}"/>
+    <rect width="440" height="178" fill="url(#rmg_{idx})"/>
+    <rect x="270" y="0" width="170" height="72" fill="url(#rmGrid_{idx})"/>
+    <rect class="rmscan" x="0" y="0" width="120" height="2" fill="url(#rmsg_{idx})"/>
   </g>
-  <rect x="0.75" y="0.75" width="438.5" height="174.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
-  <rect x="0" y="24" width="3.5" height="128" rx="1.75" fill="{col}"/>
-  <text x="20" y="31" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="11" font-weight="700">{scope}</text>
+  <rect x="0.75" y="0.75" width="438.5" height="176.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
+  <polygon points="24,22 28.5,26.5 24,31 19.5,26.5" fill="{col}"/>
+  <text x="36" y="30.5" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="11" font-weight="800">{scope}</text>
   <rect x="292" y="16" width="130" height="21" rx="10.5" fill="{col}" fill-opacity="0.14" stroke="{col}" stroke-opacity="0.45" stroke-width="1"/>
   <circle class="rmdot" cx="304" cy="26.5" r="3" fill="{col}"/>
   <text x="362" y="30" text-anchor="middle" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="9.5" font-weight="800">{status}</text>
   <text x="20" y="61" fill="{t['text_main']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17.5" font-weight="800">{title}</text>
   {desc_svg}
+  <rect x="10" y="137" width="420" height="31" rx="9" fill="{t['sub_bg']}" stroke="{t['border']}" stroke-width="1"/>
   {bottom_left_svg}
-  <text x="420" y="157" text-anchor="end" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">{cta}</text>
+  <text x="418" y="157.5" text-anchor="end" fill="{col}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.2" font-weight="800">{cta}</text>
 </svg>'''
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(svg)
@@ -2145,6 +2345,19 @@ def divider_block(lang: str) -> str:
     return f'<br>\n<div align="center"><a href="{top_anchor}">{picture_tag("divider", "100%")}</a></div>\n'
 
 
+def section_header_block(key: str, anchor_name: str, icon_type: str, kicker: str, title: str, badge_txt: str, col_key: str, grad_key: str, theme_pair: dict, lang: str, dashed: bool = False) -> str:
+    for mode in ("dark", "light"):
+        t = theme_pair[mode]
+        col = t.get(col_key, col_key)
+        grad_end = t.get(grad_key, grad_key)
+        base = generate_section_header_svg(key, icon_type, kicker, title, badge_txt, col, grad_end, t, lang, mode, dashed=dashed)
+    _, top_anchor = I18N[lang]["nav_cards"]
+    return (
+        f'<br>\n<a name="{anchor_name}"></a>\n'
+        f'<div align="center"><a href="{top_anchor}">{picture_tag(base, "100%", title)}</a></div>'
+    )
+
+
 def build_showcase_cards(links: dict, counts: dict, theme_pair: dict, lang: str) -> str:
     txt = I18N[lang]
     for mode in ("dark", "light"):
@@ -2171,8 +2384,14 @@ def build_showcase_cards(links: dict, counts: dict, theme_pair: dict, lang: str)
     _, anc_priv = txt["nav_private"]
     _, anc_fork = txt["nav_forks"]
 
-    return f"""{divider_block(lang)}
-{txt['sec_cards']}
+    hdr = section_header_block(
+        "cards", f"sec-cards-{lang}", "layers",
+        "ECOSYSTEM • НАВИГАЦИЯ" if lang == "ru" else "ECOSYSTEM • OVERVIEW",
+        "Направления экосистемы" if lang == "ru" else "Ecosystem Overview",
+        "4 НАПРАВЛЕНИЯ" if lang == "ru" else "4 PILLARS",
+        "primary", "secondary", theme_pair, lang,
+    )
+    return f"""{hdr}
 
 <div align="center">
   <a href="{cabinet_url}">{picture_tag(f"card_shop_{lang}", "405")}</a>
@@ -2213,8 +2432,24 @@ def build_repo_cards_section(prefix, sec_key, emoji, items, repos, links, theme_
     if not cards_html:
         return ""
 
-    return f"""{divider_block(lang)}
-### {emoji} {title}
+    if is_fork:
+        hdr = section_header_block(
+            "forks", f"sec-forks-{lang}", "fork",
+            "MODIFIED FORKS • ДОРАБОТКИ" if lang == "ru" else "MODIFIED FORKS • PATCHES",
+            title,
+            f"{len(cards_html)} ФОРК" if lang == "ru" and len(cards_html) == 1 else (f"{len(cards_html)} ФОРКОВ" if lang == "ru" else f"{len(cards_html)} FORKS"),
+            "accent", "secondary", theme_pair, lang,
+        )
+    else:
+        hdr = section_header_block(
+            "own", f"sec-own-{lang}", "rocket",
+            "OPEN SOURCE • АВТОРСКИЕ ПРОЕКТЫ" if lang == "ru" else "OPEN SOURCE • ORIGINAL REPOS",
+            title,
+            f"{len(cards_html)} ПРОЕКТА" if lang == "ru" and 2 <= len(cards_html) <= 4 else (f"{len(cards_html)} ПРОЕКТОВ" if lang == "ru" else f"{len(cards_html)} PROJECTS"),
+            "green", "primary", theme_pair, lang,
+        )
+
+    return f"""{hdr}
 
 > {subtitle}
 
@@ -2235,8 +2470,14 @@ def build_shop_private_section(items, priv_card_meta: dict, links: dict, theme_p
         target_url = html.escape(item.get(f"url_{lang}") or item.get("url") or default_url)
         cards_html.append(f'  <a href="{target_url}">{picture_tag(base, "405", item["name"])}</a>')
 
-    return f"""{divider_block(lang)}
-### ⚡ {title}
+    hdr = section_header_block(
+        "private", f"sec-private-{lang}", "lock",
+        "PRIVATE CORE • ПРОДАКШЕН-АГЕНТЫ" if lang == "ru" else "PRIVATE CORE • PRODUCTION AGENTS",
+        title,
+        f"{len(cards_html)} МОДУЛЕЙ" if lang == "ru" else f"{len(cards_html)} MODULES",
+        "primary", "secondary", theme_pair, lang,
+    )
+    return f"""{hdr}
 
 > {subtitle}
 
@@ -2259,10 +2500,14 @@ def build_roadmap_section(items: list, links: dict, theme_pair: dict, lang: str)
         alt_txt = item.get(f"title_{lang}") or item.get("title") or "Roadmap"
         cards_html.append(f'  <a href="{target_url}">{picture_tag(base, "405", alt_txt)}</a>')
 
-    return f"""{divider_block(lang)}
-<a name="roadmap-{lang}"></a>
-
-### 🗺️ {title}
+    hdr = section_header_block(
+        "roadmap", f"roadmap-{lang}", "roadmap",
+        "ROADMAP • ВЕКТОР РАЗВИТИЯ" if lang == "ru" else "ROADMAP • UPCOMING MILESTONES",
+        title,
+        f"{len(cards_html)} ПЛАНА" if lang == "ru" and 2 <= len(cards_html) <= 4 else (f"{len(cards_html)} ПЛАНОВ" if lang == "ru" else f"{len(cards_html)} ITEMS"),
+        "secondary", "primary", theme_pair, lang,
+    )
+    return f"""{hdr}
 
 > {subtitle}
 
@@ -2308,8 +2553,14 @@ def build_archive_section(items, repos, links: dict, theme_pair: dict, lang: str
     if not cards_html:
         return ""
 
-    return f"""{divider_block(lang)}
-{txt['sec_archive']}
+    hdr = section_header_block(
+        "archive", f"sec-archive-{lang}", "archive",
+        "COLD STORAGE • АРХИВ И LEGACY" if lang == "ru" else "COLD STORAGE • ARCHIVED & LEGACY",
+        "Архив и неподдерживаемые проекты" if lang == "ru" else "Archive & Deprecated Projects",
+        f"{len(cards_html)} В АРХИВЕ" if lang == "ru" else f"{len(cards_html)} ARCHIVED",
+        "text_muted", "border", theme_pair, lang, dashed=True,
+    )
+    return f"""{hdr}
 
 <details>
 <summary><b>{txt['archive_summary']}</b></summary>
@@ -2322,11 +2573,17 @@ def build_archive_section(items, repos, links: dict, theme_pair: dict, lang: str
 </details>"""
 
 
-def build_telemetry_section(lang: str):
+def build_telemetry_section(theme_pair: dict, lang: str):
     txt = I18N[lang]
     _, tel_anchor = txt["nav_telemetry"]
-    return f"""{divider_block(lang)}
-{txt['sec_telemetry']}
+    hdr = section_header_block(
+        "telemetry", f"sec-telemetry-{lang}", "chart",
+        "TELEMETRY • СТАТИСТИКА И СТЕК" if lang == "ru" else "TELEMETRY • STATS & TECH STACK",
+        "Статистика и стек" if lang == "ru" else "Telemetry & Tech Stack",
+        "LIVE METRICS",
+        "primary", "accent", theme_pair, lang,
+    )
+    return f"""{hdr}
 
 <div align="center">
 
@@ -2406,13 +2663,20 @@ def render_page(cfg, own_items, profile, repos, priv_count, priv_card_meta, cont
     if display.get("architecture", True):
         for mode in ("dark", "light"):
             generate_architecture_svg(cfg.get("architecture", {}), theme_pair[mode], lang, mode)
+        arch_hdr = section_header_block(
+            "arch", f"sec-arch-{lang}", "network",
+            "TOPOLOGY • СХЕМА ИНФРАСТРУКТУРЫ" if lang == "ru" else "TOPOLOGY • INFRASTRUCTURE MAP",
+            "Архитектура экосистемы" if lang == "ru" else "Ecosystem Architecture",
+            "2 УРОВНЯ" if lang == "ru" else "2 LAYERS",
+            "primary", "green", theme_pair, lang,
+        )
         parts.append(
-            f"{divider_block(lang)}\n{txt['sec_arch']}\n\n"
+            f"{arch_hdr}\n\n"
             f'<div align="center">\n  <a href="{cabinet_url}">{picture_tag(f"arch_{lang}", "100%", "Architecture")}</a>\n</div>'
         )
 
     if display.get("own_projects", True) and own_items:
-        sec = build_repo_cards_section("own", "sec_own", "🚀", own_items, repos, links, theme_pair, auto_archived, lang, is_fork=False, keep_archived=True)
+        sec = build_repo_cards_section("own", "sec_own", "🚀", own_items, repos, links, theme_pair, auto_archived, lang, is_fork=False, keep_archived=False)
         if sec:
             parts.append(sec)
 
@@ -2442,13 +2706,20 @@ def render_page(cfg, own_items, profile, repos, priv_count, priv_card_meta, cont
     if display.get("terminal_log", True) and log_entries:
         for mode in ("dark", "light"):
             generate_terminal_svg(log_entries, theme_pair[mode], lang, mode)
+        term_hdr = section_header_block(
+            "term", f"sec-term-{lang}", "terminal",
+            "LIVE FEED • АКТИВНОСТЬ" if lang == "ru" else "LIVE FEED • ACTIVITY",
+            "Лента активности" if lang == "ru" else "Activity Log",
+            "AUTO SYNC",
+            "green", "primary", theme_pair, lang,
+        )
         parts.append(
-            f"{divider_block(lang)}\n{txt['sec_term']}\n\n"
+            f"{term_hdr}\n\n"
             f'<div align="center">\n  <a href="{repos_url}">{picture_tag(f"terminal_{lang}", "100%", "Activity Log")}</a>\n</div>'
         )
 
     if display.get("telemetry", True):
-        parts.append(build_telemetry_section(lang))
+        parts.append(build_telemetry_section(theme_pair, lang))
 
     if display.get("cta", True):
         for mode in ("dark", "light"):
