@@ -26,19 +26,18 @@
 
 <div align="center">
 
-[**`🧩 Направления`**](#-направления-экосистемы) &nbsp;•&nbsp; [**`🔗 Архитектура`**](#-архитектура-экосистемы) &nbsp;•&nbsp; [**`🚀 Проекты`**](#-свои-публичные-проекты) &nbsp;•&nbsp; [**`⚡ Ядро`**](#-приватное-ядро-экосистемы) &nbsp;•&nbsp; [**`🗺️ Планы`**](#roadmap-ru) &nbsp;•&nbsp; [**`❓ FAQ`**](#-быстрый-старт-и-faq) &nbsp;•&nbsp; [**`🍴 Форки`**](#-доработанные-форки) &nbsp;•&nbsp; [**`📦 Архив`**](#-архив-и-неподдерживаемые-проекты) &nbsp;•&nbsp; [**`💻 Лог`**](#-лента-активности) &nbsp;•&nbsp; [**`📊 Статистика`**](#-статистика-и-стек)
+[**`🧩 Направления`**](#sec-cards-ru) &nbsp;•&nbsp; [**`🔗 Архитектура`**](#sec-arch-ru) &nbsp;•&nbsp; [**`🚀 Проекты`**](#sec-own-ru) &nbsp;•&nbsp; [**`⚡ Ядро`**](#sec-private-ru) &nbsp;•&nbsp; [**`🗺️ Планы`**](#roadmap-ru) &nbsp;•&nbsp; [**`❓ FAQ`**](#-быстрый-старт-и-faq) &nbsp;•&nbsp; [**`🍴 Форки`**](#sec-forks-ru) &nbsp;•&nbsp; [**`📦 Архив`**](#sec-archive-ru) &nbsp;•&nbsp; [**`💻 Лог`**](#sec-term-ru) &nbsp;•&nbsp; [**`📊 Статистика`**](#sec-telemetry-ru)
 
 </div>
 
 <br>
-<div align="center"><a href="#-направления-экосистемы"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
-
-### 🧩 Направления экосистемы
+<a name="sec-cards-ru"></a>
+<div align="center"><a href="#sec-cards-ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/sechdr_cards_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/sechdr_cards_ru_dark.svg" /><img src="./assets/sechdr_cards_ru_dark.svg" width="100%" alt="Направления экосистемы" /></picture></a></div>
 
 <div align="center">
   <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card_shop_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/card_shop_ru_dark.svg" /><img src="./assets/card_shop_ru_dark.svg" width="405" alt="" /></picture></a>
-  <a href="#-приватное-ядро-экосистемы"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card_own_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/card_own_ru_dark.svg" /><img src="./assets/card_own_ru_dark.svg" width="405" alt="" /></picture></a>
-  <a href="#-доработанные-форки"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card_forks_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/card_forks_ru_dark.svg" /><img src="./assets/card_forks_ru_dark.svg" width="405" alt="" /></picture></a>
+  <a href="#sec-private-ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card_own_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/card_own_ru_dark.svg" /><img src="./assets/card_own_ru_dark.svg" width="405" alt="" /></picture></a>
+  <a href="#sec-forks-ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card_forks_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/card_forks_ru_dark.svg" /><img src="./assets/card_forks_ru_dark.svg" width="405" alt="" /></picture></a>
   <a href="https://t.me/reshala_prod"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card_archive_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/card_archive_ru_dark.svg" /><img src="./assets/card_archive_ru_dark.svg" width="405" alt="" /></picture></a>
 </div>
 
@@ -47,32 +46,28 @@
 </div>
 
 <br>
-<div align="center"><a href="#-направления-экосистемы"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
-
-### 🔗 Архитектура экосистемы
+<a name="sec-arch-ru"></a>
+<div align="center"><a href="#sec-cards-ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/sechdr_arch_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/sechdr_arch_ru_dark.svg" /><img src="./assets/sechdr_arch_ru_dark.svg" width="100%" alt="Архитектура экосистемы" /></picture></a></div>
 
 <div align="center">
   <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/arch_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/arch_ru_dark.svg" /><img src="./assets/arch_ru_dark.svg" width="100%" alt="Architecture" /></picture></a>
 </div>
 
 <br>
-<div align="center"><a href="#-направления-экосистемы"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
+<a name="sec-own-ru"></a>
+<div align="center"><a href="#sec-cards-ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/sechdr_own_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/sechdr_own_ru_dark.svg" /><img src="./assets/sechdr_own_ru_dark.svg" width="100%" alt="Свои публичные проекты" /></picture></a></div>
 
-### 🚀 Свои публичные проекты
-
-> Авторские открытые репозитории (архивные помечаются автоматически, сортировка по активности и ★):
+> Авторские открытые репозитории (архивные автоматически переносятся в Архив, сортировка по ★):
 
 <div align="center">
-  <a href="https://donmatteovpn.github.io/DonMatteo-VPN-Blacklist/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_0_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_0_ru_dark.svg" /><img src="./assets/own_0_ru_dark.svg" width="405" alt="DonMatteo-VPN-Blacklist" /></picture></a>
-  <a href="https://github.com/DonMatteoVPN/DonMatteo-Flow-Bridge"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_1_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_1_ru_dark.svg" /><img src="./assets/own_1_ru_dark.svg" width="405" alt="DonMatteo-Flow-Bridge" /></picture></a>
+  <a href="https://github.com/DonMatteoVPN/DonMatteo-Flow-Bridge"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_0_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_0_ru_dark.svg" /><img src="./assets/own_0_ru_dark.svg" width="405" alt="DonMatteo-Flow-Bridge" /></picture></a>
+  <a href="https://donmatteovpn.github.io/DonMatteo-VPN-Blacklist/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_1_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_1_ru_dark.svg" /><img src="./assets/own_1_ru_dark.svg" width="405" alt="DonMatteo-VPN-Blacklist" /></picture></a>
   <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_2_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_2_ru_dark.svg" /><img src="./assets/own_2_ru_dark.svg" width="405" alt="DonMatteoVPN" /></picture></a>
-  <a href="https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_3_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_3_ru_dark.svg" /><img src="./assets/own_3_ru_dark.svg" width="405" alt="Reshala-Remnawave-Bedolaga" /></picture></a>
 </div>
 
 <br>
-<div align="center"><a href="#-направления-экосистемы"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
-
-### ⚡ Приватное ядро экосистемы
+<a name="sec-private-ru"></a>
+<div align="center"><a href="#sec-cards-ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/sechdr_private_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/sechdr_private_ru_dark.svg" /><img src="./assets/sechdr_private_ru_dark.svg" width="100%" alt="Приватное ядро экосистемы" /></picture></a></div>
 
 > Автоустановщики серверов под продакшен и закрытые модули экосистемы DonMatteo:
 
@@ -85,11 +80,8 @@
 </div>
 
 <br>
-<div align="center"><a href="#-направления-экосистемы"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
-
 <a name="roadmap-ru"></a>
-
-### 🗺️ Дорожная карта и планы
+<div align="center"><a href="#sec-cards-ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/sechdr_roadmap_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/sechdr_roadmap_ru_dark.svg" /><img src="./assets/sechdr_roadmap_ru_dark.svg" width="100%" alt="Дорожная карта и планы" /></picture></a></div>
 
 > Ближайшие обновления экосистемы DonMatteo — развитие нод и централизация управления:
 
@@ -99,7 +91,7 @@
 </div>
 
 <br>
-<div align="center"><a href="#-направления-экосистемы"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
+<div align="center"><a href="#sec-cards-ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
 
 ### ❓ Быстрый старт и FAQ
 
@@ -129,9 +121,8 @@
 </details>
 
 <br>
-<div align="center"><a href="#-направления-экосистемы"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
-
-### 🍴 Доработанные форки
+<a name="sec-forks-ru"></a>
+<div align="center"><a href="#sec-cards-ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/sechdr_forks_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/sechdr_forks_ru_dark.svg" /><img src="./assets/sechdr_forks_ru_dark.svg" width="100%" alt="Доработанные форки" /></picture></a></div>
 
 > Только те форки, в которые вносились изменения (сортировка по активности и ★):
 
@@ -140,9 +131,8 @@
 </div>
 
 <br>
-<div align="center"><a href="#-направления-экосистемы"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
-
-### 📦 Архив и неподдерживаемые проекты
+<a name="sec-archive-ru"></a>
+<div align="center"><a href="#sec-cards-ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/sechdr_archive_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/sechdr_archive_ru_dark.svg" /><img src="./assets/sechdr_archive_ru_dark.svg" width="100%" alt="Архив и неподдерживаемые проекты" /></picture></a></div>
 
 <details>
 <summary><b>🗂️ Развернуть список архивных и неподдерживаемых репозиториев</b></summary>
@@ -156,31 +146,29 @@
 </details>
 
 <br>
-<div align="center"><a href="#-направления-экосистемы"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
-
-### 💻 Лента активности
+<a name="sec-term-ru"></a>
+<div align="center"><a href="#sec-cards-ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/sechdr_term_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/sechdr_term_ru_dark.svg" /><img src="./assets/sechdr_term_ru_dark.svg" width="100%" alt="Лента активности" /></picture></a></div>
 
 <div align="center">
   <a href="https://github.com/DonMatteoVPN?tab=repositories"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/terminal_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/terminal_ru_dark.svg" /><img src="./assets/terminal_ru_dark.svg" width="100%" alt="Activity Log" /></picture></a>
 </div>
 
 <br>
-<div align="center"><a href="#-направления-экосистемы"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
-
-### 📊 Статистика и стек
+<a name="sec-telemetry-ru"></a>
+<div align="center"><a href="#sec-cards-ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/sechdr_telemetry_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/sechdr_telemetry_ru_dark.svg" /><img src="./assets/sechdr_telemetry_ru_dark.svg" width="100%" alt="Статистика и стек" /></picture></a></div>
 
 <div align="center">
 
-<a href="#-статистика-и-стек"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/stats_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/stats_ru_dark.svg" /><img src="./assets/stats_ru_dark.svg" width="405" alt="Stats" /></picture></a>
-<a href="#-статистика-и-стек"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/langs_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/langs_ru_dark.svg" /><img src="./assets/langs_ru_dark.svg" width="405" alt="Languages" /></picture></a>
+<a href="#sec-telemetry-ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/stats_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/stats_ru_dark.svg" /><img src="./assets/stats_ru_dark.svg" width="405" alt="Stats" /></picture></a>
+<a href="#sec-telemetry-ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/langs_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/langs_ru_dark.svg" /><img src="./assets/langs_ru_dark.svg" width="405" alt="Languages" /></picture></a>
 
 <br><br>
 
-<a href="#-статистика-и-стек"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/snake_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/snake_dark.svg" /><img src="./assets/snake_dark.svg" width="100%" alt="Contribution Snake" /></picture></a>
+<a href="#sec-telemetry-ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/snake_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/snake_dark.svg" /><img src="./assets/snake_dark.svg" width="100%" alt="Contribution Snake" /></picture></a>
 
 <br><br>
 
-<a href="#-статистика-и-стек"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/stack_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/stack_ru_dark.svg" /><img src="./assets/stack_ru_dark.svg" width="100%" alt="Tech Stack" /></picture></a>
+<a href="#sec-telemetry-ru"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/stack_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/stack_ru_dark.svg" /><img src="./assets/stack_ru_dark.svg" width="100%" alt="Tech Stack" /></picture></a>
 
 </div>
 
@@ -227,19 +215,18 @@
 
 <div align="center">
 
-[**`🧩 Ecosystem`**](#-ecosystem-overview) &nbsp;•&nbsp; [**`🔗 Architecture`**](#-ecosystem-architecture) &nbsp;•&nbsp; [**`🚀 Projects`**](#-own-public-projects) &nbsp;•&nbsp; [**`⚡ Core`**](#-private-ecosystem-core) &nbsp;•&nbsp; [**`🗺️ Roadmap`**](#roadmap-en) &nbsp;•&nbsp; [**`❓ FAQ`**](#-quick-start--faq) &nbsp;•&nbsp; [**`🍴 Forks`**](#-customized-forks) &nbsp;•&nbsp; [**`📦 Archive`**](#-archive--deprecated) &nbsp;•&nbsp; [**`💻 Log`**](#-activity-log) &nbsp;•&nbsp; [**`📊 Telemetry`**](#-telemetry--tech-stack)
+[**`🧩 Ecosystem`**](#sec-cards-en) &nbsp;•&nbsp; [**`🔗 Architecture`**](#sec-arch-en) &nbsp;•&nbsp; [**`🚀 Projects`**](#sec-own-en) &nbsp;•&nbsp; [**`⚡ Core`**](#sec-private-en) &nbsp;•&nbsp; [**`🗺️ Roadmap`**](#roadmap-en) &nbsp;•&nbsp; [**`❓ FAQ`**](#-quick-start--faq) &nbsp;•&nbsp; [**`🍴 Forks`**](#sec-forks-en) &nbsp;•&nbsp; [**`📦 Archive`**](#sec-archive-en) &nbsp;•&nbsp; [**`💻 Log`**](#sec-term-en) &nbsp;•&nbsp; [**`📊 Telemetry`**](#sec-telemetry-en)
 
 </div>
 
 <br>
-<div align="center"><a href="#-ecosystem-overview"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
-
-### 🧩 Ecosystem Overview
+<a name="sec-cards-en"></a>
+<div align="center"><a href="#sec-cards-en"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/sechdr_cards_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/sechdr_cards_en_dark.svg" /><img src="./assets/sechdr_cards_en_dark.svg" width="100%" alt="Ecosystem Overview" /></picture></a></div>
 
 <div align="center">
   <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card_shop_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/card_shop_en_dark.svg" /><img src="./assets/card_shop_en_dark.svg" width="405" alt="" /></picture></a>
-  <a href="#-private-ecosystem-core"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card_own_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/card_own_en_dark.svg" /><img src="./assets/card_own_en_dark.svg" width="405" alt="" /></picture></a>
-  <a href="#-customized-forks"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card_forks_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/card_forks_en_dark.svg" /><img src="./assets/card_forks_en_dark.svg" width="405" alt="" /></picture></a>
+  <a href="#sec-private-en"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card_own_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/card_own_en_dark.svg" /><img src="./assets/card_own_en_dark.svg" width="405" alt="" /></picture></a>
+  <a href="#sec-forks-en"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card_forks_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/card_forks_en_dark.svg" /><img src="./assets/card_forks_en_dark.svg" width="405" alt="" /></picture></a>
   <a href="https://t.me/reshala_prod"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card_archive_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/card_archive_en_dark.svg" /><img src="./assets/card_archive_en_dark.svg" width="405" alt="" /></picture></a>
 </div>
 
@@ -248,32 +235,28 @@
 </div>
 
 <br>
-<div align="center"><a href="#-ecosystem-overview"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
-
-### 🔗 Ecosystem Architecture
+<a name="sec-arch-en"></a>
+<div align="center"><a href="#sec-cards-en"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/sechdr_arch_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/sechdr_arch_en_dark.svg" /><img src="./assets/sechdr_arch_en_dark.svg" width="100%" alt="Ecosystem Architecture" /></picture></a></div>
 
 <div align="center">
   <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/arch_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/arch_en_dark.svg" /><img src="./assets/arch_en_dark.svg" width="100%" alt="Architecture" /></picture></a>
 </div>
 
 <br>
-<div align="center"><a href="#-ecosystem-overview"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
+<a name="sec-own-en"></a>
+<div align="center"><a href="#sec-cards-en"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/sechdr_own_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/sechdr_own_en_dark.svg" /><img src="./assets/sechdr_own_en_dark.svg" width="100%" alt="Own Public Projects" /></picture></a></div>
 
-### 🚀 Own Public Projects
-
-> Original public repositories (archived ones are tagged automatically, sorted by activity & ★):
+> Original public repositories (archived ones move to Archive automatically, sorted by ★):
 
 <div align="center">
-  <a href="https://donmatteovpn.github.io/DonMatteo-VPN-Blacklist/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_0_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_0_en_dark.svg" /><img src="./assets/own_0_en_dark.svg" width="405" alt="DonMatteo-VPN-Blacklist" /></picture></a>
-  <a href="https://github.com/DonMatteoVPN/DonMatteo-Flow-Bridge"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_1_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_1_en_dark.svg" /><img src="./assets/own_1_en_dark.svg" width="405" alt="DonMatteo-Flow-Bridge" /></picture></a>
+  <a href="https://github.com/DonMatteoVPN/DonMatteo-Flow-Bridge"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_0_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_0_en_dark.svg" /><img src="./assets/own_0_en_dark.svg" width="405" alt="DonMatteo-Flow-Bridge" /></picture></a>
+  <a href="https://donmatteovpn.github.io/DonMatteo-VPN-Blacklist/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_1_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_1_en_dark.svg" /><img src="./assets/own_1_en_dark.svg" width="405" alt="DonMatteo-VPN-Blacklist" /></picture></a>
   <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_2_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_2_en_dark.svg" /><img src="./assets/own_2_en_dark.svg" width="405" alt="DonMatteoVPN" /></picture></a>
-  <a href="https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_3_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_3_en_dark.svg" /><img src="./assets/own_3_en_dark.svg" width="405" alt="Reshala-Remnawave-Bedolaga" /></picture></a>
 </div>
 
 <br>
-<div align="center"><a href="#-ecosystem-overview"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
-
-### ⚡ Private Ecosystem Core
+<a name="sec-private-en"></a>
+<div align="center"><a href="#sec-cards-en"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/sechdr_private_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/sechdr_private_en_dark.svg" /><img src="./assets/sechdr_private_en_dark.svg" width="100%" alt="Private Ecosystem Core" /></picture></a></div>
 
 > Production server auto-installers and closed-source DonMatteo ecosystem modules:
 
@@ -286,11 +269,8 @@
 </div>
 
 <br>
-<div align="center"><a href="#-ecosystem-overview"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
-
 <a name="roadmap-en"></a>
-
-### 🗺️ Roadmap & Upcoming Plans
+<div align="center"><a href="#sec-cards-en"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/sechdr_roadmap_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/sechdr_roadmap_en_dark.svg" /><img src="./assets/sechdr_roadmap_en_dark.svg" width="100%" alt="Roadmap &amp; Upcoming Plans" /></picture></a></div>
 
 > Upcoming DonMatteo ecosystem upgrades — smarter VPN nodes and centralized 1-click control:
 
@@ -300,7 +280,7 @@
 </div>
 
 <br>
-<div align="center"><a href="#-ecosystem-overview"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
+<div align="center"><a href="#sec-cards-en"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
 
 ### ❓ Quick Start & FAQ
 
@@ -330,9 +310,8 @@
 </details>
 
 <br>
-<div align="center"><a href="#-ecosystem-overview"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
-
-### 🍴 Customized Forks
+<a name="sec-forks-en"></a>
+<div align="center"><a href="#sec-cards-en"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/sechdr_forks_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/sechdr_forks_en_dark.svg" /><img src="./assets/sechdr_forks_en_dark.svg" width="100%" alt="Customized Forks" /></picture></a></div>
 
 > Only forks with real modifications (sorted by activity & ★):
 
@@ -341,9 +320,8 @@
 </div>
 
 <br>
-<div align="center"><a href="#-ecosystem-overview"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
-
-### 📦 Archive & Deprecated
+<a name="sec-archive-en"></a>
+<div align="center"><a href="#sec-cards-en"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/sechdr_archive_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/sechdr_archive_en_dark.svg" /><img src="./assets/sechdr_archive_en_dark.svg" width="100%" alt="Archive &amp; Deprecated Projects" /></picture></a></div>
 
 <details>
 <summary><b>🗂️ Expand archived and unmaintained repositories</b></summary>
@@ -357,31 +335,29 @@
 </details>
 
 <br>
-<div align="center"><a href="#-ecosystem-overview"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
-
-### 💻 Activity Log
+<a name="sec-term-en"></a>
+<div align="center"><a href="#sec-cards-en"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/sechdr_term_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/sechdr_term_en_dark.svg" /><img src="./assets/sechdr_term_en_dark.svg" width="100%" alt="Activity Log" /></picture></a></div>
 
 <div align="center">
   <a href="https://github.com/DonMatteoVPN?tab=repositories"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/terminal_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/terminal_en_dark.svg" /><img src="./assets/terminal_en_dark.svg" width="100%" alt="Activity Log" /></picture></a>
 </div>
 
 <br>
-<div align="center"><a href="#-ecosystem-overview"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
-
-### 📊 Telemetry & Tech Stack
+<a name="sec-telemetry-en"></a>
+<div align="center"><a href="#sec-cards-en"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/sechdr_telemetry_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/sechdr_telemetry_en_dark.svg" /><img src="./assets/sechdr_telemetry_en_dark.svg" width="100%" alt="Telemetry &amp; Tech Stack" /></picture></a></div>
 
 <div align="center">
 
-<a href="#-telemetry--tech-stack"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/stats_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/stats_en_dark.svg" /><img src="./assets/stats_en_dark.svg" width="405" alt="Stats" /></picture></a>
-<a href="#-telemetry--tech-stack"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/langs_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/langs_en_dark.svg" /><img src="./assets/langs_en_dark.svg" width="405" alt="Languages" /></picture></a>
+<a href="#sec-telemetry-en"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/stats_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/stats_en_dark.svg" /><img src="./assets/stats_en_dark.svg" width="405" alt="Stats" /></picture></a>
+<a href="#sec-telemetry-en"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/langs_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/langs_en_dark.svg" /><img src="./assets/langs_en_dark.svg" width="405" alt="Languages" /></picture></a>
 
 <br><br>
 
-<a href="#-telemetry--tech-stack"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/snake_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/snake_dark.svg" /><img src="./assets/snake_dark.svg" width="100%" alt="Contribution Snake" /></picture></a>
+<a href="#sec-telemetry-en"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/snake_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/snake_dark.svg" /><img src="./assets/snake_dark.svg" width="100%" alt="Contribution Snake" /></picture></a>
 
 <br><br>
 
-<a href="#-telemetry--tech-stack"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/stack_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/stack_en_dark.svg" /><img src="./assets/stack_en_dark.svg" width="100%" alt="Tech Stack" /></picture></a>
+<a href="#sec-telemetry-en"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/stack_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/stack_en_dark.svg" /><img src="./assets/stack_en_dark.svg" width="100%" alt="Tech Stack" /></picture></a>
 
 </div>
 
