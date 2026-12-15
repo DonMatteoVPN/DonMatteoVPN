@@ -11,15 +11,17 @@
 </div>
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/status_0_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/status_0_ru_dark.svg" /><img src="./assets/status_0_ru_dark.svg" width="405" alt="Портал (DonMatteo-Shop)" /></picture></a>
-  <a href="https://webcabinet.donmatteo.monster"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/status_1_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/status_1_ru_dark.svg" /><img src="./assets/status_1_ru_dark.svg" width="405" alt="Веб-кабинет VPN" /></picture></a>
+  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/status_0_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/status_0_ru_dark.svg" /><img src="./assets/status_0_ru_dark.svg" width="268" alt="Портал (DonMatteo-Shop)" /></picture></a>
+  <a href="https://webcabinet.donmatteo.monster"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/status_1_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/status_1_ru_dark.svg" /><img src="./assets/status_1_ru_dark.svg" width="268" alt="Веб-кабинет VPN" /></picture></a>
+  <a href="https://donmatteovpn.github.io/DonMatteo-VPN-Blacklist/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/status_2_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/status_2_ru_dark.svg" /><img src="./assets/status_2_ru_dark.svg" width="268" alt="VPN Blacklist (ЧС)" /></picture></a>
 </div>
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_0_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_0_ru_dark.svg" /><img src="./assets/btn_0_ru_dark.svg" width="195" alt="DonMatteo-Shop" /></picture></a>
-  <a href="https://t.me/DonMatteoEcoSystem_bot"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_1_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_1_ru_dark.svg" /><img src="./assets/btn_1_ru_dark.svg" width="195" alt="Telegram-Магазин" /></picture></a>
-  <a href="https://t.me/reshala_prod"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_2_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_2_ru_dark.svg" /><img src="./assets/btn_2_ru_dark.svg" width="195" alt="Группа Telegram" /></picture></a>
-  <a href="https://github.com/DonMatteoVPN?tab=repositories"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_3_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_3_ru_dark.svg" /><img src="./assets/btn_3_ru_dark.svg" width="195" alt="Все репозитории" /></picture></a>
+  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_0_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_0_ru_dark.svg" /><img src="./assets/btn_0_ru_dark.svg" width="160" alt="DonMatteo-Shop" /></picture></a>
+  <a href="https://t.me/DonMatteoEcoSystem_bot"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_1_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_1_ru_dark.svg" /><img src="./assets/btn_1_ru_dark.svg" width="160" alt="Telegram-Магазин" /></picture></a>
+  <a href="https://donmatteovpn.github.io/DonMatteo-VPN-Blacklist/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_2_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_2_ru_dark.svg" /><img src="./assets/btn_2_ru_dark.svg" width="160" alt="VPN Blacklist" /></picture></a>
+  <a href="https://t.me/reshala_prod"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_3_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_3_ru_dark.svg" /><img src="./assets/btn_3_ru_dark.svg" width="160" alt="Группа Telegram" /></picture></a>
+  <a href="https://github.com/DonMatteoVPN?tab=repositories"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_4_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_4_ru_dark.svg" /><img src="./assets/btn_4_ru_dark.svg" width="160" alt="Все репозитории" /></picture></a>
 </div>
 
 <div align="center">
@@ -40,6 +42,10 @@
   <a href="https://t.me/reshala_prod"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card_archive_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/card_archive_ru_dark.svg" /><img src="./assets/card_archive_ru_dark.svg" width="405" alt="" /></picture></a>
 </div>
 
+<div align="center">
+  <a href="https://donmatteovpn.github.io/DonMatteo-VPN-Blacklist/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/blacklist_banner_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/blacklist_banner_ru_dark.svg" /><img src="./assets/blacklist_banner_ru_dark.svg" width="100%" alt="DonMatteo VPN Blacklist" /></picture></a>
+</div>
+
 <br>
 <div align="center"><a href="#-направления-экосистемы"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
 
@@ -57,7 +63,7 @@
 > Авторские открытые репозитории (архивные помечаются автоматически, сортировка по активности и ★):
 
 <div align="center">
-  <a href="https://github.com/DonMatteoVPN/DonMatteo-VPN-Blacklist"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_0_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_0_ru_dark.svg" /><img src="./assets/own_0_ru_dark.svg" width="405" alt="DonMatteo-VPN-Blacklist" /></picture></a>
+  <a href="https://donmatteovpn.github.io/DonMatteo-VPN-Blacklist/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_0_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_0_ru_dark.svg" /><img src="./assets/own_0_ru_dark.svg" width="405" alt="DonMatteo-VPN-Blacklist" /></picture></a>
   <a href="https://github.com/DonMatteoVPN/DonMatteo-Flow-Bridge"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_1_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_1_ru_dark.svg" /><img src="./assets/own_1_ru_dark.svg" width="405" alt="DonMatteo-Flow-Bridge" /></picture></a>
   <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_2_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_2_ru_dark.svg" /><img src="./assets/own_2_ru_dark.svg" width="405" alt="DonMatteoVPN" /></picture></a>
   <a href="https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_3_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_3_ru_dark.svg" /><img src="./assets/own_3_ru_dark.svg" width="405" alt="Reshala-Remnawave-Bedolaga" /></picture></a>
@@ -206,15 +212,17 @@
 </div>
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/status_0_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/status_0_en_dark.svg" /><img src="./assets/status_0_en_dark.svg" width="405" alt="DonMatteo-Shop" /></picture></a>
-  <a href="https://webcabinet.donmatteo.monster"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/status_1_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/status_1_en_dark.svg" /><img src="./assets/status_1_en_dark.svg" width="405" alt="VPN Web Cabinet" /></picture></a>
+  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/status_0_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/status_0_en_dark.svg" /><img src="./assets/status_0_en_dark.svg" width="268" alt="DonMatteo-Shop" /></picture></a>
+  <a href="https://webcabinet.donmatteo.monster"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/status_1_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/status_1_en_dark.svg" /><img src="./assets/status_1_en_dark.svg" width="268" alt="VPN Web Cabinet" /></picture></a>
+  <a href="https://donmatteovpn.github.io/DonMatteo-VPN-Blacklist/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/status_2_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/status_2_en_dark.svg" /><img src="./assets/status_2_en_dark.svg" width="268" alt="VPN Blacklist" /></picture></a>
 </div>
 
 <div align="center">
-  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_0_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_0_en_dark.svg" /><img src="./assets/btn_0_en_dark.svg" width="195" alt="DonMatteo-Shop" /></picture></a>
-  <a href="https://t.me/DonMatteoEcoSystem_bot"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_1_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_1_en_dark.svg" /><img src="./assets/btn_1_en_dark.svg" width="195" alt="Telegram Shop" /></picture></a>
-  <a href="https://t.me/reshala_prod"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_2_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_2_en_dark.svg" /><img src="./assets/btn_2_en_dark.svg" width="195" alt="Telegram Group" /></picture></a>
-  <a href="https://github.com/DonMatteoVPN?tab=repositories"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_3_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_3_en_dark.svg" /><img src="./assets/btn_3_en_dark.svg" width="195" alt="All Repositories" /></picture></a>
+  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_0_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_0_en_dark.svg" /><img src="./assets/btn_0_en_dark.svg" width="160" alt="DonMatteo-Shop" /></picture></a>
+  <a href="https://t.me/DonMatteoEcoSystem_bot"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_1_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_1_en_dark.svg" /><img src="./assets/btn_1_en_dark.svg" width="160" alt="Telegram Shop" /></picture></a>
+  <a href="https://donmatteovpn.github.io/DonMatteo-VPN-Blacklist/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_2_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_2_en_dark.svg" /><img src="./assets/btn_2_en_dark.svg" width="160" alt="VPN Blacklist" /></picture></a>
+  <a href="https://t.me/reshala_prod"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_3_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_3_en_dark.svg" /><img src="./assets/btn_3_en_dark.svg" width="160" alt="Telegram Group" /></picture></a>
+  <a href="https://github.com/DonMatteoVPN?tab=repositories"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/btn_4_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/btn_4_en_dark.svg" /><img src="./assets/btn_4_en_dark.svg" width="160" alt="All Repositories" /></picture></a>
 </div>
 
 <div align="center">
@@ -235,6 +243,10 @@
   <a href="https://t.me/reshala_prod"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card_archive_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/card_archive_en_dark.svg" /><img src="./assets/card_archive_en_dark.svg" width="405" alt="" /></picture></a>
 </div>
 
+<div align="center">
+  <a href="https://donmatteovpn.github.io/DonMatteo-VPN-Blacklist/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/blacklist_banner_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/blacklist_banner_en_dark.svg" /><img src="./assets/blacklist_banner_en_dark.svg" width="100%" alt="DonMatteo VPN Blacklist" /></picture></a>
+</div>
+
 <br>
 <div align="center"><a href="#-ecosystem-overview"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" /><img src="./assets/divider_dark.svg" width="100%" alt="" /></picture></a></div>
 
@@ -252,7 +264,7 @@
 > Original public repositories (archived ones are tagged automatically, sorted by activity & ★):
 
 <div align="center">
-  <a href="https://github.com/DonMatteoVPN/DonMatteo-VPN-Blacklist"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_0_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_0_en_dark.svg" /><img src="./assets/own_0_en_dark.svg" width="405" alt="DonMatteo-VPN-Blacklist" /></picture></a>
+  <a href="https://donmatteovpn.github.io/DonMatteo-VPN-Blacklist/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_0_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_0_en_dark.svg" /><img src="./assets/own_0_en_dark.svg" width="405" alt="DonMatteo-VPN-Blacklist" /></picture></a>
   <a href="https://github.com/DonMatteoVPN/DonMatteo-Flow-Bridge"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_1_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_1_en_dark.svg" /><img src="./assets/own_1_en_dark.svg" width="405" alt="DonMatteo-Flow-Bridge" /></picture></a>
   <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_2_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_2_en_dark.svg" /><img src="./assets/own_2_en_dark.svg" width="405" alt="DonMatteoVPN" /></picture></a>
   <a href="https://github.com/DonMatteoVPN/Reshala-Remnawave-Bedolaga"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_3_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_3_en_dark.svg" /><img src="./assets/own_3_en_dark.svg" width="405" alt="Reshala-Remnawave-Bedolaga" /></picture></a>
