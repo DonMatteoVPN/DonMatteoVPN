@@ -44,6 +44,10 @@ status_checks:
     name_ru: "Веб-кабинет VPN"
     name_en: "VPN Web Cabinet"
     url: "https://webcabinet.donmatteo.monster"
+  - id: "blacklist"
+    name_ru: "VPN Blacklist (ЧС)"
+    name_en: "VPN Blacklist"
+    url: "https://donmatteovpn.github.io/DonMatteo-VPN-Blacklist/"
 
 # ------------------------------------------------------------------------------
 # ССЫЛКИ ВЕРХНИХ КНОПОК И КАРТОЧЕК
@@ -61,6 +65,10 @@ links:
   web_label_ru: "Веб-кабинет VPN"
   web_label_en: "VPN Web Cabinet"
 
+  blacklist_url: "https://donmatteovpn.github.io/DonMatteo-VPN-Blacklist/"
+  blacklist_label_ru: "VPN Blacklist"
+  blacklist_label_en: "VPN Blacklist"
+
   group_url: "https://t.me/reshala_prod"
   group_label_ru: "Группа Telegram"
   group_label_en: "Telegram Group"
@@ -76,7 +84,9 @@ display:
   live_status: true       # Адаптивные карточки аптайма (24 полоски)
   top_buttons: true       # Верхние неоновые кнопки
   show_web_vpn: false     # Вкл/выкл кнопку "Веб-кабинет VPN"
+  show_blacklist: true    # Вкл/выкл кнопку "VPN Blacklist" (сайт ЧС)
   showcase_cards: true    # 4 карточки направлений
+  blacklist_banner: true  # Выделенный баннер-кнопка портала DonMatteo-VPN-Blacklist
   architecture: true      # Двухуровневая анимированная схема архитектуры
   own_projects: true      # Свои публичные проекты (SVG-карточки)
   shop_private: true      # Приватное ядро (SVG-карточки с живыми датами)
@@ -199,6 +209,26 @@ architecture:
   footer_en: "OPERATIONS: BACKGROUND UPDATES (--UPDATE / --JOB)  •  MONITORING: NA-STATUS / NA-TOP  •  AUTO SELF-HEAL"
 
 # ------------------------------------------------------------------------------
+# ВЫДЕЛЕННЫЙ БАННЕР ПОРТАЛА VPN BLACKLIST
+# ------------------------------------------------------------------------------
+blacklist_banner:
+  badge_ru: "VPN BLACKLIST • АНТИФРОД СООБЩЕСТВА"
+  badge_en: "VPN BLACKLIST • COMMUNITY ANTI-FRAUD"
+  title_ru: "DonMatteo VPN Blacklist — Портал ЧС"
+  title_en: "DonMatteo VPN Blacklist — Live Portal"
+  points_ru:
+    - "Поиск по TG ID, @username и Email"
+    - "Голосование и апелляции"
+    - "Фиды для ботов и Chrome-радар"
+  points_en:
+    - "TG ID, @username & Email lookup"
+    - "Community voting & appeals"
+    - "Bot feeds & Chrome Radar"
+  btn_ru: "ОТКРЫТЬ САЙТ ↗"
+  btn_en: "OPEN PORTAL ↗"
+  url: "https://donmatteovpn.github.io/DonMatteo-VPN-Blacklist/"
+
+# ------------------------------------------------------------------------------
 # ФИНАЛЬНЫЙ БАННЕР ПЕРЕД ФУТЕРОМ
 # ------------------------------------------------------------------------------
 cta:
@@ -255,6 +285,15 @@ discovery:
 # 1. СОБСТВЕННЫЕ ПУБЛИЧНЫЕ ПРОЕКТЫ
 # ------------------------------------------------------------------------------
 own_projects:
+  - repo: DonMatteo-VPN-Blacklist
+    stack: "JavaScript"
+    scope_ru: "JS • Портал ЧС • Антифрод"
+    scope_en: "JS • Blacklist Portal • Anti-Fraud"
+    url: "https://donmatteovpn.github.io/DonMatteo-VPN-Blacklist/"
+    cta_ru: "ОТКРЫТЬ САЙТ ↗"
+    cta_en: "OPEN WEBSITE ↗"
+    desc_ru: "Портал чёрного списка VPN (TG ID, @username, Email), фиды для ботов и Chrome-радар"
+    desc_en: "VPN blacklist portal (TG ID, @username, Email), bot feeds, Mini App & Chrome Radar"
   - repo: DonMatteoVPN
     tags: ["Экосистема", "Портал"]
     stack: "Портал"

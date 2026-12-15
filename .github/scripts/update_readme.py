@@ -1168,40 +1168,75 @@ def generate_announcement_svg(ann_cfg: dict, t: dict, lang: str, mode: str):
         f.write(svg)
 
 
-def generate_live_status_card_svg(idx: int, r: dict, t: dict, lang: str, mode: str) -> str:
+def generate_live_status_card_svg(idx: int, r: dict, t: dict, lang: str, mode: str, compact: bool = False) -> str:
     base = f"status_{idx}_{lang}"
     out_path = f"assets/{base}_{mode}.svg"
     now_msk = datetime.now(timezone(timedelta(hours=3)))
     if lang == "ru":
         stamp = f"{now_msk.strftime('%d.%m %H:%M')} МСК"
-        sub_lbl = "ЖИВОЙ АПТАЙМ • 24 ЗАМЕРА"
+        sub_lbl = "24 ЗАМЕРА" if compact else "ЖИВОЙ АПТАЙМ • 24 ЗАМЕРА"
         ping_txt = f"{r['ms']} мс" if r["ok"] else "Офлайн"
+        state_txt = f"ОНЛАЙН • {r['ms']} мс" if r["ok"] else "ОФЛАЙН"
     else:
         stamp = f"{now_msk.strftime('%b %d, %H:%M')} UTC+3"
-        sub_lbl = "LIVE UPTIME • 24 CHECKS"
+        sub_lbl = "24 CHECKS" if compact else "LIVE UPTIME • 24 CHECKS"
         ping_txt = f"{r['ms']} ms" if r["ok"] else "Offline"
+        state_txt = f"ONLINE • {r['ms']} ms" if r["ok"] else "OFFLINE"
 
     col = t["green"] if r["ok"] else t["red"]
     nm = html.escape(r[f"name_{lang}"])
-    right_txt = f"{ping_txt}  •  {r['uptime']}%"
-
     bars_data = r.get("bars", [])
     total_slots = 24
     pad_slots = max(0, total_slots - len(bars_data))
-    inner_w = 400
-    step = inner_w / total_slots
-    bw = round(step - 4.8, 1)
-    bar_svgs = []
-    for s_idx in range(total_slots):
-        bx = round(20 + s_idx * step, 1)
-        if s_idx < pad_slots:
-            bcol, bop = t["border"], "0.55"
-        else:
-            entry = bars_data[s_idx - pad_slots]
-            bcol, bop = (t["green"], "0.92") if entry.get("ok") else (t["red"], "0.95")
-        bar_svgs.append(f'<rect x="{bx}" y="48" width="{bw}" height="28" rx="3.5" fill="{bcol}" fill-opacity="{bop}"/>')
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="440" height="114" viewBox="0 0 440 114" fill="none">
+    if compact:
+        w = 294
+        pad_x = 16
+        inner_w = w - pad_x * 2
+        bw = 7.2
+        step = (inner_w - bw) / (total_slots - 1)
+        bar_svgs = []
+        for s_idx in range(total_slots):
+            bx = round(pad_x + s_idx * step, 1)
+            if s_idx < pad_slots:
+                bcol, bop = t["border"], "0.55"
+            else:
+                entry = bars_data[s_idx - pad_slots]
+                bcol, bop = (t["green"], "0.92") if entry.get("ok") else (t["red"], "0.95")
+            bar_svgs.append(f'<rect x="{bx}" y="54" width="{bw}" height="25" rx="2.4" fill="{bcol}" fill-opacity="{bop}"/>')
+
+        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="114" viewBox="0 0 {w} 114" fill="none">
+  <style>
+    @keyframes spPulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+    .sp {{ animation: spPulse 2s ease-in-out infinite; }}
+  </style>
+  <rect width="{w}" height="114" rx="14" fill="{t['card_bg']}"/>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="112.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
+  <rect x="0" y="16" width="3.5" height="82" rx="1.75" fill="{col}"/>
+  <circle class="sp" cx="19" cy="22" r="4.2" fill="{col}"/>
+  <text x="31" y="27" fill="{t['text_main']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="800">{nm}</text>
+  <text x="{pad_x}" y="44.5" fill="{col}" font-family="Consolas, monospace" font-size="11.5" font-weight="700">{html.escape(state_txt)}</text>
+  <text x="{w - pad_x}" y="44.5" text-anchor="end" fill="{col}" font-family="Consolas, monospace" font-size="12" font-weight="800">{r['uptime']}%</text>
+  {"".join(bar_svgs)}
+  <text x="{pad_x}" y="98" fill="{t['text_muted']}" font-family="Segoe UI, Consolas, sans-serif" font-size="10" font-weight="700" letter-spacing="0.4">{sub_lbl}</text>
+  <text x="{w - pad_x}" y="98" text-anchor="end" fill="{t['text_muted']}" font-family="Segoe UI, Consolas, sans-serif" font-size="10">{html.escape(stamp)}</text>
+</svg>'''
+    else:
+        right_txt = f"{ping_txt}  •  {r['uptime']}%"
+        inner_w = 400
+        step = inner_w / total_slots
+        bw = round(step - 4.8, 1)
+        bar_svgs = []
+        for s_idx in range(total_slots):
+            bx = round(20 + s_idx * step, 1)
+            if s_idx < pad_slots:
+                bcol, bop = t["border"], "0.55"
+            else:
+                entry = bars_data[s_idx - pad_slots]
+                bcol, bop = (t["green"], "0.92") if entry.get("ok") else (t["red"], "0.95")
+            bar_svgs.append(f'<rect x="{bx}" y="48" width="{bw}" height="28" rx="3.5" fill="{bcol}" fill-opacity="{bop}"/>')
+
+        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="440" height="114" viewBox="0 0 440 114" fill="none">
   <style>
     @keyframes spPulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
     .sp {{ animation: spPulse 2s ease-in-out infinite; }}
@@ -1221,28 +1256,32 @@ def generate_live_status_card_svg(idx: int, r: dict, t: dict, lang: str, mode: s
     return base
 
 
-def generate_top_button_svg(idx: int, icon_type: str, label: str, accent: str, t: dict, lang: str, mode: str) -> str:
+def generate_top_button_svg(idx: int, icon_type: str, label: str, accent: str, t: dict, lang: str, mode: str, svg_w: int = 210) -> str:
     base = f"btn_{idx}_{lang}"
     out_path = f"assets/{base}_{mode}.svg"
     icons = {
         "globe": f'<circle cx="24" cy="23" r="8" stroke="{accent}" stroke-width="1.8"/><ellipse cx="24" cy="23" rx="3.8" ry="8" stroke="{accent}" stroke-width="1.5"/><line x1="16" y1="23" x2="32" y2="23" stroke="{accent}" stroke-width="1.5"/>',
         "bot": f'<path d="M16 23 L32 16 L28.5 30 L23.5 26 L20.5 28.5 L21 24.5 L28 19 L19.5 23.8 Z" fill="{accent}"/>',
         "shield": f'<path d="M24 14 L32 17.5 V23.5 C32 28 28.5 31 24 32.5 C19.5 31 16 28 16 23.5 V17.5 Z" stroke="{accent}" stroke-width="1.8" fill="{accent}" fill-opacity="0.18"/>',
+        "blacklist": f'<path d="M24 13.8 L32 17.3 V23.5 C32 28 28.5 31 24 32.5 C19.5 31 16 28 16 23.5 V17.3 Z" stroke="{accent}" stroke-width="1.8" fill="{accent}" fill-opacity="0.16"/><circle cx="24" cy="23.2" r="3.5" stroke="{accent}" stroke-width="1.5"/><line x1="21.7" y1="25.5" x2="26.3" y2="20.9" stroke="{accent}" stroke-width="1.5" stroke-linecap="round"/>',
         "group": f'<circle cx="21.5" cy="20" r="3" stroke="{accent}" stroke-width="1.7"/><circle cx="28" cy="21" r="2.3" stroke="{accent}" stroke-width="1.5"/><path d="M16 29.5 C16.5 26.2 19 25 21.5 25 C24 25 26.5 26.2 27 29.5" stroke="{accent}" stroke-width="1.7" stroke-linecap="round"/><path d="M26.5 25.5 C28.5 25.5 30.5 26.5 31.2 29.5" stroke="{accent}" stroke-width="1.5" stroke-linecap="round"/>',
         "repo": f'<rect x="16.5" y="16" width="15" height="14" rx="2.5" stroke="{accent}" stroke-width="1.8" fill="{accent}" fill-opacity="0.14"/><line x1="16.5" y1="21" x2="31.5" y2="21" stroke="{accent}" stroke-width="1.5"/>',
     }
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="210" height="46" viewBox="0 0 210 46" fill="none">
+    tx = 41 if svg_w < 200 else 44
+    fsize = "13" if svg_w < 200 else "13.5"
+    bar_w = 48 if svg_w < 200 else 54
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{svg_w}" height="46" viewBox="0 0 {svg_w} 46" fill="none">
   <defs>
     <radialGradient id="bgb" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(26 23) scale(140 50)">
       <stop offset="0%" stop-color="{accent}" stop-opacity="{t['glow_op']}"/><stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="210" height="46" rx="12" fill="{t['card_bg']}"/>
-  <rect width="210" height="46" rx="12" fill="url(#bgb)"/>
-  <rect x="0.75" y="0.75" width="208.5" height="44.5" rx="11.25" stroke="{accent}" stroke-opacity="0.55" stroke-width="1.4"/>
-  <rect x="20" y="0" width="54" height="2.2" rx="1.1" fill="{accent}"/>
+  <rect width="{svg_w}" height="46" rx="12" fill="{t['card_bg']}"/>
+  <rect width="{svg_w}" height="46" rx="12" fill="url(#bgb)"/>
+  <rect x="0.75" y="0.75" width="{svg_w - 1.5}" height="44.5" rx="11.25" stroke="{accent}" stroke-opacity="0.55" stroke-width="1.4"/>
+  <rect x="20" y="0" width="{bar_w}" height="2.2" rx="1.1" fill="{accent}"/>
   {icons.get(icon_type, icons['globe'])}
-  <text x="44" y="28" fill="{t['text_main']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700">{html.escape(label)}</text>
+  <text x="{tx}" y="27.5" fill="{t['text_main']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="{fsize}" font-weight="700">{html.escape(label)}</text>
 </svg>'''
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(svg)
@@ -1580,6 +1619,7 @@ def generate_repo_card(prefix: str, idx: int, slug: str, meta: dict, item: dict,
     stars = meta.get("stargazers_count", 0)
     forks = meta.get("forks_count", 0)
     upd = format_date(meta.get("pushed_at", ""), lang)
+    cta_txt = html.escape(item.get(f"cta_{lang}") or item.get("cta") or txt["open_cta"])
     metrics_str = f"★ {stars}   •   🍴 {forks}   •   {upd}"
     lang_dot = LANG_COLORS.get(stack.split("/")[0].strip(), col)
     delay = round((idx % 4) * 0.5, 1)
@@ -1615,7 +1655,7 @@ def generate_repo_card(prefix: str, idx: int, slug: str, meta: dict, item: dict,
   <text x="20" y="61" fill="{t['text_main']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="800">{html.escape(slug)}</text>
   {desc_svg}
   <text x="20" y="157" fill="{t['text_muted']}" font-family="Consolas, monospace" font-size="11.5" font-weight="700">{html.escape(metrics_str)}</text>
-  <text x="420" y="157" text-anchor="end" fill="{t['primary']}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">{txt['open_cta']}</text>
+  <text x="420" y="157" text-anchor="end" fill="{t['primary']}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="700">{cta_txt}</text>
 </svg>'''
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(svg)
@@ -1968,6 +2008,57 @@ def generate_cta_svg(cta_cfg: dict, t: dict, lang: str, mode: str):
         f.write(svg)
 
 
+def generate_blacklist_banner_svg(banner_cfg: dict, t: dict, lang: str, mode: str):
+    out_path = f"assets/blacklist_banner_{lang}_{mode}.svg"
+    badge = html.escape(banner_cfg.get(f"badge_{lang}", "VPN BLACKLIST • АНТИФРОД СООБЩЕСТВА" if lang == "ru" else "VPN BLACKLIST • COMMUNITY ANTI-FRAUD"))
+    title = html.escape(banner_cfg.get(f"title_{lang}", "DonMatteo VPN Blacklist — Портал ЧС" if lang == "ru" else "DonMatteo VPN Blacklist — Live Portal"))
+    btn = html.escape(banner_cfg.get(f"btn_{lang}", "ОТКРЫТЬ САЙТ ↗" if lang == "ru" else "OPEN PORTAL ↗"))
+    points = banner_cfg.get(f"points_{lang}") or (
+        ["Поиск по TG ID, @username и Email", "Голосование и апелляции", "Фиды для ботов и Chrome-радар"]
+        if lang == "ru"
+        else ["TG ID, @username & Email lookup", "Community voting & appeals", "Bot feeds & Chrome Radar"]
+    )
+    pts_line = "   •   ".join(str(p) for p in points[:3])
+    accent_col = t["red"]
+    grad_end = t["accent"]
+
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="138" viewBox="0 0 900 138" fill="none">
+  <style>
+    @keyframes blScan {{ 0% {{ transform: translateX(-220px); opacity: 0; }} 20% {{ opacity: 0.9; }} 80% {{ opacity: 0.9; }} 100% {{ transform: translateX(900px); opacity: 0; }} }}
+    @keyframes blDot {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+    .bscan {{ animation: blScan 4.8s linear infinite; }}
+    .bdot {{ animation: blDot 2s ease-in-out infinite; }}
+  </style>
+  <defs>
+    <radialGradient id="blGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(810 69) scale(360 150)">
+      <stop offset="0%" stop-color="{accent_col}" stop-opacity="{t['glow_op']}"/><stop offset="100%" stop-color="{accent_col}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="blBtn" x1="654" y1="43" x2="870" y2="95" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{accent_col}"/><stop offset="100%" stop-color="{grad_end}"/>
+    </linearGradient>
+    <linearGradient id="blLine" x1="0" y1="0" x2="220" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{accent_col}" stop-opacity="0"/><stop offset="50%" stop-color="{accent_col}" stop-opacity="1"/><stop offset="100%" stop-color="{grad_end}" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="blClip"><rect width="900" height="138" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#blClip)">
+    <rect width="900" height="138" fill="{t['card_bg']}"/>
+    <rect width="900" height="138" fill="url(#blGlow)"/>
+    <rect class="bscan" x="0" y="0" width="220" height="2.5" fill="url(#blLine)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="898.5" height="136.5" rx="15.25" stroke="{accent_col}" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="0" y="22" width="4" height="94" rx="2" fill="{accent_col}"/>
+  <circle class="bdot" cx="28" cy="34" r="3.5" fill="{t['green']}"/>
+  <text x="40" y="38" fill="{accent_col}" font-family="Segoe UI, Consolas, sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.8">{badge}</text>
+  <text x="26" y="75" fill="{t['text_main']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" font-weight="900">{title}</text>
+  <text x="26" y="108" fill="{t['text_sub']}" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600">{html.escape(pts_line)}</text>
+  <rect x="656" y="43" width="216" height="52" rx="14" fill="url(#blBtn)"/>
+  <text x="764" y="74.5" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Consolas, sans-serif" font-size="14" font-weight="800" letter-spacing="0.6">{btn}</text>
+</svg>'''
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(svg)
+
+
 def generate_footer_svg(t: dict, lang: str, mode: str):
     out_path = f"assets/footer_{lang}_{mode}.svg"
     txt = I18N[lang]
@@ -2012,18 +2103,21 @@ def build_top_buttons(links: dict, display: dict, theme_pair: dict, lang: str) -
         ("globe", links.get(f"cabinet_label_{lang}", "DonMatteo-Shop"), links.get("cabinet_url", "#"), "primary"),
         ("bot", links.get(f"bot_label_{lang}", "Telegram-Магазин"), links.get("bot_url", "#"), "green"),
     ]
+    if display.get("show_blacklist", True) and links.get("blacklist_url"):
+        items.append(("blacklist", links.get(f"blacklist_label_{lang}", "VPN Blacklist"), links.get("blacklist_url", "#"), "red"))
     if display.get("show_web_vpn", True):
         items.append(("shield", links.get(f"web_label_{lang}", "Веб-кабинет VPN"), links.get("web_url", "#"), "primary"))
     items.extend([
         ("group", links.get(f"group_label_{lang}", "Группа Telegram"), links.get("group_url", "#"), "secondary"),
         ("repo", links.get(f"repos_label_{lang}", "Все репозитории"), links.get("repos_url", "#"), "accent"),
     ])
-    w = "195" if len(items) <= 4 else "160"
+    svg_w = 188 if len(items) == 5 else 210
+    w = "160" if len(items) == 5 else "195"
     html_btns = []
     for idx, (icon, label, url, col_key) in enumerate(items):
         for mode in ("dark", "light"):
             t = theme_pair[mode]
-            base = generate_top_button_svg(idx, icon, label, t[col_key], t, lang, mode)
+            base = generate_top_button_svg(idx, icon, label, t[col_key], t, lang, mode, svg_w=svg_w)
         html_btns.append(f'  <a href="{html.escape(url)}">{picture_tag(base, w, label)}</a>')
     return '<div align="center">\n' + "\n".join(html_btns) + "\n</div>"
 
@@ -2110,7 +2204,7 @@ def build_repo_cards_section(prefix, sec_key, emoji, items, repos, links, theme_
             if not keep_archived:
                 continue
 
-        repo_url = html.escape(resolve_repo_url(slug, links))
+        repo_url = html.escape(item.get(f"url_{lang}") or item.get("url") or resolve_repo_url(slug, links))
         for mode in ("dark", "light"):
             base = generate_repo_card(prefix, idx, slug, meta, item, theme_pair[mode], lang, mode, is_fork=is_fork, is_archived=is_archived)
         cards_html.append(f'  <a href="{repo_url}">{picture_tag(base, "405", slug)}</a>')
@@ -2205,7 +2299,7 @@ def build_archive_section(items, repos, links: dict, theme_pair: dict, lang: str
             continue
         seen.add(slug.lower())
         meta = repos.get(slug.lower(), {})
-        repo_url = html.escape(resolve_repo_url(slug, links))
+        repo_url = html.escape(item.get(f"url_{lang}") or item.get("url") or resolve_repo_url(slug, links))
         for mode in ("dark", "light"):
             base = generate_repo_card("archrepo", idx, slug, meta, item, theme_pair[mode], lang, mode, is_fork=False, is_archived=True)
         cards_html.append(f'  <a href="{repo_url}">{picture_tag(base, "405", slug)}</a>')
@@ -2282,12 +2376,14 @@ def render_page(cfg, own_items, profile, repos, priv_count, priv_card_meta, cont
         parts.append(f'<div align="center">\n  <a href="{ann_url}">{picture_tag(f"news_{lang}", "100%", "Announcement")}</a>\n</div>')
 
     if display.get("live_status", True) and status_res:
+        is_three = len(status_res) == 3
+        card_w = "268" if is_three else "405"
         status_cards = []
         for idx, sr in enumerate(status_res):
             for mode in ("dark", "light"):
-                base = generate_live_status_card_svg(idx, sr, theme_pair[mode], lang, mode)
+                base = generate_live_status_card_svg(idx, sr, theme_pair[mode], lang, mode, compact=is_three)
             target = html.escape(sr.get("url") or cabinet_url)
-            status_cards.append(f'  <a href="{target}">{picture_tag(base, "405", sr[f"name_{lang}"])}</a>')
+            status_cards.append(f'  <a href="{target}">{picture_tag(base, card_w, sr[f"name_{lang}"])}</a>')
         parts.append('<div align="center">\n' + "\n".join(status_cards) + '\n</div>')
 
     if display.get("top_buttons", True):
@@ -2299,6 +2395,13 @@ def render_page(cfg, own_items, profile, repos, priv_count, priv_card_meta, cont
 
     if display.get("showcase_cards", True):
         parts.append(build_showcase_cards(links, counts, theme_pair, lang))
+
+    if display.get("blacklist_banner", True) and cfg.get("blacklist_banner"):
+        bl_cfg = cfg["blacklist_banner"]
+        for mode in ("dark", "light"):
+            generate_blacklist_banner_svg(bl_cfg, theme_pair[mode], lang, mode)
+        bl_url = html.escape(bl_cfg.get(f"url_{lang}") or bl_cfg.get("url") or links.get("blacklist_url") or cabinet_url)
+        parts.append(f'<div align="center">\n  <a href="{bl_url}">{picture_tag(f"blacklist_banner_{lang}", "100%", "DonMatteo VPN Blacklist")}</a>\n</div>')
 
     if display.get("architecture", True):
         for mode in ("dark", "light"):
