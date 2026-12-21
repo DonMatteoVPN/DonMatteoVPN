@@ -62,7 +62,6 @@
 <div align="center">
   <a href="https://github.com/DonMatteoVPN/DonMatteo-Flow-Bridge"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_0_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_0_ru_dark.svg" /><img src="./assets/own_0_ru_dark.svg" width="405" alt="DonMatteo-Flow-Bridge" /></picture></a>
   <a href="https://donmatteovpn.github.io/DonMatteo-VPN-Blacklist/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_1_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_1_ru_dark.svg" /><img src="./assets/own_1_ru_dark.svg" width="405" alt="DonMatteo-VPN-Blacklist" /></picture></a>
-  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_2_ru_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_2_ru_dark.svg" /><img src="./assets/own_2_ru_dark.svg" width="405" alt="DonMatteoVPN" /></picture></a>
 </div>
 
 <br>
@@ -251,7 +250,6 @@
 <div align="center">
   <a href="https://github.com/DonMatteoVPN/DonMatteo-Flow-Bridge"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_0_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_0_en_dark.svg" /><img src="./assets/own_0_en_dark.svg" width="405" alt="DonMatteo-Flow-Bridge" /></picture></a>
   <a href="https://donmatteovpn.github.io/DonMatteo-VPN-Blacklist/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_1_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_1_en_dark.svg" /><img src="./assets/own_1_en_dark.svg" width="405" alt="DonMatteo-VPN-Blacklist" /></picture></a>
-  <a href="https://reshala-app-portal.ru/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/own_2_en_light.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/own_2_en_dark.svg" /><img src="./assets/own_2_en_dark.svg" width="405" alt="DonMatteoVPN" /></picture></a>
 </div>
 
 <br>
