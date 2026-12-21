@@ -280,6 +280,7 @@ discovery:
     - "Claude-Guardian"
     - "avito-watch"
     - "censorcheck"
+    - "DonMatteoVPN"
 
 # ------------------------------------------------------------------------------
 # 1. СОБСТВЕННЫЕ ПУБЛИЧНЫЕ ПРОЕКТЫ
@@ -294,11 +295,6 @@ own_projects:
     cta_en: "OPEN WEBSITE ↗"
     desc_ru: "Портал чёрного списка VPN (TG ID, @username, Email), фиды для ботов и Chrome-радар"
     desc_en: "VPN blacklist portal (TG ID, @username, Email), bot feeds, Mini App & Chrome Radar"
-  - repo: DonMatteoVPN
-    tags: ["Экосистема", "Портал"]
-    stack: "Портал"
-    desc_ru: "Официальный портал DonMatteo Eco System: навигация по проектам, архитектуре, автоустановщикам и живому статусу сервисов"
-    desc_en: "Official DonMatteo Eco System portal: navigation across projects, architecture, auto-installers, and live service status"
   - repo: Reshala-Remnawave-Bedolaga
     tags: ["Remnawave", "Инфраструктура"]
     desc_ru: "Авторский инструмент автоматизации от Решалы (развитие перенесено в независимые автоустановщики панели, нод и бота + кабинета)"
