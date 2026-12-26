@@ -1,43 +1,32 @@
 {
   "priv_count": 6,
   "priv_card_meta": {
+    "donmatteo-bot (bedolaga)": {
+      "iso_ts": "2026-12-31T07:16:02Z",
+      "date_short": "31.12",
+      "release_tag": "v2.5.63",
+      "is_fresh": true
+    },
     "bot+cabinet (forks bedolaga)": {
       "iso_ts": "2026-10-22T16:16:18Z",
       "date_short": "22.10",
       "release_tag": "cab-1.82.1-premail-stable",
       "is_fresh": false
     },
-    "donmatteo-bot (bedolaga)": {
-      "iso_ts": "2026-12-21T01:41:00Z",
-      "date_short": "21.12",
-      "release_tag": "v2.5.56",
+    "donmatteo-panel (remnawave)": {
+      "iso_ts": "2026-12-31T07:16:04Z",
+      "date_short": "31.12",
+      "release_tag": "v2.3.44",
       "is_fresh": true
     },
     "donmatteo-node (remnawave)": {
-      "iso_ts": "2026-12-25T13:14:56Z",
-      "date_short": "25.12",
-      "release_tag": "v2.5.52",
-      "is_fresh": true
-    },
-    "donmatteo-panel (remnawave)": {
-      "iso_ts": "2026-12-21T01:41:06Z",
-      "date_short": "21.12",
-      "release_tag": "v2.3.36",
+      "iso_ts": "2026-12-30T10:11:23Z",
+      "date_short": "30.12",
+      "release_tag": "v2.5.54",
       "is_fresh": true
     }
   },
   "priv_log_entries": [
-    {
-      "ts": "2026-10-22T16:16:18Z",
-      "date": "22.10",
-      "repo": "Bot+Cabinet (forks Bedolaga)",
-      "lang": "TypeScript",
-      "is_private": true,
-      "msg_ru": "развитие внутреннего форка бота и кабинета",
-      "msg_en": "internal bot & web cabinet upgrades",
-      "badge_ru": "cab-1.82.1-",
-      "badge_en": "cab-1.82.1-"
-    },
     {
       "ts": "2026-10-27T20:52:20Z",
       "date": "27.10",
@@ -50,37 +39,48 @@
       "badge_en": "bot-5.2.1-p"
     },
     {
-      "ts": "2026-12-25T13:14:56Z",
-      "date": "25.12",
+      "ts": "2026-10-22T16:16:18Z",
+      "date": "22.10",
+      "repo": "Bot+Cabinet (forks Bedolaga)",
+      "lang": "TypeScript",
+      "is_private": true,
+      "msg_ru": "развитие внутреннего форка бота и кабинета",
+      "msg_en": "internal bot & web cabinet upgrades",
+      "badge_ru": "cab-1.82.1-",
+      "badge_en": "cab-1.82.1-"
+    },
+    {
+      "ts": "2026-12-31T07:16:04Z",
+      "date": "31.12",
+      "repo": "donmatteo-panel (Remnawave)",
+      "lang": "Go",
+      "is_private": true,
+      "msg_ru": "исправления и повышение стабильности",
+      "msg_en": "bugfixes & stability improvements",
+      "badge_ru": "v2.3.44",
+      "badge_en": "v2.3.44"
+    },
+    {
+      "ts": "2026-12-31T07:16:02Z",
+      "date": "31.12",
+      "repo": "donmatteo-bot (Bedolaga)",
+      "lang": "Go",
+      "is_private": true,
+      "msg_ru": "исправления и повышение стабильности",
+      "msg_en": "bugfixes & stability improvements",
+      "badge_ru": "v2.5.63",
+      "badge_en": "v2.5.63"
+    },
+    {
+      "ts": "2026-12-30T10:11:23Z",
+      "date": "30.12",
       "repo": "donmatteo-node (Remnawave)",
       "lang": "Go",
       "is_private": true,
       "msg_ru": "исправления и повышение стабильности",
       "msg_en": "bugfixes & stability improvements",
-      "badge_ru": "v2.5.52",
-      "badge_en": "v2.5.52"
-    },
-    {
-      "ts": "2026-12-21T01:41:06Z",
-      "date": "21.12",
-      "repo": "donmatteo-panel (Remnawave)",
-      "lang": "Go",
-      "is_private": true,
-      "msg_ru": "новые функции и доработка ядра",
-      "msg_en": "new features & core enhancements",
-      "badge_ru": "v2.3.36",
-      "badge_en": "v2.3.36"
-    },
-    {
-      "ts": "2026-12-21T01:41:00Z",
-      "date": "21.12",
-      "repo": "donmatteo-bot (Bedolaga)",
-      "lang": "Go",
-      "is_private": true,
-      "msg_ru": "новые функции и доработка ядра",
-      "msg_en": "new features & core enhancements",
-      "badge_ru": "v2.5.56",
-      "badge_en": "v2.5.56"
+      "badge_ru": "v2.5.54",
+      "badge_en": "v2.5.54"
     },
     {
       "ts": "2026-05-11T19:29:32Z",
@@ -95,23 +95,23 @@
     }
   ],
   "auto_langs": {
-    "TypeScript": 13161771,
-    "CSS": 227716,
-    "HTML": 669739,
-    "JavaScript": 2174458,
-    "Dockerfile": 16740,
-    "Python": 29613353,
+    "Python": 29616080,
     "Shell": 1766487,
+    "Dockerfile": 16740,
     "Makefile": 4330,
+    "JavaScript": 2193344,
     "Mako": 635,
     "Standard ML": 302,
-    "Go": 1841802,
+    "TypeScript": 13161771,
+    "CSS": 227716,
+    "HTML": 669795,
+    "Go": 1969586,
     "C": 25242,
     "PowerShell": 8635,
     "Batchfile": 7238
   },
   "contrib_stats": {
-    "total_year": 1688,
-    "streak": 11
+    "total_year": 1784,
+    "streak": 19
   }
 }
