@@ -32,6 +32,6 @@
   <text x="20" y="61" fill="#0f172a" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17.5" font-weight="800">Traffic Shaper in donmatteo-node</text>
   <text x="20" y="88" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">Integrating the traffic shaper system inspired by</text><text x="20" y="105" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">Reshala-Remnawave-Bedolaga directly into the VPN</text><text x="20" y="122" fill="#475569" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">node auto-installer</text>
   <rect x="10" y="137" width="420" height="31" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <rect x="20" y="149" width="146" height="8" rx="4" fill="#cbd5e1"/><rect x="20" y="149" width="88" height="8" rx="4" fill="#0284c7"/><text x="174" y="157.5" fill="#0284c7" font-family="Consolas, monospace" font-size="11.5" font-weight="800">60%</text>
+  <rect x="20" y="149" width="146" height="8" rx="4" fill="#cbd5e1"/><rect x="20" y="149" width="146" height="8" rx="4" fill="#0284c7"/><text x="174" y="157.5" fill="#0284c7" font-family="Consolas, monospace" font-size="11.5" font-weight="800">100%</text>
   <text x="418" y="157.5" text-anchor="end" fill="#0284c7" font-family="Segoe UI, Consolas, sans-serif" font-size="11.2" font-weight="800">REFERENCE ↗</text>
 </svg>
