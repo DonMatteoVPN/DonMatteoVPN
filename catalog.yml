@@ -365,7 +365,7 @@ roadmap:
     scope_en: "donmatteo-node • TRAFFIC"
     status_ru: "В РАЗРАБОТКЕ"
     status_en: "IN PROGRESS"
-    progress: 60
+    progress: 100
     eta_ru: "Ближайший релиз"
     eta_en: "Next Release"
     color: "primary"
